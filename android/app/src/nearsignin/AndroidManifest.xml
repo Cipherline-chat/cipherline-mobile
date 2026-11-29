@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Merged over the main manifest ONLY when the proximity sign-in flag is on (CL_NEAR_SIGNIN=1 / -PclNearSignin=1; see build.gradle.kts).
+     A flag-off build must not declare, or ask for, Bluetooth advertise / scan: Play shows declared permissions and users see them at install. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Proximity sign-in: Bluetooth LE advertise + scan while a sign-in is on screen (Android 12+ "Nearby devices"). Never used for location. -->
+    <uses-permission android:name="android.permission.BLUETOOTH_ADVERTISE" />
+    <uses-permission android:name="android.permission.BLUETOOTH_SCAN" android:usesPermissionFlags="neverForLocation" />
+    <uses-feature android:name="android.hardware.bluetooth_le" android:required="false" />
+</manifest>

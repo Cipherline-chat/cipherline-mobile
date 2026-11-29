@@ -1,0 +1,143 @@
+{
+  "schema": "cipherline.oracle.file-crypto.v1",
+  "source": [
+    "apps/desktop/src/utils/crypto.ts:11-861 (generateAesGcmKey, encryptBlob, decryptBlob, sanitizeMime, deriveBackupKey, parseBackupHeader, encryptBackup, decryptBackup, encryptWithKey, decryptWithKey)"
+  ],
+  "encoding_note": "file_key_b64 = raw 32-byte AES-256-GCM key, base64 (WebCrypto exportKey(\"raw\")). IVs are always 12 bytes. GCM tags are always 16 bytes, and WebCrypto APPENDS the tag to the ciphertext automatically on encrypt and expects it appended on decrypt — there is no separate tag field anywhere in this file's formats.",
+  "cases": {
+    "attachment_1mib": {
+      "description": "A deterministic 1 MiB plaintext (byte i = i mod 256) encrypted both ways encryptBlob() supports.",
+      "function": "generateAesGcmKey, exportKeyToBase64, encryptBlob, decryptBlob (apps/desktop/src/utils/crypto.ts:11-152)",
+      "plaintext_byte_length": 1048576,
+      "plaintext_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+      "file_key_b64": "uJD0vUeEQY1vTQQuHk/QxDn5rglBeP0QYOKCB9B2tLg=",
+      "chat_attachment_variant": {
+        "description": "bundleIv=false (the default, used for ordinary chat attachments): IV travels SEPARATELY as file_nonce_b64; the blob body is pure ciphertext ‖ 16-byte GCM tag (WebCrypto appends the tag automatically).",
+        "iv_b64": "NnxEwq2cMi77ec6q",
+        "encrypted_byte_length": 1048592,
+        "encrypted_sha256": "fdbaa8cda8ede790239e49693e3d7221230f6fa0772e5541685cbbed045971cd",
+        "layout": "ciphertext ‖ 16-byte GCM tag (no IV, no magic, no length prefix)",
+        "decrypt_roundtrip_sha256_matches": true
+      },
+      "bundled_iv_variant": {
+        "description": "bundleIv=true (M9 offline-recovery payloads): the blob itself is [12-byte IV][ciphertext ‖ tag] — no separate ivB64 needed to decrypt (decryptBlob is called with ivB64=null to select this path).",
+        "encrypted_byte_length": 1048604,
+        "encrypted_sha256": "ecf93e3a70d6b29a66298a9f2752ae3f94b71b71c6053fed418f9278370a0d50",
+        "layout": "IV(12) ‖ ciphertext ‖ 16-byte GCM tag",
+        "first_12_bytes_hex_is_iv": "f8c0ca64d05ccfbcb31c22c9",
+        "decrypt_roundtrip_sha256_matches": true
+      }
+    },
+    "avatar_banner_group_icon": {
+      "description": "IMPORTANT — there is NO separate \"avatar encryption format\". §4.8 confirms avatars/banners/group icons use the IDENTICAL encryptBlob()/decryptBlob() primitive as any chat attachment (bundleIv=false variant, same as attachment_1mib.chat_attachment_variant above). The ONLY difference is where file_key_b64/file_nonce_b64 travel afterwards: PATCH /v1/attachments/:id/key stores them SERVER-SIDE (gated by hasSharedContext(), not envelope possession) instead of inside a per-recipient E2EE envelope. This vector uses a smaller 4 KiB deterministic buffer purely to keep the file small — the algorithm is byte-for-byte identical to the 1 MiB case.",
+      "plaintext_byte_length": 4096,
+      "plaintext_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "file_key_b64": "Ylp06Vs0vYYOzwfQ5D7ZJXD4oWF4DAci/qYXuP7y0hY=",
+      "iv_b64": "euUPvwmxQgXXHHwc",
+      "encrypted_sha256": "3ef79343fcb6c7ec00485d63d1e6aeb7b71fd568374cf1ce8949667434f45a46",
+      "decrypt_roundtrip_sha256_matches": true,
+      "server_key_storage_note": "PATCH /v1/attachments/:id/key {file_key_b64, file_nonce_b64} — see api-contract §4.8. file_nonce_b64 here = the same value as iv_b64 above (the field is renamed, not re-derived)."
+    },
+    "sanitize_mime": {
+      "description": "sanitizeMime() clamps a sender-controlled MIME to an allowlist before it becomes a rendered Blob type. image/svg+xml is deliberately excluded (script-injection risk).",
+      "function": "sanitizeMime (apps/desktop/src/utils/crypto.ts:123-126)",
+      "cases": [
+        {
+          "input": "image/png",
+          "expected": "image/png",
+          "actual": "image/png",
+          "matches": true
+        },
+        {
+          "input": "IMAGE/PNG",
+          "expected": "image/png",
+          "actual": "image/png",
+          "matches": true
+        },
+        {
+          "input": "image/png; charset=binary",
+          "expected": "image/png",
+          "actual": "image/png",
+          "matches": true
+        },
+        {
+          "input": "image/svg+xml",
+          "expected": "application/octet-stream",
+          "actual": "application/octet-stream",
+          "matches": true
+        },
+        {
+          "input": "text/html",
+          "expected": "application/octet-stream",
+          "actual": "application/octet-stream",
+          "matches": true
+        },
+        {
+          "input": "application/javascript",
+          "expected": "application/octet-stream",
+          "actual": "application/octet-stream",
+          "matches": true
+        },
+        {
+          "input": "",
+          "expected": "application/octet-stream",
+          "actual": "application/octet-stream",
+          "matches": true
+        }
+      ],
+      "all_match": true
+    },
+    "local_recovery_backup_v2_current": {
+      "description": "v2 (current) format: [magic \"CL\"+0x02, 3 bytes][salt 16B][IV 12B][ciphertext ‖ tag]. PBKDF2-SHA-512, 600,000 iterations.",
+      "function": "encryptBackup, decryptBackup, parseBackupHeader, deriveBackupKey (apps/desktop/src/utils/crypto.ts:696-817)",
+      "password": "correct horse battery staple 42!",
+      "plaintext_payload": "{\"hello\":\"from the crypto oracle\",\"n\":12345,\"nested\":{\"a\":[1,2,3]}}",
+      "encrypted_b64": "Q0wC5rWhZUi5etRIeUXpNrOAQkubAQLuiHIW7biThJd4ELx48ZSQYtokFwCf+5mEBV+E36FIpFDz+sOwaDAcPRAvlddGlc7pzSafeWHeFw7SqlFsmpLKx5acx38xKYecAt40uGU3ONqcF0suaRxwy6NV",
+      "encrypted_byte_length": 114,
+      "magic_hex": "434c02",
+      "magic_matches_CL02": true,
+      "parsed_header": {
+        "salt_hex": "e6b5a16548b97ad4487945e936b38042",
+        "iv_hex": "4b9b0102ee887216edb89384",
+        "iterations": 600000,
+        "hash": "SHA-512"
+      },
+      "decrypt_roundtrip_matches": true,
+      "wrong_password_MUST_FAIL": {
+        "expected_to_throw": true,
+        "actual_error": "The operation failed for an operation-specific reason"
+      }
+    },
+    "local_recovery_backup_v1_legacy": {
+      "description": "v1 (legacy) format: [salt 16B][IV 12B][ciphertext ‖ tag], no magic prefix. PBKDF2-SHA-256, 100,000 iterations. NO ENCODER EXISTS in the current codebase — see the code comment above this case in gen-test-vectors.mjs for exactly how this vector was constructed (real deriveBackupKey() + a hand-assembled byte layout; the DECODE side is 100% real decryptBackup()/parseBackupHeader()).",
+      "encoder_status": "NOT DRIVEN — no v1 encoder function exists to call. deriveBackupKey() (real) + WebCrypto AES-GCM (standard API, not Cipherline logic) were used to build the bytes by hand.",
+      "decoder_status": "FULLY DRIVEN — decryptBackup()/parseBackupHeader() are the real, unmodified functions, executed against the hand-built bytes below.",
+      "password": "correct horse battery staple 42!",
+      "plaintext_payload": "{\"hello\":\"from the crypto oracle\",\"n\":12345,\"nested\":{\"a\":[1,2,3]}}",
+      "encrypted_b64": "pLTszgUvvamVJCZJmZuUnTHLSVbjKke7OwOwfTqzhPUIpIqiws7hEHufCAJlSP+IPRyurVvk613IHtuJQl3JSjDc95G4E6dSW8WLgEBuFjZl5U1W1eAzIeL+T0fms+m0ek2LYboW+yNNT1dXUETU",
+      "encrypted_byte_length": 111,
+      "parsed_header": {
+        "salt_hex": "a4b4ecce052fbda995242649999b949d",
+        "iv_hex": "31cb4956e32a47bb3b03b07d",
+        "iterations": 100000,
+        "hash": "SHA-256"
+      },
+      "decrypt_roundtrip_matches": true
+    },
+    "reusable_key_chunks": {
+      "description": "encryptWithKey/decryptWithKey: [12-byte IV][ciphertext ‖ tag], no salt/magic — the caller already knows which derived key this belongs to (used to amortize PBKDF2 across many chunks in incrementalBackup.ts).",
+      "function": "encryptWithKey, decryptWithKey (apps/desktop/src/utils/crypto.ts:777-794)",
+      "chunk_1": {
+        "plaintext": "first chunk of incremental backup data",
+        "encrypted_hex": "6f29fec77c64d69da07bacc86b48fbe46da5c7e1c4aff4b5e185536e222be01f8f0bde0f8c50ff618e88d5731c6113204fa6ae93144b5d7312d7f3f4768b2db7889b",
+        "decrypt_matches": true
+      },
+      "chunk_2": {
+        "plaintext": "second chunk, different content",
+        "encrypted_hex": "d0b0f8e0d5ead967688affb74b8822d5e3b701ba474bd96582ecb9f47d9948f45633341f1268246eda66eb00b556220a1409fe48a5cd118569a8bf",
+        "decrypt_matches": true
+      },
+      "note": "Two different IVs for two ciphertexts under the ONE derived key — proves fresh-IV-per-call, the standard-safe way to reuse an AES-GCM key."
+    }
+  }
+}

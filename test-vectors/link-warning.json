@@ -1,0 +1,4484 @@
+{
+ "source": "desktop external-link-warning @ 67714422e",
+ "display": [
+  {
+   "host": "192.168.1.1",
+   "out": {
+    "ascii": "192.168.1.1",
+    "shown": "192.168.1.1",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "a.b.c.example.com",
+   "out": {
+    "ascii": "a.b.c.example.com",
+    "shown": "a.b.c.example.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "alice.github.io",
+   "out": {
+    "ascii": "alice.github.io",
+    "shown": "alice.github.io",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "x.alice.github.io",
+   "out": {
+    "ascii": "x.alice.github.io",
+    "shown": "x.alice.github.io",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "api.cipherline.chat",
+   "out": {
+    "ascii": "api.cipherline.chat",
+    "shown": "api.cipherline.chat",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "apple.com",
+   "out": {
+    "ascii": "apple.com",
+    "shown": "apple.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "bbc.co.uk",
+   "out": {
+    "ascii": "bbc.co.uk",
+    "shown": "bbc.co.uk",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "www.bbc.co.uk",
+   "out": {
+    "ascii": "www.bbc.co.uk",
+    "shown": "www.bbc.co.uk",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "blogspot.com",
+   "out": {
+    "ascii": "blogspot.com",
+    "shown": "blogspot.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "foo.blogspot.com",
+   "out": {
+    "ascii": "foo.blogspot.com",
+    "shown": "foo.blogspot.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "cipherline.chat",
+   "out": {
+    "ascii": "cipherline.chat",
+    "shown": "cipherline.chat",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "city.kawasaki.jp",
+   "out": {
+    "ascii": "city.kawasaki.jp",
+    "shown": "city.kawasaki.jp",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "foo.kawasaki.jp",
+   "out": {
+    "ascii": "foo.kawasaki.jp",
+    "shown": "foo.kawasaki.jp",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "www.foo.kawasaki.jp",
+   "out": {
+    "ascii": "www.foo.kawasaki.jp",
+    "shown": "www.foo.kawasaki.jp",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "co.uk",
+   "out": {
+    "ascii": "co.uk",
+    "shown": "co.uk",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "com",
+   "out": {
+    "ascii": "com",
+    "shown": "com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "localhost",
+   "out": {
+    "ascii": "localhost",
+    "shown": "localhost",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "intranet",
+   "out": {
+    "ascii": "intranet",
+    "shown": "intranet",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "evil.localhost",
+   "out": {
+    "ascii": "evil.localhost",
+    "shown": "evil.localhost",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "example.com.au",
+   "out": {
+    "ascii": "example.com.au",
+    "shown": "example.com.au",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "shop.example.com.au",
+   "out": {
+    "ascii": "shop.example.com.au",
+    "shown": "shop.example.com.au",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "example.co.uk",
+   "out": {
+    "ascii": "example.co.uk",
+    "shown": "example.co.uk",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "shop.example.co.uk",
+   "out": {
+    "ascii": "shop.example.co.uk",
+    "shown": "shop.example.co.uk",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "github.io",
+   "out": {
+    "ascii": "github.io",
+    "shown": "github.io",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "github.com",
+   "out": {
+    "ascii": "github.com",
+    "shown": "github.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "docs.github.com",
+   "out": {
+    "ascii": "docs.github.com",
+    "shown": "docs.github.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "xn--80ak6aa92e.com",
+   "out": {
+    "ascii": "xn--80ak6aa92e.com",
+    "shown": "xn--80ak6aa92e.com",
+    "unicode": "аррӏе.com",
+    "verdict": "whole-script-confusable"
+   }
+  },
+  {
+   "host": "www.xn--80ak6aa92e.com",
+   "out": {
+    "ascii": "www.xn--80ak6aa92e.com",
+    "shown": "www.xn--80ak6aa92e.com",
+    "unicode": "www.аррӏе.com",
+    "verdict": "whole-script-confusable"
+   }
+  },
+  {
+   "host": "xn--abc",
+   "out": {
+    "ascii": "xn--abc",
+    "shown": "xn--abc",
+    "unicode": null,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "host": "xn--abc.com",
+   "out": {
+    "ascii": "xn--abc.com",
+    "shown": "xn--abc.com",
+    "unicode": null,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "host": "xn--mnchen-3ya.de",
+   "out": {
+    "ascii": "xn--mnchen-3ya.de",
+    "shown": "münchen.de",
+    "unicode": "münchen.de",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "www.xn--mnchen-3ya.de",
+   "out": {
+    "ascii": "www.xn--mnchen-3ya.de",
+    "shown": "www.münchen.de",
+    "unicode": "www.münchen.de",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--pple-43d.com",
+   "out": {
+    "ascii": "xn--pple-43d.com",
+    "shown": "xn--pple-43d.com",
+    "unicode": "аpple.com",
+    "verdict": "mixed-script"
+   }
+  },
+  {
+   "host": "xn--e1afmkfd.xn--p1ai",
+   "out": {
+    "ascii": "xn--e1afmkfd.xn--p1ai",
+    "shown": "пример.рф",
+    "unicode": "пример.рф",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--80ak6aa92e.xn--p1ai",
+   "out": {
+    "ascii": "xn--80ak6aa92e.xn--p1ai",
+    "shown": "аррӏе.рф",
+    "unicode": "аррӏе.рф",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--mxail5aa.gr",
+   "out": {
+    "ascii": "xn--mxail5aa.gr",
+    "shown": "αρριε.gr",
+    "unicode": "αρριε.gr",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--hxajbheg2az3al.xn--qxam",
+   "out": {
+    "ascii": "xn--hxajbheg2az3al.xn--qxam",
+    "shown": "παράδειγμα.ελ",
+    "unicode": "παράδειγμα.ελ",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--wgv71a119e.jp",
+   "out": {
+    "ascii": "xn--wgv71a119e.jp",
+    "shown": "日本語.jp",
+    "unicode": "日本語.jp",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--fiqs8s.cn",
+   "out": {
+    "ascii": "xn--fiqs8s.cn",
+    "shown": "中国.cn",
+    "unicode": "中国.cn",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--bcher-kva.example",
+   "out": {
+    "ascii": "xn--bcher-kva.example",
+    "shown": "bücher.example",
+    "unicode": "bücher.example",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--ls8h.la",
+   "out": {
+    "ascii": "xn--ls8h.la",
+    "shown": "xn--ls8h.la",
+    "unicode": "💩.la",
+    "verdict": "disallowed-character"
+   }
+  },
+  {
+   "host": "xn--g6w251d.xn--wgbh1c",
+   "out": {
+    "ascii": "xn--g6w251d.xn--wgbh1c",
+    "shown": "測試.مصر",
+    "unicode": "測試.مصر",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--mgbh0fb.xn--kgbechtv",
+   "out": {
+    "ascii": "xn--mgbh0fb.xn--kgbechtv",
+    "shown": "مثال.إختبار",
+    "unicode": "مثال.إختبار",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--9n2bp8q.xn--3e0b707e",
+   "out": {
+    "ascii": "xn--9n2bp8q.xn--3e0b707e",
+    "shown": "실례.한국",
+    "unicode": "실례.한국",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--n3h.com",
+   "out": {
+    "ascii": "xn--n3h.com",
+    "shown": "xn--n3h.com",
+    "unicode": "☃.com",
+    "verdict": "disallowed-character"
+   }
+  },
+  {
+   "host": "xn--gogle-0nf.com",
+   "out": {
+    "ascii": "xn--gogle-0nf.com",
+    "shown": "xn--gogle-0nf.com",
+    "unicode": null,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "host": "xn--ggle-0nda.com",
+   "out": {
+    "ascii": "xn--ggle-0nda.com",
+    "shown": "xn--ggle-0nda.com",
+    "unicode": "gοοgle.com",
+    "verdict": "mixed-script"
+   }
+  },
+  {
+   "host": "xn--l8j.com",
+   "out": {
+    "ascii": "xn--l8j.com",
+    "shown": "あ.com",
+    "unicode": "あ.com",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--abc-ufo.com",
+   "out": {
+    "ascii": "xn--abc-ufo.com",
+    "shown": "aᅰbc.com",
+    "unicode": "aᅰbc.com",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--a-ecp.ru",
+   "out": {
+    "ascii": "xn--a-ecp.ru",
+    "shown": "xn--a-ecp.ru",
+    "unicode": null,
+    "verdict": "invalid"
+   }
+  },
+  {
+   "host": "xn--80aswg.xn--p1ai",
+   "out": {
+    "ascii": "xn--80aswg.xn--p1ai",
+    "shown": "сайт.рф",
+    "unicode": "сайт.рф",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "[::1]",
+   "out": {
+    "ascii": "[::1]",
+    "shown": "[::1]",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "example.com.",
+   "out": {
+    "ascii": "example.com.",
+    "shown": "example.com.",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "a-b.example",
+   "out": {
+    "ascii": "a-b.example",
+    "shown": "a-b.example",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "www.example.com",
+   "out": {
+    "ascii": "www.example.com",
+    "shown": "www.example.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "xn--gogle-dua.com",
+   "out": {
+    "ascii": "xn--gogle-dua.com",
+    "shown": "gõogle.com",
+    "unicode": "gõogle.com",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--example-3dc.com",
+   "out": {
+    "ascii": "xn--example-3dc.com",
+    "shown": "xn--example-3dc.com",
+    "unicode": "ǃexample.com",
+    "verdict": "disallowed-character"
+   }
+  },
+  {
+   "host": "xn--example-eq3f.com",
+   "out": {
+    "ascii": "xn--example-eq3f.com",
+    "shown": "xn--example-eq3f.com",
+    "unicode": "exa〇mple.com",
+    "verdict": "disallowed-character"
+   }
+  },
+  {
+   "host": "xn--ab-dpb.com",
+   "out": {
+    "ascii": "xn--ab-dpb.com",
+    "shown": "xn--ab-dpb.com",
+    "unicode": "aˈb.com",
+    "verdict": "disallowed-character"
+   }
+  },
+  {
+   "host": "xn--kxae4bpq.gr",
+   "out": {
+    "ascii": "xn--kxae4bpq.gr",
+    "shown": "σοφία.gr",
+    "unicode": "σοφία.gr",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--80ak6aa92e.ru",
+   "out": {
+    "ascii": "xn--80ak6aa92e.ru",
+    "shown": "аррӏе.ru",
+    "unicode": "аррӏе.ru",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--mxae4b.com",
+   "out": {
+    "ascii": "xn--mxae4b.com",
+    "shown": "xn--mxae4b.com",
+    "unicode": "ραγ.com",
+    "verdict": "whole-script-confusable"
+   }
+  },
+  {
+   "host": "xn--zckzah.com",
+   "out": {
+    "ascii": "xn--zckzah.com",
+    "shown": "テスト.com",
+    "unicode": "テスト.com",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--3e0b707e.com",
+   "out": {
+    "ascii": "xn--3e0b707e.com",
+    "shown": "한국.com",
+    "unicode": "한국.com",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xn--ab--v08fl0d.com",
+   "out": {
+    "ascii": "xn--ab--v08fl0d.com",
+    "shown": "ab-日本.com",
+    "unicode": "ab-日本.com",
+    "verdict": "unicode"
+   }
+  },
+  {
+   "host": "xample.com",
+   "out": {
+    "ascii": "xample.com",
+    "shown": "xample.com",
+    "unicode": null,
+    "verdict": "ascii"
+   }
+  },
+  {
+   "host": "xn--ab-yyb.com",
+   "out": {
+    "ascii": "xn--ab-yyb.com",
+    "shown": "xn--ab-yyb.com",
+    "unicode": "a̸b.com",
+    "verdict": "disallowed-character"
+   }
+  }
+ ],
+ "registrable": [
+  {
+   "host": "192.168.1.1",
+   "out": {
+    "domain": "192.168.1.1",
+    "trustable": true,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "a.b.c.example.com",
+   "out": {
+    "domain": "example.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "alice.github.io",
+   "out": {
+    "domain": "alice.github.io",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "x.alice.github.io",
+   "out": {
+    "domain": "alice.github.io",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "api.cipherline.chat",
+   "out": {
+    "domain": "cipherline.chat",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "apple.com",
+   "out": {
+    "domain": "apple.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "bbc.co.uk",
+   "out": {
+    "domain": "bbc.co.uk",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "www.bbc.co.uk",
+   "out": {
+    "domain": "bbc.co.uk",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "blogspot.com",
+   "out": {
+    "domain": "blogspot.com",
+    "trustable": false,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "foo.blogspot.com",
+   "out": {
+    "domain": "foo.blogspot.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "cipherline.chat",
+   "out": {
+    "domain": "cipherline.chat",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "city.kawasaki.jp",
+   "out": {
+    "domain": "city.kawasaki.jp",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "foo.kawasaki.jp",
+   "out": {
+    "domain": "foo.kawasaki.jp",
+    "trustable": false,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "www.foo.kawasaki.jp",
+   "out": {
+    "domain": "www.foo.kawasaki.jp",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "co.uk",
+   "out": {
+    "domain": "co.uk",
+    "trustable": false,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "com",
+   "out": {
+    "domain": "com",
+    "trustable": false,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "localhost",
+   "out": {
+    "domain": "localhost",
+    "trustable": true,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "intranet",
+   "out": {
+    "domain": "intranet",
+    "trustable": true,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "evil.localhost",
+   "out": {
+    "domain": "evil.localhost",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "example.com.au",
+   "out": {
+    "domain": "example.com.au",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "shop.example.com.au",
+   "out": {
+    "domain": "example.com.au",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "example.co.uk",
+   "out": {
+    "domain": "example.co.uk",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "shop.example.co.uk",
+   "out": {
+    "domain": "example.co.uk",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "github.io",
+   "out": {
+    "domain": "github.io",
+    "trustable": false,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "github.com",
+   "out": {
+    "domain": "github.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "docs.github.com",
+   "out": {
+    "domain": "github.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--80ak6aa92e.com",
+   "out": {
+    "domain": "xn--80ak6aa92e.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "www.xn--80ak6aa92e.com",
+   "out": {
+    "domain": "xn--80ak6aa92e.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--abc",
+   "out": {
+    "domain": "xn--abc",
+    "trustable": true,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "xn--abc.com",
+   "out": {
+    "domain": "xn--abc.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--mnchen-3ya.de",
+   "out": {
+    "domain": "xn--mnchen-3ya.de",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "www.xn--mnchen-3ya.de",
+   "out": {
+    "domain": "xn--mnchen-3ya.de",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--pple-43d.com",
+   "out": {
+    "domain": "xn--pple-43d.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--e1afmkfd.xn--p1ai",
+   "out": {
+    "domain": "xn--e1afmkfd.xn--p1ai",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--80ak6aa92e.xn--p1ai",
+   "out": {
+    "domain": "xn--80ak6aa92e.xn--p1ai",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--mxail5aa.gr",
+   "out": {
+    "domain": "xn--mxail5aa.gr",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--hxajbheg2az3al.xn--qxam",
+   "out": {
+    "domain": "xn--hxajbheg2az3al.xn--qxam",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--wgv71a119e.jp",
+   "out": {
+    "domain": "xn--wgv71a119e.jp",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--fiqs8s.cn",
+   "out": {
+    "domain": "xn--fiqs8s.cn",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--bcher-kva.example",
+   "out": {
+    "domain": "xn--bcher-kva.example",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--ls8h.la",
+   "out": {
+    "domain": "xn--ls8h.la",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--g6w251d.xn--wgbh1c",
+   "out": {
+    "domain": "xn--g6w251d.xn--wgbh1c",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--mgbh0fb.xn--kgbechtv",
+   "out": {
+    "domain": "xn--mgbh0fb.xn--kgbechtv",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--9n2bp8q.xn--3e0b707e",
+   "out": {
+    "domain": "xn--9n2bp8q.xn--3e0b707e",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--n3h.com",
+   "out": {
+    "domain": "xn--n3h.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--gogle-0nf.com",
+   "out": {
+    "domain": "xn--gogle-0nf.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--ggle-0nda.com",
+   "out": {
+    "domain": "xn--ggle-0nda.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--l8j.com",
+   "out": {
+    "domain": "xn--l8j.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--abc-ufo.com",
+   "out": {
+    "domain": "xn--abc-ufo.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--a-ecp.ru",
+   "out": {
+    "domain": "xn--a-ecp.ru",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--80aswg.xn--p1ai",
+   "out": {
+    "domain": "xn--80aswg.xn--p1ai",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "[::1]",
+   "out": {
+    "domain": "[::1]",
+    "trustable": true,
+    "exactOnly": true
+   }
+  },
+  {
+   "host": "example.com.",
+   "out": {
+    "domain": "example.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "a-b.example",
+   "out": {
+    "domain": "a-b.example",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "www.example.com",
+   "out": {
+    "domain": "example.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--gogle-dua.com",
+   "out": {
+    "domain": "xn--gogle-dua.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--example-3dc.com",
+   "out": {
+    "domain": "xn--example-3dc.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--example-eq3f.com",
+   "out": {
+    "domain": "xn--example-eq3f.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--ab-dpb.com",
+   "out": {
+    "domain": "xn--ab-dpb.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--kxae4bpq.gr",
+   "out": {
+    "domain": "xn--kxae4bpq.gr",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--80ak6aa92e.ru",
+   "out": {
+    "domain": "xn--80ak6aa92e.ru",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--mxae4b.com",
+   "out": {
+    "domain": "xn--mxae4b.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--zckzah.com",
+   "out": {
+    "domain": "xn--zckzah.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--3e0b707e.com",
+   "out": {
+    "domain": "xn--3e0b707e.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--ab--v08fl0d.com",
+   "out": {
+    "domain": "xn--ab--v08fl0d.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xample.com",
+   "out": {
+    "domain": "xample.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  },
+  {
+   "host": "xn--ab-yyb.com",
+   "out": {
+    "domain": "xn--ab-yyb.com",
+    "trustable": true,
+    "exactOnly": false
+   }
+  }
+ ],
+ "covers": [
+  {
+   "entry": "example.com",
+   "host": "example.com",
+   "out": true
+  },
+  {
+   "entry": "example.com",
+   "host": "www.example.com",
+   "out": true
+  },
+  {
+   "entry": "example.com",
+   "host": "a.b.example.com",
+   "out": true
+  },
+  {
+   "entry": "example.com",
+   "host": "badexample.com",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "example.com.evil.io",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "www.bbc.co.uk",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "x.alice.github.io",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "github.io",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "192.168.1.1",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "192.168.1.10",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "localhost",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "evil.localhost",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "api.cipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "evilcipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "example.com",
+   "host": "cipherline.chat.evil.io",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "example.com",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "www.example.com",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "a.b.example.com",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "badexample.com",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "example.com.evil.io",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "www.bbc.co.uk",
+   "out": true
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "x.alice.github.io",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "github.io",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "192.168.1.1",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "192.168.1.10",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "localhost",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "evil.localhost",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "api.cipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "evilcipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "bbc.co.uk",
+   "host": "cipherline.chat.evil.io",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "example.com",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "www.example.com",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "a.b.example.com",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "badexample.com",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "example.com.evil.io",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "www.bbc.co.uk",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "x.alice.github.io",
+   "out": true
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "github.io",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "192.168.1.1",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "192.168.1.10",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "localhost",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "evil.localhost",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "api.cipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "evilcipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "alice.github.io",
+   "host": "cipherline.chat.evil.io",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "example.com",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "www.example.com",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "a.b.example.com",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "badexample.com",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "example.com.evil.io",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "www.bbc.co.uk",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "x.alice.github.io",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "github.io",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "192.168.1.1",
+   "out": true
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "192.168.1.10",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "localhost",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "evil.localhost",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "api.cipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "evilcipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "192.168.1.1",
+   "host": "cipherline.chat.evil.io",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "example.com",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "www.example.com",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "a.b.example.com",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "badexample.com",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "example.com.evil.io",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "www.bbc.co.uk",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "x.alice.github.io",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "github.io",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "192.168.1.1",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "192.168.1.10",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "localhost",
+   "out": true
+  },
+  {
+   "entry": "localhost",
+   "host": "evil.localhost",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "api.cipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "evilcipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "localhost",
+   "host": "cipherline.chat.evil.io",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "example.com",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "www.example.com",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "a.b.example.com",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "badexample.com",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "example.com.evil.io",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "www.bbc.co.uk",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "x.alice.github.io",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "github.io",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "192.168.1.1",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "192.168.1.10",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "localhost",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "evil.localhost",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "api.cipherline.chat",
+   "out": true
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "evilcipherline.chat",
+   "out": false
+  },
+  {
+   "entry": "cipherline.chat",
+   "host": "cipherline.chat.evil.io",
+   "out": false
+  }
+ ],
+ "valid_entries": [
+  {
+   "entry": "example.com",
+   "out": true
+  },
+  {
+   "entry": "EXAMPLE.com",
+   "out": false
+  },
+  {
+   "entry": "xn--mnchen-3ya.de",
+   "out": true
+  },
+  {
+   "entry": "192.168.1.1",
+   "out": true
+  },
+  {
+   "entry": "[::1]",
+   "out": true
+  },
+  {
+   "entry": "localhost",
+   "out": true
+  },
+  {
+   "entry": "-bad.com",
+   "out": false
+  },
+  {
+   "entry": "a..b",
+   "out": false
+  },
+  {
+   "entry": ".example.com",
+   "out": false
+  },
+  {
+   "entry": "example.com.",
+   "out": false
+  },
+  {
+   "entry": "ex ample.com",
+   "out": false
+  },
+  {
+   "entry": "",
+   "out": false
+  },
+  {
+   "entry": "münchen.de",
+   "out": false
+  },
+  {
+   "entry": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.com",
+   "out": false
+  }
+ ],
+ "describe": [
+  {
+   "url": "https://cipherline.chat/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat/",
+    "host": {
+     "ascii": "cipherline.chat",
+     "shown": "cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.cipherline.chat/download",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://www.cipherline.chat/download",
+    "host": {
+     "ascii": "www.cipherline.chat",
+     "shown": "www.cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/download"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://api.cipherline.chat/v1",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://api.cipherline.chat/v1",
+    "host": {
+     "ascii": "api.cipherline.chat",
+     "shown": "api.cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "api.",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/v1"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://evilcipherline.chat/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://evilcipherline.chat/",
+    "host": {
+     "ascii": "evilcipherline.chat",
+     "shown": "evilcipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evilcipherline.chat",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evilcipherline.chat",
+    "trustDomainShown": "evilcipherline.chat"
+   }
+  },
+  {
+   "url": "https://cipherline.chat.evil.io/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat.evil.io/",
+    "host": {
+     "ascii": "cipherline.chat.evil.io",
+     "shown": "cipherline.chat.evil.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "cipherline.chat.",
+     "site": "evil.io",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evil.io",
+    "trustDomainShown": "evil.io"
+   }
+  },
+  {
+   "url": "https://cipherline.chat@evil.com/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat@evil.com/",
+    "host": {
+     "ascii": "evil.com",
+     "shown": "evil.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "cipherline.chat",
+     "subdomain": "",
+     "site": "evil.com",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": "evil.com",
+    "trustDomainShown": "evil.com"
+   }
+  },
+  {
+   "url": "https://user:pw@shop.www.bbc.co.uk:8443/a/b?q=1#frag",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://user:pw@shop.www.bbc.co.uk:8443/a/b?q=1#frag",
+    "host": {
+     "ascii": "shop.www.bbc.co.uk",
+     "shown": "shop.www.bbc.co.uk",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "user:pw",
+     "subdomain": "shop.www.",
+     "site": "bbc.co.uk",
+     "port": ":8443",
+     "rest": "/a/b?q=1#frag"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": "bbc.co.uk",
+    "trustDomainShown": "bbc.co.uk"
+   }
+  },
+  {
+   "url": "https://www.example.com/a",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://www.example.com/a",
+    "host": {
+     "ascii": "www.example.com",
+     "shown": "www.example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "example.com",
+     "port": "",
+     "rest": "/a"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://www.example.co.uk/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://www.example.co.uk/",
+    "host": {
+     "ascii": "www.example.co.uk",
+     "shown": "www.example.co.uk",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "example.co.uk",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.co.uk",
+    "trustDomainShown": "example.co.uk"
+   }
+  },
+  {
+   "url": "https://alice.github.io/x",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://alice.github.io/x",
+    "host": {
+     "ascii": "alice.github.io",
+     "shown": "alice.github.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "alice.github.io",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "alice.github.io",
+    "trustDomainShown": "alice.github.io"
+   }
+  },
+  {
+   "url": "https://github.io/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://github.io/",
+    "host": {
+     "ascii": "github.io",
+     "shown": "github.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "github.io",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.münchen.de/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://www.xn--mnchen-3ya.de/",
+    "host": {
+     "ascii": "www.xn--mnchen-3ya.de",
+     "shown": "www.münchen.de",
+     "unicode": "www.münchen.de",
+     "verdict": "unicode"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "münchen.de",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "xn--mnchen-3ya.de",
+    "trustDomainShown": "münchen.de"
+   }
+  },
+  {
+   "url": "https://www.xn--mnchen-3ya.de/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://www.xn--mnchen-3ya.de/",
+    "host": {
+     "ascii": "www.xn--mnchen-3ya.de",
+     "shown": "www.münchen.de",
+     "unicode": "www.münchen.de",
+     "verdict": "unicode"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "münchen.de",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "xn--mnchen-3ya.de",
+    "trustDomainShown": "münchen.de"
+   }
+  },
+  {
+   "url": "https://аpple.com/login",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://xn--pple-43d.com/login",
+    "host": {
+     "ascii": "xn--pple-43d.com",
+     "shown": "xn--pple-43d.com",
+     "unicode": "аpple.com",
+     "verdict": "mixed-script"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "xn--pple-43d.com",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": true,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.xn--80ak6aa92e.com/a",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://www.xn--80ak6aa92e.com/a",
+    "host": {
+     "ascii": "www.xn--80ak6aa92e.com",
+     "shown": "www.xn--80ak6aa92e.com",
+     "unicode": "www.аррӏе.com",
+     "verdict": "whole-script-confusable"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "xn--80ak6aa92e.com",
+     "port": "",
+     "rest": "/a"
+    },
+    "spoofed": true,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://192.168.1.1:8080/admin",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://192.168.1.1:8080/admin",
+    "host": {
+     "ascii": "192.168.1.1",
+     "shown": "192.168.1.1",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "192.168.1.1",
+     "port": ":8080",
+     "rest": "/admin"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "192.168.1.1",
+    "trustDomainShown": "192.168.1.1"
+   }
+  },
+  {
+   "url": "https://localhost/x",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://localhost/x",
+    "host": {
+     "ascii": "localhost",
+     "shown": "localhost",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "localhost",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "localhost",
+    "trustDomainShown": "localhost"
+   }
+  },
+  {
+   "url": "https://co.uk/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://co.uk/",
+    "host": {
+     "ascii": "co.uk",
+     "shown": "co.uk",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "co.uk",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://paypa1.example/login",
+   "label": "paypal.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://paypa1.example/login",
+    "host": {
+     "ascii": "paypa1.example",
+     "shown": "paypa1.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "paypa1.example",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "paypa1.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://paypa1.example/login",
+   "label": "https://paypal.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://paypa1.example/login",
+    "host": {
+     "ascii": "paypa1.example",
+     "shown": "paypa1.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "paypa1.example",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "paypa1.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://paypa1.example/login",
+   "label": "Pay at paypal.com today",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://paypa1.example/login",
+    "host": {
+     "ascii": "paypa1.example",
+     "shown": "paypa1.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "paypa1.example",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "paypa1.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://gist.github.com/x",
+   "label": "github.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://gist.github.com/x",
+    "host": {
+     "ascii": "gist.github.com",
+     "shown": "gist.github.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "gist.",
+     "site": "github.com",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "github.com",
+    "trustDomainShown": "github.com"
+   }
+  },
+  {
+   "url": "https://github.com.evil.io/",
+   "label": "github.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://github.com.evil.io/",
+    "host": {
+     "ascii": "github.com.evil.io",
+     "shown": "github.com.evil.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "github.com.",
+     "site": "evil.io",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "github.com",
+     "goesTo": "evil.io"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://example.com/b",
+   "label": "www.example.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/b",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/b"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://example.com/b",
+   "label": "click here",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/b",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/b"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://evil.example/",
+   "label": "support@paypal.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://evil.example/",
+    "host": {
+     "ascii": "evil.example",
+     "shown": "evil.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evil.example",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "evil.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://evil.example/",
+   "label": "mailto:help@evil.example",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://evil.example/",
+    "host": {
+     "ascii": "evil.example",
+     "shown": "evil.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evil.example",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evil.example",
+    "trustDomainShown": "evil.example"
+   }
+  },
+  {
+   "url": "https://evil.example/",
+   "label": "аpple.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://evil.example/",
+    "host": {
+     "ascii": "evil.example",
+     "shown": "evil.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evil.example",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "xn--pple-43d.com",
+     "goesTo": "evil.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://cipherline.chat/x",
+   "label": "paypal.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat/x",
+    "host": {
+     "ascii": "cipherline.chat",
+     "shown": "cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "cipherline.chat"
+    },
+    "builtIn": true,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.example.com/a",
+   "label": "example.com",
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://www.example.com/a",
+    "host": {
+     "ascii": "www.example.com",
+     "shown": "www.example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "example.com",
+     "port": "",
+     "rest": "/a"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "mailto:support@cipherline.chat",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:support@cipherline.chat",
+    "recipients": [
+     {
+      "address": "support@cipherline.chat",
+      "host": {
+       "ascii": "cipherline.chat",
+       "shown": "cipherline.chat",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:help@evil.example",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:help@evil.example",
+    "recipients": [
+     {
+      "address": "help@evil.example",
+      "host": {
+       "ascii": "evil.example",
+       "shown": "evil.example",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evil.example",
+    "trustDomainShown": "evil.example"
+   }
+  },
+  {
+   "url": "mailto:billing@аpple.com",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:billing@%D0%B0pple.com",
+    "recipients": [
+     {
+      "address": "billing@xn--pple-43d.com",
+      "host": {
+       "ascii": "xn--pple-43d.com",
+       "shown": "xn--pple-43d.com",
+       "unicode": "аpple.com",
+       "verdict": "mixed-script"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": true,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:a@example.com,b@example.com?cc=c@example.com&subject=Hi&body=Text",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a@example.com,b@example.com?cc=c@example.com&subject=Hi&body=Text",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     },
+     {
+      "address": "b@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     },
+     {
+      "address": "c@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": true,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "mailto:a@example.com?cc=b@other.org",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a@example.com?cc=b@other.org",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     },
+     {
+      "address": "b@other.org",
+      "host": {
+       "ascii": "other.org",
+       "shown": "other.org",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:?subject=hello",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:?subject=hello",
+    "recipients": [],
+    "prefills": true,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:nobody",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:nobody",
+    "recipients": [
+     {
+      "address": "nobody",
+      "host": {
+       "ascii": "",
+       "shown": "",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:a@example.com",
+   "label": "paypal.com",
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a@example.com",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "example.com"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:a%40example.com",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a%40example.com",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://example.com/%E2%80%AE?x=%20y#z",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/%E2%80%AE?x=%20y#z",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/%E2%80%AE?x=%20y#z"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://EXAMPLE.com:443/",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://example.com:8443",
+   "label": null,
+   "trusted": [],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com:8443/",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": ":8443",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://cipherline.chat/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat/",
+    "host": {
+     "ascii": "cipherline.chat",
+     "shown": "cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.cipherline.chat/download",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://www.cipherline.chat/download",
+    "host": {
+     "ascii": "www.cipherline.chat",
+     "shown": "www.cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/download"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://api.cipherline.chat/v1",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://api.cipherline.chat/v1",
+    "host": {
+     "ascii": "api.cipherline.chat",
+     "shown": "api.cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "api.",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/v1"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://evilcipherline.chat/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://evilcipherline.chat/",
+    "host": {
+     "ascii": "evilcipherline.chat",
+     "shown": "evilcipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evilcipherline.chat",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evilcipherline.chat",
+    "trustDomainShown": "evilcipherline.chat"
+   }
+  },
+  {
+   "url": "https://cipherline.chat.evil.io/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat.evil.io/",
+    "host": {
+     "ascii": "cipherline.chat.evil.io",
+     "shown": "cipherline.chat.evil.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "cipherline.chat.",
+     "site": "evil.io",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evil.io",
+    "trustDomainShown": "evil.io"
+   }
+  },
+  {
+   "url": "https://cipherline.chat@evil.com/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat@evil.com/",
+    "host": {
+     "ascii": "evil.com",
+     "shown": "evil.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "cipherline.chat",
+     "subdomain": "",
+     "site": "evil.com",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": "evil.com",
+    "trustDomainShown": "evil.com"
+   }
+  },
+  {
+   "url": "https://user:pw@shop.www.bbc.co.uk:8443/a/b?q=1#frag",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://user:pw@shop.www.bbc.co.uk:8443/a/b?q=1#frag",
+    "host": {
+     "ascii": "shop.www.bbc.co.uk",
+     "shown": "shop.www.bbc.co.uk",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "user:pw",
+     "subdomain": "shop.www.",
+     "site": "bbc.co.uk",
+     "port": ":8443",
+     "rest": "/a/b?q=1#frag"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": "bbc.co.uk",
+    "trustDomainShown": "bbc.co.uk"
+   }
+  },
+  {
+   "url": "https://www.example.com/a",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://www.example.com/a",
+    "host": {
+     "ascii": "www.example.com",
+     "shown": "www.example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "example.com",
+     "port": "",
+     "rest": "/a"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://www.example.co.uk/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://www.example.co.uk/",
+    "host": {
+     "ascii": "www.example.co.uk",
+     "shown": "www.example.co.uk",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "example.co.uk",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "example.co.uk",
+    "trustDomainShown": "example.co.uk"
+   }
+  },
+  {
+   "url": "https://alice.github.io/x",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://alice.github.io/x",
+    "host": {
+     "ascii": "alice.github.io",
+     "shown": "alice.github.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "alice.github.io",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "alice.github.io",
+    "trustDomainShown": "alice.github.io"
+   }
+  },
+  {
+   "url": "https://github.io/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://github.io/",
+    "host": {
+     "ascii": "github.io",
+     "shown": "github.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "github.io",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.münchen.de/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://www.xn--mnchen-3ya.de/",
+    "host": {
+     "ascii": "www.xn--mnchen-3ya.de",
+     "shown": "www.münchen.de",
+     "unicode": "www.münchen.de",
+     "verdict": "unicode"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "münchen.de",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "xn--mnchen-3ya.de",
+    "trustDomainShown": "münchen.de"
+   }
+  },
+  {
+   "url": "https://www.xn--mnchen-3ya.de/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://www.xn--mnchen-3ya.de/",
+    "host": {
+     "ascii": "www.xn--mnchen-3ya.de",
+     "shown": "www.münchen.de",
+     "unicode": "www.münchen.de",
+     "verdict": "unicode"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "münchen.de",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "xn--mnchen-3ya.de",
+    "trustDomainShown": "münchen.de"
+   }
+  },
+  {
+   "url": "https://аpple.com/login",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://xn--pple-43d.com/login",
+    "host": {
+     "ascii": "xn--pple-43d.com",
+     "shown": "xn--pple-43d.com",
+     "unicode": "аpple.com",
+     "verdict": "mixed-script"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "xn--pple-43d.com",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": true,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.xn--80ak6aa92e.com/a",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://www.xn--80ak6aa92e.com/a",
+    "host": {
+     "ascii": "www.xn--80ak6aa92e.com",
+     "shown": "www.xn--80ak6aa92e.com",
+     "unicode": "www.аррӏе.com",
+     "verdict": "whole-script-confusable"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "xn--80ak6aa92e.com",
+     "port": "",
+     "rest": "/a"
+    },
+    "spoofed": true,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://192.168.1.1:8080/admin",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://192.168.1.1:8080/admin",
+    "host": {
+     "ascii": "192.168.1.1",
+     "shown": "192.168.1.1",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "192.168.1.1",
+     "port": ":8080",
+     "rest": "/admin"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "192.168.1.1",
+    "trustDomainShown": "192.168.1.1"
+   }
+  },
+  {
+   "url": "https://localhost/x",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://localhost/x",
+    "host": {
+     "ascii": "localhost",
+     "shown": "localhost",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "localhost",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "localhost",
+    "trustDomainShown": "localhost"
+   }
+  },
+  {
+   "url": "https://co.uk/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://co.uk/",
+    "host": {
+     "ascii": "co.uk",
+     "shown": "co.uk",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "co.uk",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://paypa1.example/login",
+   "label": "paypal.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://paypa1.example/login",
+    "host": {
+     "ascii": "paypa1.example",
+     "shown": "paypa1.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "paypa1.example",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "paypa1.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://paypa1.example/login",
+   "label": "https://paypal.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://paypa1.example/login",
+    "host": {
+     "ascii": "paypa1.example",
+     "shown": "paypa1.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "paypa1.example",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "paypa1.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://paypa1.example/login",
+   "label": "Pay at paypal.com today",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://paypa1.example/login",
+    "host": {
+     "ascii": "paypa1.example",
+     "shown": "paypa1.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "paypa1.example",
+     "port": "",
+     "rest": "/login"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "paypa1.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://gist.github.com/x",
+   "label": "github.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://gist.github.com/x",
+    "host": {
+     "ascii": "gist.github.com",
+     "shown": "gist.github.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "gist.",
+     "site": "github.com",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "github.com",
+    "trustDomainShown": "github.com"
+   }
+  },
+  {
+   "url": "https://github.com.evil.io/",
+   "label": "github.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://github.com.evil.io/",
+    "host": {
+     "ascii": "github.com.evil.io",
+     "shown": "github.com.evil.io",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "github.com.",
+     "site": "evil.io",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "github.com",
+     "goesTo": "evil.io"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://example.com/b",
+   "label": "www.example.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/b",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/b"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://example.com/b",
+   "label": "click here",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/b",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/b"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://evil.example/",
+   "label": "support@paypal.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://evil.example/",
+    "host": {
+     "ascii": "evil.example",
+     "shown": "evil.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evil.example",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "evil.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://evil.example/",
+   "label": "mailto:help@evil.example",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://evil.example/",
+    "host": {
+     "ascii": "evil.example",
+     "shown": "evil.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evil.example",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evil.example",
+    "trustDomainShown": "evil.example"
+   }
+  },
+  {
+   "url": "https://evil.example/",
+   "label": "аpple.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://evil.example/",
+    "host": {
+     "ascii": "evil.example",
+     "shown": "evil.example",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "evil.example",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "xn--pple-43d.com",
+     "goesTo": "evil.example"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://cipherline.chat/x",
+   "label": "paypal.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://cipherline.chat/x",
+    "host": {
+     "ascii": "cipherline.chat",
+     "shown": "cipherline.chat",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "cipherline.chat",
+     "port": "",
+     "rest": "/x"
+    },
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "cipherline.chat"
+    },
+    "builtIn": true,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "https://www.example.com/a",
+   "label": "example.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://www.example.com/a",
+    "host": {
+     "ascii": "www.example.com",
+     "shown": "www.example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "www.",
+     "site": "example.com",
+     "port": "",
+     "rest": "/a"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "mailto:support@cipherline.chat",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:support@cipherline.chat",
+    "recipients": [
+     {
+      "address": "support@cipherline.chat",
+      "host": {
+       "ascii": "cipherline.chat",
+       "shown": "cipherline.chat",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": true,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:help@evil.example",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:help@evil.example",
+    "recipients": [
+     {
+      "address": "help@evil.example",
+      "host": {
+       "ascii": "evil.example",
+       "shown": "evil.example",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": "evil.example",
+    "trustDomainShown": "evil.example"
+   }
+  },
+  {
+   "url": "mailto:billing@аpple.com",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:billing@%D0%B0pple.com",
+    "recipients": [
+     {
+      "address": "billing@xn--pple-43d.com",
+      "host": {
+       "ascii": "xn--pple-43d.com",
+       "shown": "xn--pple-43d.com",
+       "unicode": "аpple.com",
+       "verdict": "mixed-script"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": true,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:a@example.com,b@example.com?cc=c@example.com&subject=Hi&body=Text",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a@example.com,b@example.com?cc=c@example.com&subject=Hi&body=Text",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     },
+     {
+      "address": "b@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     },
+     {
+      "address": "c@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": true,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "mailto:a@example.com?cc=b@other.org",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a@example.com?cc=b@other.org",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     },
+     {
+      "address": "b@other.org",
+      "host": {
+       "ascii": "other.org",
+       "shown": "other.org",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:?subject=hello",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:?subject=hello",
+    "recipients": [],
+    "prefills": true,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:nobody",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:nobody",
+    "recipients": [
+     {
+      "address": "nobody",
+      "host": {
+       "ascii": "",
+       "shown": "",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:a@example.com",
+   "label": "paypal.com",
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a@example.com",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": {
+     "says": "paypal.com",
+     "goesTo": "example.com"
+    },
+    "builtIn": false,
+    "suspicious": true,
+    "trusted": false,
+    "trustDomain": null,
+    "trustDomainShown": null
+   }
+  },
+  {
+   "url": "mailto:a%40example.com",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "mailto",
+    "href": "mailto:a%40example.com",
+    "recipients": [
+     {
+      "address": "a@example.com",
+      "host": {
+       "ascii": "example.com",
+       "shown": "example.com",
+       "unicode": null,
+       "verdict": "ascii"
+      }
+     }
+    ],
+    "prefills": false,
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://example.com/%E2%80%AE?x=%20y#z",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/%E2%80%AE?x=%20y#z",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/%E2%80%AE?x=%20y#z"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://EXAMPLE.com:443/",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com/",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": "",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  },
+  {
+   "url": "https://example.com:8443",
+   "label": null,
+   "trusted": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "192.168.1.1"
+   ],
+   "out": {
+    "kind": "https",
+    "href": "https://example.com:8443/",
+    "host": {
+     "ascii": "example.com",
+     "shown": "example.com",
+     "unicode": null,
+     "verdict": "ascii"
+    },
+    "parts": {
+     "scheme": "https://",
+     "userinfo": "",
+     "subdomain": "",
+     "site": "example.com",
+     "port": ":8443",
+     "rest": "/"
+    },
+    "spoofed": false,
+    "mismatch": null,
+    "builtIn": false,
+    "suspicious": false,
+    "trusted": true,
+    "trustDomain": "example.com",
+    "trustDomainShown": "example.com"
+   }
+  }
+ ],
+ "filter_rows": [
+  {
+   "domain": "example.com",
+   "shown": "example.com"
+  },
+  {
+   "domain": "xn--mnchen-3ya.de",
+   "shown": "münchen.de"
+  },
+  {
+   "domain": "bbc.co.uk",
+   "shown": "bbc.co.uk"
+  },
+  {
+   "domain": "xn--80ak6aa92e.com",
+   "shown": "xn--80ak6aa92e.com"
+  },
+  {
+   "domain": "github.io.example",
+   "shown": "github.io.example"
+  }
+ ],
+ "filter": [
+  {
+   "query": "",
+   "out": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "bbc.co.uk",
+    "xn--80ak6aa92e.com",
+    "github.io.example"
+   ]
+  },
+  {
+   "query": " ",
+   "out": [
+    "example.com",
+    "xn--mnchen-3ya.de",
+    "bbc.co.uk",
+    "xn--80ak6aa92e.com",
+    "github.io.example"
+   ]
+  },
+  {
+   "query": "EXA",
+   "out": [
+    "example.com",
+    "github.io.example"
+   ]
+  },
+  {
+   "query": "münchen",
+   "out": [
+    "xn--mnchen-3ya.de"
+   ]
+  },
+  {
+   "query": "mnchen",
+   "out": [
+    "xn--mnchen-3ya.de"
+   ]
+  },
+  {
+   "query": "xn--",
+   "out": [
+    "xn--mnchen-3ya.de",
+    "xn--80ak6aa92e.com"
+   ]
+  },
+  {
+   "query": "co.uk",
+   "out": [
+    "bbc.co.uk"
+   ]
+  },
+  {
+   "query": "nothing",
+   "out": []
+  },
+  {
+   "query": "аррӏе",
+   "out": [
+    "xn--80ak6aa92e.com"
+   ]
+  },
+  {
+   "query": "git",
+   "out": [
+    "github.io.example"
+   ]
+  }
+ ]
+}

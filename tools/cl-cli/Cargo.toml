@@ -1,0 +1,23 @@
+[package]
+name = "cl-cli"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Headless driver for the native core (dev tool; not shipped)"
+
+[dependencies]
+cl-sync = { path = "../../core/cl-sync" }
+cl-store = { path = "../../core/cl-store" }
+cl-net = { path = "../../core/cl-net" }
+cl-crypto = { path = "../../core/cl-crypto" }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "io-std", "io-util"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+rand = "0.9"
+cl-near = { path = "../../core/cl-near" }
+
+[features]
+default = []
+# Dev / test only: the in-process fake of the server's near routes (`near-fake-server`), and loopback on the local-network leg so two
+# cl-cli processes on one machine can run a session. Never part of a mobile build.
+near-loopback = ["cl-sync/near-loopback"]

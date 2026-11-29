@@ -1,0 +1,101 @@
+{
+  "schema": "cipherline.oracle.safety-number.v1",
+  "source": [
+    "apps/desktop/src/utils/safetyNumber.ts:13-47 (computeSafetyNumber, formatSafetyNumber)"
+  ],
+  "algorithm": "sortedConcat(pubA_bytes, pubB_bytes) [lexicographic sort of the base64 STRINGS, then base64-decode+concat] -> SHA-512 -> 6 groups of 5 decimal digits (bytes [0..30) of the 64-byte hash, 5 bytes per group, big-endian uint40 mod 100000, zero-padded).",
+  "doc_comment_vs_code_mismatch": "CONFIRMED BY REAL EXECUTION: the header comment in safetyNumber.ts says \"twelve groups of five decimal digits\" (matching Signal's format), but the loop only runs `for (let i = 0; i < 30; i += 5)` over the first 30 of 64 hash bytes — 6 iterations, 6 groups, NOT 12. api-contract.md flagged this as a possible doc/code mismatch and said to verify against a real run: verified — every case below produces exactly 6 space-separated 5-digit groups (18 groups across all 3 pairs, group_count is always 6, never 12). A mobile port MUST implement 6 groups to match the desktop client, not the 12 the comment implies.",
+  "display_formatting": "formatSafetyNumber() chunks the 6 groups into rows of 3 -> always exactly 2 rows of 3 groups each.",
+  "cases": [
+    {
+      "name": "pair-1",
+      "pub_a_b64": "/M05mfNvcN7SRFXllrfxRraq2ETnyjmg6tS198yXLyc=",
+      "pub_b_b64": "zTpON7ndkloGJuubvDlhPxHp5tvVh3JC3GH86KZIsAI=",
+      "lexicographically_first": "pub_a",
+      "safety_number_computed_a_then_b": "61441 19919 37094 75475 94620 77004",
+      "safety_number_computed_b_then_a": "61441 19919 37094 75475 94620 77004",
+      "symmetric": true,
+      "group_count": 6,
+      "digits_per_group": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "formatted_rows": [
+        [
+          "61441",
+          "19919",
+          "37094"
+        ],
+        [
+          "75475",
+          "94620",
+          "77004"
+        ]
+      ]
+    },
+    {
+      "name": "pair-2",
+      "pub_a_b64": "5d+O/j7FKWqJtP+vBGUvOEUccbLwofv8SKivnaG11yQ=",
+      "pub_b_b64": "XzF8lxrFHapGCut7kNkgV0jq8YyS5wMGXfCfxDvIBl8=",
+      "lexicographically_first": "pub_a",
+      "safety_number_computed_a_then_b": "06951 81894 31695 47945 63479 89996",
+      "safety_number_computed_b_then_a": "06951 81894 31695 47945 63479 89996",
+      "symmetric": true,
+      "group_count": 6,
+      "digits_per_group": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "formatted_rows": [
+        [
+          "06951",
+          "81894",
+          "31695"
+        ],
+        [
+          "47945",
+          "63479",
+          "89996"
+        ]
+      ]
+    },
+    {
+      "name": "pair-3",
+      "pub_a_b64": "Pda0HiyK/PVY7onHtK0nIboahK1Iemr6CvhHN3NbSl0=",
+      "pub_b_b64": "HXJrGDtE13fRs1G0j+UcdymAX9Cr8UvamrylT4Te7z0=",
+      "lexicographically_first": "pub_b",
+      "safety_number_computed_a_then_b": "65625 33785 96549 31244 72458 01727",
+      "safety_number_computed_b_then_a": "65625 33785 96549 31244 72458 01727",
+      "symmetric": true,
+      "group_count": 6,
+      "digits_per_group": [
+        5,
+        5,
+        5,
+        5,
+        5,
+        5
+      ],
+      "formatted_rows": [
+        [
+          "65625",
+          "33785",
+          "96549"
+        ],
+        [
+          "31244",
+          "72458",
+          "01727"
+        ]
+      ]
+    }
+  ]
+}

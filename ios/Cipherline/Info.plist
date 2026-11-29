@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- ProMotion: without this iOS caps the app's animations/scrolling at 60 fps on 120 Hz iPhones (owner 2026-11-25). -->
+	<key>CADisableMinimumFrameDurationOnPhone</key>
+	<true/>
+	<key>CLGitSha</key>
+	<string>$(CL_GIT_SHA)</string>
+	<key>CLAttestSecret</key>
+	<string>$(CL_ATTEST_SECRET)</string>
+	<key>CLEnv</key>
+	<string>$(CL_ENV)</string>
+	<!-- App themes: the system splash is Dark in every theme and every OS appearance (the OS draws it before app code). -->
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+	</dict>
+	<!-- Background pushes ({t: wake}): pull, decrypt and notify while suspended. -->
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>remote-notification</string>
+		<string>voip</string>
+		<string>audio</string>
+		<string>processing</string>
+	</array>
+	<!-- Scheduled encrypted backups (Core/BackupTask.swift). -->
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>chat.cipherline.backup.periodic</string>
+	</array>
+	<!-- Screen share (calls-os): LiveKit finds the broadcast extension + the app group through these. -->
+	<key>RTCAppGroupIdentifier</key>
+	<string>group.chat.cipherline.app</string>
+	<key>RTCScreenSharingExtension</key>
+	<string>chat.cipherline.app.broadcast</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Cipherline uses the microphone for calls. Call audio is end-to-end encrypted.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Cipherline saves a keepsake card to Photos only when you tap "Save image".</string>
+	<key>NSFaceIDUsageDescription</key>
+	<string>Cipherline uses Face ID to unlock the app when Screen Lock is on, and to confirm it’s you when you approve a new device. Your passcode or PIN always works too.</string>
+	<!-- The Bluetooth key is always declared (owner 2026-11-23): the CoreBluetooth code is linked into every build, and App Store upload checks
+	     flag a missing purpose string (ITMS-90683). The local-network key is always declared too: the own-device history transfer (Settings,
+	     Storage, Transfer from another device, and the history offer after sign-in) is the only way history moves between devices and runs in
+	     every build (transfer-signin; the CL_NEAR_TRANSFER flag is retired). Proximity sign-in stays behind CLNearSignin. -->
+	<key>NSBluetoothAlwaysUsageDescription</key>
+	<string>Cipherline uses Bluetooth only while you add a device, to check that it’s next to you.</string>
+	<key>NSLocalNetworkUsageDescription</key>
+	<string>Cipherline connects to your other device on this network only while you add a device or move your history. Nothing goes through our servers.</string>
+	<key>CLNearSignin</key>
+	<string>$(CL_NEAR_SIGNIN)</string>
+	<key>CLLinkPreviews</key>
+	<string>$(CL_LINK_PREVIEWS)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Cipherline uses the camera for video calls (end-to-end encrypted), to take a photo to send in a chat, and to scan QR codes for sign-in and verification. Nothing is recorded or kept by Cipherline.</string>
+	<!-- "Open in Cipherline": files from other apps can be shared into a chat. -->
+	<key>LSSupportsOpeningDocumentsInPlace</key>
+	<false/>
+	<!-- the cipherline scheme (invite and ref links, desktop's scheme). The cipherline.chat/invite/ universal link
+	     needs the associated-domains entitlement AND the website's apple-app-site-association: see docs/handoff/srv-lifecycle.md. -->
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>chat.cipherline.app</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>cipherline</string>
+			</array>
+		</dict>
+		<!-- share-redo: the Share Extension's "Open chat" opens the app with cipherline-share://open?t=<one-time token> (ShareStore). -->
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>chat.cipherline.share</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>cipherline-share</string>
+			</array>
+		</dict>
+	</array>
+	<key>CFBundleDocumentTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleTypeName</key>
+			<string>File</string>
+			<key>CFBundleTypeRole</key>
+			<string>Viewer</string>
+			<key>LSHandlerRank</key>
+			<string>Alternate</string>
+			<key>LSItemContentTypes</key>
+			<array>
+				<string>public.data</string>
+				<string>public.image</string>
+			</array>
+		</dict>
+	</array>
+	<!-- Communication notifications (sender picture). -->
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>INSendMessageIntent</string>
+		<string>INStartCallIntent</string>
+		<string>INStartVideoCallIntent</string>
+	</array>
+</dict>
+</plist>

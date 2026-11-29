@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- share-redo: Sharing Shortcuts (Direct Share). Dynamic shortcuts in this category (share/ShareShortcuts.kt: your newest chats and
+     channels) appear in the system share sheet's top row; picking one opens ShareActivity with it preselected. -->
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <share-target android:targetClass="chat.cipherline.nativeapp.share.ShareActivity">
+        <data android:mimeType="*/*" />
+        <category android:name="chat.cipherline.app.category.SHARE_TARGET" />
+    </share-target>
+</shortcuts>

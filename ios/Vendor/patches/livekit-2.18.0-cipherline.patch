@@ -1,0 +1,1064 @@
+diff -ruN a/Sources/LiveKit/Audio/AudioSessionEngineObserver.swift b/Sources/LiveKit/Audio/AudioSessionEngineObserver.swift
+--- a/Sources/LiveKit/Audio/AudioSessionEngineObserver.swift	2026-11-24 00:22:37.896554399 +0000
++++ b/Sources/LiveKit/Audio/AudioSessionEngineObserver.swift	2026-11-24 00:22:37.922554636 +0000
+@@ -64,9 +64,19 @@
+         set { _state.mutate { $0.isSpeakerOutputPreferred = newValue } }
+     }
+ 
++    /// CIPHERLINE PATCH: add `.mixWithOthers` to whatever category options the automatic configuration picks (a screen share is running: the
++    /// shared app's own sound must not interrupt the call, and the call must not interrupt it). Applies at once when the session is live.
++    /// Default `false` = stock behaviour. Used only on the in-call path (`.playAndRecord`); `.playback` already mixes.
++    public var isMixWithOthersEnabled: Bool {
++        get { _state.isMixWithOthersEnabled }
++        set { _state.mutate { $0.isMixWithOthersEnabled = newValue } }
++    }
++
+     struct State {
+         var next: (any AudioEngineObserver)?
+ 
++        var isMixWithOthersEnabled: Bool = false
++
+         var isAutomaticConfigurationEnabled: Bool = true
+         var isAutomaticDeactivationEnabled: Bool = true
+         var isSpeakerOutputPreferred: Bool = true
+@@ -97,6 +107,7 @@
+         _state.onDidMutate = { [weak self] new, old in
+             guard let self,
+                   new.isSpeakerOutputPreferred != old.isSpeakerOutputPreferred ||
++                  new.isMixWithOthersEnabled != old.isMixWithOthersEnabled ||
+                   new.isPlatformVoiceProcessingExpected != old.isPlatformVoiceProcessingExpected else { return }
+             do {
+                 try configureIfNeeded(oldState: old, newState: new)
+@@ -210,7 +221,9 @@
+ 
+             do {
+                 log("AudioSession configuring category to: \(config.category), mode: \(config.mode)")
+-                try session.setCategory(config.category, mode: config.mode, options: config.categoryOptions)
++                var options = config.categoryOptions
++                if newState.isMixWithOthersEnabled, config.category == .playAndRecord { options.insert(.mixWithOthers) } // CIPHERLINE PATCH
++                try session.setCategory(config.category, mode: config.mode, options: options)
+                 // Request WebRTC's preferred IO buffer duration (0.02s / 20ms, defined as
+                 // RTCAudioSessionHighPerformanceIOBufferDuration in RTCAudioSessionConfiguration.m).
+                 // WebRTC also sets this internally via RTCAudioSession+Configuration.mm when
+diff -ruN a/Sources/LiveKit/Audio/ExternalAudioLoopbackCheck.swift b/Sources/LiveKit/Audio/ExternalAudioLoopbackCheck.swift
+--- a/Sources/LiveKit/Audio/ExternalAudioLoopbackCheck.swift	1970-01-01 00:00:00.000000000 +0000
++++ b/Sources/LiveKit/Audio/ExternalAudioLoopbackCheck.swift	2026-11-24 00:22:37.922554636 +0000
+@@ -0,0 +1,258 @@
++/*
++ * Cipherline addition (DEBUG builds only; not compiled into Release). Apache-2.0, like the rest of the package.
++ *
++ * An in-process, serverless proof of the share-audio path: a tone is pulled through an `ExternalAudioSource` on its OWN factory,
++ * sent over a real WebRTC peer connection (Opus, optionally frame-encrypted with AES-GCM exactly like the helper connection) to a
++ * second peer connection on ANOTHER factory whose "speaker" is a PCM sink, and what comes out is measured. It touches neither the
++ * microphone nor the process-wide factory / audio session, so it can run next to a live call and show the call is unaffected.
++ */
++
++#if os(iOS) && DEBUG
++
++import AudioToolbox
++import AVFoundation
++import Foundation
++
++internal import LiveKitWebRTC
++
++public enum ExternalAudioLoopbackCheck {
++    public struct Scenario: Sendable {
++        public let name: String
++        public let connected: Bool
++        public let sentBuffers: Int
++        public let receivedSamples: Int
++        public let peak: Int
++        public let hz: Double
++        public let toneHeard: Bool
++        public let expectedToneHeard: Bool
++        public var ok: Bool { connected == true && toneHeard == expectedToneHeard }
++    }
++
++    public struct Report: Sendable {
++        public var scenarios: [Scenario] = []
++        public var sessionBefore = ""
++        public var sessionAfter = ""
++        public var ok: Bool { !scenarios.isEmpty && scenarios.allSatisfy(\.ok) && sessionBefore == sessionAfter }
++        public var summary: String {
++            scenarios.map { "\($0.name): connected=\($0.connected) sent=\($0.sentBuffers) rx=\($0.receivedSamples) peak=\($0.peak) hz=\(Int($0.hz)) tone=\($0.toneHeard) (want \($0.expectedToneHeard)) \($0.ok ? "OK" : "FAIL")" }
++                .joined(separator: "\n") + "\nsession before=\(sessionBefore) after=\(sessionAfter) \(sessionBefore == sessionAfter ? "unchanged" : "CHANGED")"
++        }
++    }
++
++    /// Runs plain, E2EE with the right key (tone must arrive) and E2EE with the wrong key (tone must NOT arrive). ~15 s.
++    public static func run(toneHz: Double = 440, seconds: Double = 4) async -> Report {
++        await withCheckedContinuation { (c: CheckedContinuation<Report, Never>) in
++            DispatchQueue.global(qos: .userInitiated).async {
++                var report = Report()
++                report.sessionBefore = session()
++                report.scenarios.append(scenario("plain", tone: toneHz, seconds: seconds, sendKey: nil, receiveKey: nil, expectTone: true))
++                report.scenarios.append(scenario("e2ee-same-key", tone: toneHz, seconds: seconds, sendKey: key(1), receiveKey: key(1), expectTone: true))
++                report.scenarios.append(scenario("e2ee-wrong-key", tone: toneHz, seconds: seconds, sendKey: key(1), receiveKey: key(2), expectTone: false))
++                report.sessionAfter = session()
++                c.resume(returning: report)
++            }
++        }
++    }
++
++    private static func key(_ seed: UInt8) -> Data { Data((0..<32).map { UInt8(truncatingIfNeeded: ($0 &* 7) &+ Int(seed) &* 31) }) }
++    private static func session() -> String {
++        let s = AVAudioSession.sharedInstance()
++        return "\(s.category.rawValue)/\(s.mode.rawValue)/\(s.categoryOptions.rawValue)"
++    }
++
++    private static func provider(_ k: Data) -> BaseKeyProvider {
++        let p = BaseKeyProvider(options: KeyProviderOptions(sharedKey: true, ratchetSalt: "LKFrameEncryptionKey".data(using: .utf8)!, ratchetWindowSize: 0,
++                                                            failureTolerance: -1, keyRingSize: 16, discardFrameWhenCryptorNotReady: true, keyDerivationAlgorithm: .hkdf))
++        p.setKey(keyData: k, index: 0)
++        return p
++    }
++
++    // MARK: one scenario (blocking, on a GCD thread)
++
++    private static func scenario(_ name: String, tone: Double, seconds: Double, sendKey: Data?, receiveKey: Data?, expectTone: Bool) -> Scenario {
++        func fail(_ why: String) -> Scenario { Scenario(name: name + " [" + why + "]", connected: false, sentBuffers: 0, receivedSamples: 0, peak: 0, hz: 0, toneHeard: false, expectedToneHeard: expectTone) }
++
++        // Sender: its OWN factory, audio device = the tone. Receiver: ANOTHER factory whose speaker is a PCM sink.
++        let phase = PhaseBox()
++        let source = ExternalAudioSource(pull: { dst, frames in
++            let step = 2 * Double.pi * tone / 48_000
++            var p = phase.value
++            for i in 0..<frames { dst[i] = Int16(sin(p) * 0.5 * 32767); p += step }
++            phase.value = p.truncatingRemainder(dividingBy: 2 * .pi)
++        })
++        let senderFactory = source.rtcFactory()
++        let sink = SinkDevice()
++        let receiverFactory = LKRTCPeerConnectionFactory(encoderFactory: RTC.encoderFactory, decoderFactory: RTC.decoderFactory, audioDevice: sink)
++
++        let config = LKRTCConfiguration.liveKitDefault()
++        let constraints = LKRTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: nil)
++        let a = Peer(), b = Peer()
++        guard let senderPC = senderFactory.peerConnection(with: config, constraints: constraints, delegate: a),
++              let receiverPC = receiverFactory.peerConnection(with: config, constraints: constraints, delegate: b) else { return fail("pc") }
++        a.remote = receiverPC; b.remote = senderPC
++
++        let audioSource = senderFactory.audioSource(with: LKRTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: [
++            "googEchoCancellation": "false", "googAutoGainControl": "false", "googNoiseSuppression": "false", "googHighpassFilter": "false", "googTypingNoiseDetection": "false"]))
++        let track = senderFactory.audioTrack(with: audioSource, trackId: "loop-" + UUID().uuidString)
++        guard let sender = senderPC.add(track, streamIds: ["loop"]) else { return fail("add") }
++
++        nonisolated(unsafe) var senderCryptor: LKRTCFrameCryptor?
++        nonisolated(unsafe) var receiverCryptor: LKRTCFrameCryptor?
++        if let sendKey {
++            senderCryptor = LKRTCFrameCryptor(factory: senderFactory, rtpSender: sender, participantId: "loop", algorithm: .aesGcm, keyProvider: provider(sendKey).rtcKeyProvider)
++            senderCryptor?.enabled = true
++        }
++        nonisolated(unsafe) let receiverProvider = receiveKey.map(provider)
++        b.onReceiver = { receiver in
++            guard let receiverProvider else { return }
++            receiverCryptor = LKRTCFrameCryptor(factory: receiverFactory, rtpReceiver: receiver, participantId: "loop", algorithm: .aesGcm, keyProvider: receiverProvider.rtcKeyProvider)
++            receiverCryptor?.enabled = true
++        }
++
++        // Offer / answer, candidates after both descriptions are set.
++        guard let offer = sync({ senderPC.offer(for: constraints, completionHandler: $0) }) else { return fail("offer") }
++        if let e = syncError({ senderPC.setLocalDescription(offer, completionHandler: $0) }) { return fail("setLocal \(e.localizedDescription)") }
++        if let e = syncError({ receiverPC.setRemoteDescription(offer, completionHandler: $0) }) { return fail("setRemote \(e.localizedDescription)") }
++        guard let answer = sync({ receiverPC.answer(for: constraints, completionHandler: $0) }) else { return fail("answer") }
++        if let e = syncError({ receiverPC.setLocalDescription(answer, completionHandler: $0) }) { return fail("setLocal(b) \(e.localizedDescription)") }
++        if let e = syncError({ senderPC.setRemoteDescription(answer, completionHandler: $0) }) { return fail("setRemote(a) \(e.localizedDescription)") }
++        a.flush(); b.flush()
++
++        // Wait for connection (up to 8 s), then play the tone and measure the receiver's speaker.
++        var connected = false
++        for _ in 0..<80 { if senderPC.connectionState == .connected && receiverPC.connectionState == .connected { connected = true; break }; Thread.sleep(forTimeInterval: 0.1) }
++        let measureStart = Date()
++        Thread.sleep(forTimeInterval: seconds)
++        let samples = sink.takeSamples(since: measureStart.addingTimeInterval(seconds * 0.4)) // skip the ramp-up
++        let m = measure(samples, seconds: seconds * 0.6, tone: tone)
++        let sent = source.deliveredBuffers
++
++        // Teardown: cryptors first, then connections, then factories.
++        senderCryptor?.enabled = false; receiverCryptor?.enabled = false
++        senderCryptor = nil; receiverCryptor = nil
++        senderPC.close(); receiverPC.close()
++        a.remote = nil; b.remote = nil
++        source.release()
++        RTC.park(receiverFactory)
++        sink.stop()
++        return Scenario(name: name, connected: connected, sentBuffers: sent, receivedSamples: samples.count, peak: m.peak, hz: m.hz, toneHeard: m.heard, expectedToneHeard: expectTone)
++    }
++
++    private static func measure(_ s: [Int16], seconds: Double, tone: Double) -> (peak: Int, hz: Double, heard: Bool) {
++        guard s.count > 480 else { return (0, 0, false) }
++        let peak = s.map { abs(Int($0)) }.max() ?? 0
++        var up = 0; for i in 1..<s.count where s[i - 1] < 0 && s[i] >= 0 { up += 1 }
++        let hz = Double(up) / (Double(s.count) / 48_000)
++        let heard = peak > 3000 && abs(hz - tone) < tone * 0.06
++        return (peak, hz, heard)
++    }
++
++    private static func sync(_ call: (@escaping @Sendable (LKRTCSessionDescription?, Error?) -> Void) -> Void) -> LKRTCSessionDescription? {
++        let sem = DispatchSemaphore(value: 0)
++        nonisolated(unsafe) var out: LKRTCSessionDescription?
++        call { sd, _ in out = sd; sem.signal() }
++        _ = sem.wait(timeout: .now() + 10)
++        return out
++    }
++
++    private static func syncError(_ call: (@escaping @Sendable (Error?) -> Void) -> Void) -> Error? {
++        let sem = DispatchSemaphore(value: 0)
++        nonisolated(unsafe) var out: Error?
++        call { e in out = e; sem.signal() }
++        _ = sem.wait(timeout: .now() + 10)
++        return out
++    }
++
++    private final class PhaseBox: @unchecked Sendable { var value = 0.0 }
++
++    // MARK: peer connection delegate: trickle candidates to the other side once it can take them
++
++    private final class Peer: NSObject, LKRTCPeerConnectionDelegate, @unchecked Sendable {
++        private let lock = NSLock()
++        private var pending: [LKRTCIceCandidate] = []
++        private var ready = false
++        var remote: LKRTCPeerConnection?
++        var onReceiver: (@Sendable (LKRTCRtpReceiver) -> Void)?
++
++        func flush() {
++            lock.lock(); ready = true; let p = pending; pending = []; let r = remote; lock.unlock()
++            for c in p { r?.add(c) { _ in } }
++        }
++
++        func peerConnection(_: LKRTCPeerConnection, didGenerate candidate: LKRTCIceCandidate) {
++            lock.lock(); let go = ready; let r = remote; if !go { pending.append(candidate) }; lock.unlock()
++            if go { r?.add(candidate) { _ in } }
++        }
++        func peerConnection(_: LKRTCPeerConnection, didAdd rtpReceiver: LKRTCRtpReceiver, streams: [LKRTCMediaStream]) { onReceiver?(rtpReceiver) }
++        func peerConnectionShouldNegotiate(_: LKRTCPeerConnection) {}
++        func peerConnection(_: LKRTCPeerConnection, didChange _: LKRTCSignalingState) {}
++        func peerConnection(_: LKRTCPeerConnection, didAdd _: LKRTCMediaStream) {}
++        func peerConnection(_: LKRTCPeerConnection, didRemove _: LKRTCMediaStream) {}
++        func peerConnection(_: LKRTCPeerConnection, didChange _: LKRTCIceConnectionState) {}
++        func peerConnection(_: LKRTCPeerConnection, didChange _: LKRTCIceGatheringState) {}
++        func peerConnection(_: LKRTCPeerConnection, didRemove _: [LKRTCIceCandidate]) {}
++        func peerConnection(_: LKRTCPeerConnection, didOpen _: LKRTCDataChannel) {}
++    }
++
++    // MARK: a "speaker" that keeps what is played
++
++    private final class SinkDevice: NSObject, LKRTCAudioDevice, @unchecked Sendable {
++        private let lock = NSLock()
++        private var delegate: LKRTCAudioDeviceDelegate?
++        private var initialized = false, playoutInit = false, playing = false, recInit = false, recording = false
++        private var gen = 0
++        private var stamped: [(Date, [Int16])] = []
++
++        var deviceInputSampleRate: Double { 48_000 }
++        var inputIOBufferDuration: TimeInterval { 0.01 }
++        var inputNumberOfChannels: Int { 1 }
++        var inputLatency: TimeInterval { 0 }
++        var deviceOutputSampleRate: Double { 48_000 }
++        var outputIOBufferDuration: TimeInterval { 0.01 }
++        var outputNumberOfChannels: Int { 1 }
++        var outputLatency: TimeInterval { 0 }
++        var isInitialized: Bool { lock.lock(); defer { lock.unlock() }; return initialized }
++        func initialize(with delegate: LKRTCAudioDeviceDelegate) -> Bool { lock.lock(); self.delegate = delegate; initialized = true; lock.unlock(); return true }
++        func terminateDevice() -> Bool { stop(); return true }
++        var isPlayoutInitialized: Bool { lock.lock(); defer { lock.unlock() }; return playoutInit }
++        func initializePlayout() -> Bool { lock.lock(); playoutInit = true; lock.unlock(); return true }
++        var isPlaying: Bool { lock.lock(); defer { lock.unlock() }; return playing }
++        var isRecordingInitialized: Bool { lock.lock(); defer { lock.unlock() }; return recInit }
++        func initializeRecording() -> Bool { lock.lock(); recInit = true; lock.unlock(); return true }
++        var isRecording: Bool { lock.lock(); defer { lock.unlock() }; return recording }
++        func startRecording() -> Bool { lock.lock(); recording = true; lock.unlock(); return true } // nothing is ever recorded
++        func stopRecording() -> Bool { lock.lock(); recording = false; lock.unlock(); return true }
++
++        func startPlayout() -> Bool {
++            lock.lock(); guard !playing, let d = delegate else { let p = playing; lock.unlock(); return p }
++            playing = true; gen += 1; let g = gen; lock.unlock()
++            nonisolated(unsafe) let get = d.getPlayoutData
++            let t = Thread { [weak self] in
++                let frames = 480
++                let buf = UnsafeMutablePointer<Int16>.allocate(capacity: frames); defer { buf.deallocate() }
++                var next = Date()
++                while let self, self.current(g) {
++                    next += 0.01; let wait = next.timeIntervalSinceNow; if wait > 0 { Thread.sleep(forTimeInterval: wait) } else if wait < -0.1 { next = Date() }
++                    var list = AudioBufferList(mNumberBuffers: 1, mBuffers: AudioBuffer(mNumberChannels: 1, mDataByteSize: UInt32(frames * 2), mData: buf))
++                    var flags = AudioUnitRenderActionFlags()
++                    var stamp = AudioTimeStamp(); stamp.mFlags = [.sampleTimeValid]
++                    if get(&flags, &stamp, 0, UInt32(frames), &list) == noErr {
++                        let copy = Array(UnsafeBufferPointer(start: buf, count: frames))
++                        self.lock.lock(); self.stamped.append((Date(), copy)); self.lock.unlock()
++                    }
++                }
++            }
++            t.name = "chat.cipherline.loopback-sink"; t.start()
++            return true
++        }
++        func stopPlayout() -> Bool { lock.lock(); playing = false; gen += 1; lock.unlock(); return true }
++        private func current(_ g: Int) -> Bool { lock.lock(); defer { lock.unlock() }; return playing && gen == g }
++        func stop() { lock.lock(); playing = false; recording = false; gen += 1; delegate = nil; lock.unlock() }
++        func takeSamples(since: Date) -> [Int16] {
++            lock.lock(); defer { lock.unlock() }
++            return stamped.filter { $0.0 >= since }.flatMap { $0.1 }
++        }
++    }
++}
++
++#endif
+diff -ruN a/Sources/LiveKit/Audio/ExternalAudioSource.swift b/Sources/LiveKit/Audio/ExternalAudioSource.swift
+--- a/Sources/LiveKit/Audio/ExternalAudioSource.swift	1970-01-01 00:00:00.000000000 +0000
++++ b/Sources/LiveKit/Audio/ExternalAudioSource.swift	2026-11-24 00:22:37.922554636 +0000
+@@ -0,0 +1,251 @@
++/*
++ * Cipherline addition to the vendored LiveKit Swift SDK (see ios/Vendor/LiveKit/CIPHERLINE-PATCHES.md). Apache-2.0, like the rest of
++ * the package (the original files keep their LiveKit copyright headers; this file is new).
++ *
++ * Share audio as its own stream: a peer-connection factory per Room whose AUDIO DEVICE is not the microphone but a pull
++ * source the app feeds with PCM (the broadcast extension's app audio). The process-wide factory / audio device module /
++ * `AudioManager` are never touched by a Room that uses it.
++ */
++
++#if os(iOS)
++
++import AudioToolbox
++import AVFoundation
++import Foundation
++
++internal import LiveKitWebRTC
++
++// Plain lock helper: no `Sendable` requirement on what the body returns (WebRTC objects are not Sendable).
++private extension NSLock {
++    func sync<T>(_ body: () -> T) -> T { lock(); defer { unlock() }; return body() }
++}
++
++/// Carries a WebRTC delegate (not `Sendable`) onto the pacing thread; it is only ever called from that one thread.
++private struct DelegateBox: @unchecked Sendable { let value: LKRTCAudioDeviceDelegate }
++
++// MARK: - Extension -> app hand-off
++
++/// One ReplayKit `.audioApp` sample exactly as the broadcast extension sent it: the stream description plus the raw bytes.
++public struct ShareAudioPacket: @unchecked Sendable {
++    public let format: AudioStreamBasicDescription
++    /// Frames (samples per channel).
++    public let frames: Int
++    public let data: Data
++
++    public init(format: AudioStreamBasicDescription, frames: Int, data: Data) {
++        self.format = format
++        self.frames = frames
++        self.data = data
++    }
++}
++
++/// Where the broadcast's app audio goes. NOT the microphone: with no handler attached the audio is neither requested from the
++/// extension nor kept; with one attached the extension is told `wantsAudio(true)` and every packet is handed over.
++public final class ShareAudioTap: @unchecked Sendable {
++    public static let shared = ShareAudioTap()
++
++    private let lock = NSLock()
++    private var handler: (@Sendable (ShareAudioPacket) -> Void)?
++    private var observers: [UUID: @Sendable (Bool) -> Void] = [:]
++
++    public var isAttached: Bool { lock.sync { handler != nil } }
++
++    /// Starts receiving (and makes the extension send) app audio. Replaces any earlier handler.
++    public func attach(_ handler: @escaping @Sendable (ShareAudioPacket) -> Void) {
++        let (changed, obs): (Bool, [@Sendable (Bool) -> Void]) = lock.sync {
++            let was = self.handler != nil
++            self.handler = handler
++            return (!was, Array(observers.values))
++        }
++        if changed { obs.forEach { $0(true) } }
++    }
++
++    /// Stops receiving; the extension is told to stop sending.
++    public func detach() {
++        let (changed, obs): (Bool, [@Sendable (Bool) -> Void]) = lock.sync {
++            let was = handler != nil
++            handler = nil
++            return (was, Array(observers.values))
++        }
++        if changed { obs.forEach { $0(false) } }
++    }
++
++    func deliver(_ packet: ShareAudioPacket) {
++        let h = lock.sync { handler }
++        h?(packet)
++    }
++
++    func observeWanted(_ block: @escaping @Sendable (Bool) -> Void) -> UUID {
++        let id = UUID()
++        lock.sync { observers[id] = block }
++        return id
++    }
++
++    func removeObserver(_ id: UUID) {
++        lock.sync { observers[id] = nil }
++    }
++}
++
++// MARK: - The audio device
++
++/// A recording-only audio source for ONE Room's own factory. `pull` is called every 10 ms on a dedicated thread and must fill
++/// `frames` (480) 48 kHz mono Int16 samples (zeros when it has nothing). Playout is a no-op: nothing is ever rendered.
++public final class ExternalAudioSource: NSObject, @unchecked Sendable {
++    public static let sampleRate = 48_000
++    public static let framesPerBuffer = 480
++    public typealias Pull = @Sendable (_ destination: UnsafeMutablePointer<Int16>, _ frames: Int) -> Void
++
++    private let device: ExternalAudioDevice
++    private let factoryLock = NSLock()
++    private var factory: LKRTCPeerConnectionFactory?
++
++    public init(pull: @escaping Pull) {
++        device = ExternalAudioDevice(pull: pull)
++        super.init()
++    }
++
++    /// Whether WebRTC has started the recording side (a sender with audio is live on this source's factory).
++    public var isRecording: Bool { device.isRecording }
++
++    /// 10 ms buffers handed to WebRTC so far (diagnostics).
++    public var deliveredBuffers: Int { device.deliveredBuffers }
++
++    /// Hand the Room's own factory to the release queue (its destructor blocks on WebRTC threads). Call after the Room is disconnected;
++    /// a later use of this source would build a fresh factory.
++    public func release() {
++        let f = factoryLock.sync { () -> LKRTCPeerConnectionFactory? in let f = factory; factory = nil; return f }
++        _ = device.stopRecording()
++        if let f { RTC.park(f) }
++    }
++
++    /// The Room's own factory, created on first use. Not the process-wide one.
++    func rtcFactory() -> LKRTCPeerConnectionFactory {
++        factoryLock.sync {
++            if let factory { return factory }
++            // The stock factory initialises SSL and the field trials once per process; reuse that (the call is up, so it exists).
++            _ = RTC.peerConnectionFactory
++            let f = LKRTCPeerConnectionFactory(encoderFactory: RTC.encoderFactory,
++                                               decoderFactory: RTC.decoderFactory,
++                                               audioDevice: device)
++            factory = f
++            return f
++        }
++    }
++}
++
++final class ExternalAudioDevice: NSObject, LKRTCAudioDevice, @unchecked Sendable {
++    private let pull: ExternalAudioSource.Pull
++    private let lock = NSLock()
++    private var delegate: LKRTCAudioDeviceDelegate?
++    private var initialized = false
++    private var playoutInitialized = false
++    private var playing = false
++    private var recordingInitialized = false
++    private var recording = false
++    private var generation = 0
++    private var delivered = 0
++
++    init(pull: @escaping ExternalAudioSource.Pull) {
++        self.pull = pull
++        super.init()
++    }
++
++    var deliveredBuffers: Int { lock.sync { delivered } }
++
++    // MARK: Format (mono, 48 kHz, 10 ms, both directions)
++
++    var deviceInputSampleRate: Double { Double(ExternalAudioSource.sampleRate) }
++    var inputIOBufferDuration: TimeInterval { 0.01 }
++    var inputNumberOfChannels: Int { 1 }
++    var inputLatency: TimeInterval { 0 }
++    var deviceOutputSampleRate: Double { Double(ExternalAudioSource.sampleRate) }
++    var outputIOBufferDuration: TimeInterval { 0.01 }
++    var outputNumberOfChannels: Int { 1 }
++    var outputLatency: TimeInterval { 0 }
++
++    // MARK: Lifecycle
++
++    var isInitialized: Bool { lock.sync { initialized } }
++
++    func initialize(with delegate: LKRTCAudioDeviceDelegate) -> Bool {
++        lock.sync { self.delegate = delegate; initialized = true }
++        return true
++    }
++
++    func terminateDevice() -> Bool {
++        _ = stopRecording()
++        lock.sync { delegate = nil; initialized = false; playoutInitialized = false; playing = false; recordingInitialized = false }
++        return true
++    }
++
++    // MARK: Playout (no-op)
++
++    var isPlayoutInitialized: Bool { lock.sync { playoutInitialized } }
++    func initializePlayout() -> Bool { lock.sync { playoutInitialized = true }; return true }
++    var isPlaying: Bool { lock.sync { playing } }
++    func startPlayout() -> Bool { lock.sync { playing = true }; return true }
++    func stopPlayout() -> Bool { lock.sync { playing = false }; return true }
++
++    // MARK: Recording (paced from `pull`)
++
++    var isRecordingInitialized: Bool { lock.sync { recordingInitialized } }
++    func initializeRecording() -> Bool { lock.sync { recordingInitialized = true }; return true }
++    var isRecording: Bool { lock.sync { recording } }
++
++    func startRecording() -> Bool {
++        let started: (Int, LKRTCAudioDeviceDelegate)? = lock.sync {
++            guard !recording, let delegate else { return nil }
++            recording = true
++            generation += 1
++            return (generation, delegate)
++        }
++        guard let (gen, delegate) = started else { return lock.sync { recording } }
++        let box = DelegateBox(value: delegate)
++        let thread = Thread { [weak self] in self?.run(generation: gen, delegate: box.value) }
++        thread.name = "chat.cipherline.share-audio.pacer"
++        thread.qualityOfService = .userInteractive
++        thread.start()
++        return true
++    }
++
++    func stopRecording() -> Bool {
++        lock.sync { recording = false; generation += 1 }
++        return true
++    }
++
++    private func isCurrent(_ gen: Int) -> Bool { lock.sync { recording && generation == gen } }
++
++    private func run(generation gen: Int, delegate: LKRTCAudioDeviceDelegate) {
++        let frames = ExternalAudioSource.framesPerBuffer
++        var timebase = mach_timebase_info_data_t()
++        mach_timebase_info(&timebase)
++        func absolute(_ ns: UInt64) -> UInt64 { ns * UInt64(timebase.denom) / UInt64(timebase.numer) }
++        let period = absolute(10_000_000)
++        let late = absolute(60_000_000)
++        let buffer = UnsafeMutablePointer<Int16>.allocate(capacity: frames)
++        defer { buffer.deallocate() }
++        let deliver = delegate.deliverRecordedData
++        var sampleTime = 0.0
++        var next = mach_absolute_time()
++        while isCurrent(gen) {
++            next += period
++            let now = mach_absolute_time()
++            if now > next + late { next = now } // woke far too late (suspended / starved): resync instead of bursting
++            else if next > now { mach_wait_until(next) }
++            guard isCurrent(gen) else { break }
++            pull(buffer, frames)
++            var list = AudioBufferList(mNumberBuffers: 1,
++                                       mBuffers: AudioBuffer(mNumberChannels: 1, mDataByteSize: UInt32(frames * 2), mData: buffer))
++            var flags = AudioUnitRenderActionFlags()
++            var stamp = AudioTimeStamp()
++            stamp.mSampleTime = sampleTime
++            stamp.mHostTime = mach_absolute_time()
++            stamp.mFlags = [.sampleTimeValid, .hostTimeValid]
++            _ = withUnsafePointer(to: &list) { deliver(&flags, &stamp, 1, UInt32(frames), $0, nil, nil) }
++            sampleTime += Double(frames)
++            lock.sync { delivered += 1 }
++        }
++    }
++}
++
++#endif
+diff -ruN a/Sources/LiveKit/Broadcast/BroadcastScreenCapturer.swift b/Sources/LiveKit/Broadcast/BroadcastScreenCapturer.swift
+--- a/Sources/LiveKit/Broadcast/BroadcastScreenCapturer.swift	2026-11-24 00:22:37.896554399 +0000
++++ b/Sources/LiveKit/Broadcast/BroadcastScreenCapturer.swift	2026-11-24 00:22:37.923554645 +0000
+@@ -88,15 +88,22 @@
+             let receiver = try await BroadcastReceiver(socketPath: socketPath)
+             log("Broadcast receiver connected", .debug)
+ 
++            // CIPHERLINE PATCH: broadcast audio goes ONLY to `ShareAudioTap` (the app's separate share-audio connection). It is never
++            // mixed into the microphone (`AudioManager.mixer.capture(appAudio:)` is no longer reachable from here), and the extension
++            // is asked for audio only while a tap is attached.
++            let wants = ShareAudioTap.shared.observeWanted { wanted in
++                Task { if wanted { try? await receiver.enableAudio() } else { try? await receiver.disableAudio() } }
++            }
++            defer { ShareAudioTap.shared.removeObserver(wants) }
+             try await withTaskCancellationHandler {
+-                if appAudio {
++                if ShareAudioTap.shared.isAttached {
+                     try await receiver.enableAudio()
+                 }
+ 
+                 for try await sample in receiver.incomingSamples {
+                     switch sample {
+                     case let .image(buffer, rotation): capture(buffer, rotation: rotation)
+-                    case let .audio(buffer): AudioManager.shared.mixer.capture(appAudio: buffer)
++                    case let .audioRaw(packet): ShareAudioTap.shared.deliver(packet)
+                     }
+                 }
+             } onCancel: {
+diff -ruN a/Sources/LiveKit/Broadcast/IPC/BroadcastAudioAdmit.swift b/Sources/LiveKit/Broadcast/IPC/BroadcastAudioAdmit.swift
+--- a/Sources/LiveKit/Broadcast/IPC/BroadcastAudioAdmit.swift	1970-01-01 00:00:00.000000000 +0000
++++ b/Sources/LiveKit/Broadcast/IPC/BroadcastAudioAdmit.swift	2026-11-24 00:22:37.924554654 +0000
+@@ -0,0 +1,52 @@
++// CIPHERLINE PATCH (new file): what the broadcast extension does with each ReplayKit `.audioApp` buffer, as a pure decision plus
++// numbers-only counters. Foundation only (no LiveKit, no ReplayKit), so `CipherlineLogicTests` compiles this very file.
++//
++// Why it exists: upstream sent every audio buffer in its own unordered, unbounded `Task` (packets could swap places, and a stalled
++// app side let them pile up in a process that is killed at 50 MB), and nothing said how many buffers were received, skipped or
++// dropped. The decision is separated from the I/O so the extension can report it and the app's "Last screen share" card can show it.
++
++import Foundation
++
++enum BroadcastAudioAdmit {
++    /// Most buffers allowed in flight (queued or being written). ReplayKit delivers ~50 per second, so 100 is two seconds of audio:
++    /// beyond that the app side is not keeping up and the newest buffers are dropped instead of growing the extension's memory.
++    static let maxInFlight = 100
++
++    enum Verdict: Equatable {
++        case send
++        /// The app has not asked for audio (no tap attached): nothing is encoded or sent.
++        case skipNotWanted
++        /// The app side is stalled: dropped, counted.
++        case dropBackpressure
++    }
++
++    static func decide(wanted: Bool, inFlight: Int) -> Verdict {
++        guard wanted else { return .skipNotWanted }
++        return inFlight >= maxInFlight ? .dropBackpressure : .send
++    }
++}
++
++/// Numbers only (no audio, no names): what happened to the `.audioApp` buffers in this broadcast.
++public struct BroadcastAudioCounters: Sendable, Equatable, Codable {
++    /// Buffers ReplayKit handed to the extension.
++    public var received = 0
++    /// Written to the socket towards the app.
++    public var forwarded = 0
++    /// Not forwarded because the app had not asked for audio (no tap attached yet / any more).
++    public var skippedNotWanted = 0
++    /// Dropped because too many were already waiting (the app side stalled).
++    public var droppedBackpressure = 0
++    /// The buffer could not be read or the socket write failed.
++    public var failed = 0
++    /// The app currently asks for audio (the last `wantsAudio` it sent).
++    public var wanted = false
++    /// How many times the app changed its mind (on/off), a sign the helper restarted.
++    public var wantChanges = 0
++    /// The first buffer's layout, as numbers (sample rate, channels, bits, flags): what ReplayKit really delivers on this phone.
++    public var firstRate = 0
++    public var firstChannels = 0
++    public var firstBits = 0
++    public var firstFlags = 0
++
++    public init() {}
++}
+diff -ruN a/Sources/LiveKit/Broadcast/IPC/BroadcastAudioCodec.swift b/Sources/LiveKit/Broadcast/IPC/BroadcastAudioCodec.swift
+--- a/Sources/LiveKit/Broadcast/IPC/BroadcastAudioCodec.swift	2026-11-24 00:22:37.896554399 +0000
++++ b/Sources/LiveKit/Broadcast/IPC/BroadcastAudioCodec.swift	2026-11-24 00:22:37.923554645 +0000
+@@ -38,20 +38,16 @@
+             throw Error.encodingFailed
+         }
+ 
+-        var count = 0
+-        var dataPointer: UnsafeMutablePointer<Int8>?
+-
+-        guard CMBlockBufferGetDataPointer(
+-            blockBuffer,
+-            atOffset: 0,
+-            lengthAtOffsetOut: nil,
+-            totalLengthOut: &count,
+-            dataPointerOut: &dataPointer,
+-        ) == kCMBlockBufferNoErr, let dataPointer else {
+-            throw Error.encodingFailed
++        // CIPHERLINE PATCH: copy the bytes out with `CMBlockBufferCopyDataBytes`. `CMBlockBufferGetDataPointer` only vouches for the
++        // first contiguous run, and the old code then read `totalLength` bytes from it.
++        let count = CMBlockBufferGetDataLength(blockBuffer)
++        guard count > 0 else { throw Error.encodingFailed }
++        var data = Data(count: count)
++        let status = data.withUnsafeMutableBytes { raw -> OSStatus in
++            guard let base = raw.baseAddress else { return kCMBlockBufferStructureAllocationFailedErr }
++            return CMBlockBufferCopyDataBytes(blockBuffer, atOffset: 0, dataLength: count, destination: base)
+         }
+-
+-        let data = Data(bytes: dataPointer, count: count)
++        guard status == kCMBlockBufferNoErr else { throw Error.encodingFailed }
+         let metadata = Metadata(
+             sampleCount: Int32(audioBuffer.numSamples),
+             description: basicDescription,
+diff -ruN a/Sources/LiveKit/Broadcast/IPC/BroadcastReceiver.swift b/Sources/LiveKit/Broadcast/IPC/BroadcastReceiver.swift
+--- a/Sources/LiveKit/Broadcast/IPC/BroadcastReceiver.swift	2026-11-24 00:22:37.897554408 +0000
++++ b/Sources/LiveKit/Broadcast/IPC/BroadcastReceiver.swift	2026-11-24 00:22:37.923554645 +0000
+@@ -24,7 +24,9 @@
+     /// Sample received from the other process with associated metadata.
+     enum IncomingSample {
+         case image(CVImageBuffer, VideoRotation)
+-        case audio(AVAudioPCMBuffer)
++        /// CIPHERLINE PATCH: the sample as it arrived (format description + bytes). The stock decode into an `AVAudioPCMBuffer` fails for
++        /// the big-endian packed 16-bit PCM ReplayKit delivers for `.audioApp`, and nothing here may reach the microphone mixer.
++        case audioRaw(ShareAudioPacket)
+     }
+ 
+     enum Error: Swift.Error {
+@@ -52,7 +54,6 @@
+         fileprivate let upstream: IPCChannel.AsyncMessageSequence<BroadcastIPCHeader>
+ 
+         private let imageCodec = BroadcastImageCodec()
+-        private let audioCodec = BroadcastAudioCodec()
+ 
+         func next() async throws -> IncomingSample? {
+             while let (header, payload) = try await upstream.next(), let payload {
+@@ -62,8 +63,8 @@
+                     return IncomingSample.image(imageBuffer, rotation)
+ 
+                 case let .audio(metadata):
+-                    let audioBuffer = try audioCodec.decode(payload, with: metadata)
+-                    return IncomingSample.audio(audioBuffer)
++                    // CIPHERLINE PATCH
++                    return IncomingSample.audioRaw(ShareAudioPacket(format: metadata.description, frames: Int(metadata.sampleCount), data: payload))
+ 
+                 default:
+                     log("Unhandled incoming message: \(header)", .debug)
+diff -ruN a/Sources/LiveKit/Broadcast/IPC/BroadcastUploader.swift b/Sources/LiveKit/Broadcast/IPC/BroadcastUploader.swift
+--- a/Sources/LiveKit/Broadcast/IPC/BroadcastUploader.swift	2026-11-24 00:22:37.897554408 +0000
++++ b/Sources/LiveKit/Broadcast/IPC/BroadcastUploader.swift	2026-11-24 00:22:37.923554645 +0000
+@@ -30,8 +30,16 @@
+         var isUploadingImage = false
+         var shouldUploadAudio = false
+         var messageLoopTask: AnyTaskCancellable?
++        // CIPHERLINE PATCH: audio is written by ONE task in arrival order (a Task per buffer could reorder), at most
++        // `BroadcastAudioAdmit.maxInFlight` buffers waiting, and every outcome is counted.
++        var audioInFlight = 0
++        var audioCounters = BroadcastAudioCounters()
++        var audioSender: AsyncStream<(BroadcastAudioCodec.Metadata, Data)>.Continuation?
+     }
+ 
++    /// CIPHERLINE PATCH: the audio counters so far (numbers only).
++    var audioCounters: BroadcastAudioCounters { state.mutate { $0.audioCounters } }
++
+     private let state = StateSync(State())
+ 
+     enum Error: Swift.Error {
+@@ -50,6 +58,24 @@
+             observer.log("IPCChannel returned error: \(error)")
+         }
+         state.mutate { $0.messageLoopTask = messageLoopTask }
++        startAudioSender()
++    }
++
++    /// CIPHERLINE PATCH: the single, ordered audio writer.
++    private func startAudioSender() {
++        let (stream, continuation) = AsyncStream<(BroadcastAudioCodec.Metadata, Data)>.makeStream(bufferingPolicy: .unbounded)
++        state.mutate { $0.audioSender = continuation }
++        let channel = self.channel
++        Task.detached { [weak self] in
++            for await (metadata, data) in stream {
++                var ok = true
++                do { try await channel.send(header: BroadcastIPCHeader.audio(metadata), payload: data) } catch { ok = false }
++                self?.state.mutate {
++                    $0.audioInFlight = max(0, $0.audioInFlight - 1)
++                    if ok { $0.audioCounters.forwarded += 1 } else { $0.audioCounters.failed += 1 }
++                }
++            }
++        }
+     }
+ 
+     deinit {
+@@ -63,6 +89,7 @@
+ 
+     /// Close the connection to the receiver.
+     func close() {
++        state.mutate { $0.audioSender?.finish(); $0.audioSender = nil }
+         channel.close()
+     }
+ 
+@@ -93,11 +120,31 @@
+                 throw error
+             }
+         case .audioApp:
+-            guard state.shouldUploadAudio else { return }
+-            let (metadata, audioData) = try audioCodec.encode(sampleBuffer)
+-            Task.discarding {
+-                let header = BroadcastIPCHeader.audio(metadata)
+-                try await channel.send(header: header, payload: audioData)
++            // CIPHERLINE PATCH: counted, ordered, bounded (see `BroadcastAudioAdmit`).
++            let verdict: BroadcastAudioAdmit.Verdict = state.mutate {
++                $0.audioCounters.received += 1
++                let v = BroadcastAudioAdmit.decide(wanted: $0.shouldUploadAudio, inFlight: $0.audioInFlight)
++                switch v {
++                case .skipNotWanted: $0.audioCounters.skippedNotWanted += 1
++                case .dropBackpressure: $0.audioCounters.droppedBackpressure += 1
++                case .send: break
++                }
++                return v
++            }
++            guard verdict == .send else { return }
++            let encoded: (BroadcastAudioCodec.Metadata, Data)
++            do { encoded = try audioCodec.encode(sampleBuffer) } catch {
++                state.mutate { $0.audioCounters.failed += 1 }
++                return // one unreadable buffer is a gap in the sound, never an error that ends the broadcast
++            }
++            state.mutate {
++                if $0.audioCounters.firstRate == 0 {
++                    let d = encoded.0.description
++                    $0.audioCounters.firstRate = Int(d.mSampleRate); $0.audioCounters.firstChannels = Int(d.mChannelsPerFrame)
++                    $0.audioCounters.firstBits = Int(d.mBitsPerChannel); $0.audioCounters.firstFlags = Int(d.mFormatFlags)
++                }
++                $0.audioInFlight += 1
++                $0.audioSender?.yield(encoded)
+             }
+         default:
+             throw Error.unsupportedSample
+@@ -107,7 +154,11 @@
+     private func processMessageHeader(_ header: BroadcastIPCHeader) {
+         switch header {
+         case let .wantsAudio(wantsAudio):
+-            state.mutate { $0.shouldUploadAudio = wantsAudio }
++            state.mutate {
++                if $0.shouldUploadAudio != wantsAudio { $0.audioCounters.wantChanges += 1 }
++                $0.shouldUploadAudio = wantsAudio
++                $0.audioCounters.wanted = wantsAudio
++            }
+         default:
+             log("Unhandled incoming message: \(header)", .debug)
+         }
+diff -ruN a/Sources/LiveKit/Broadcast/LKSampleHandler.swift b/Sources/LiveKit/Broadcast/LKSampleHandler.swift
+--- a/Sources/LiveKit/Broadcast/LKSampleHandler.swift	2026-11-24 00:22:37.897554408 +0000
++++ b/Sources/LiveKit/Broadcast/LKSampleHandler.swift	2026-11-24 00:22:37.924554654 +0000
+@@ -72,6 +72,10 @@
+         uploader?.close()
+     }
+ 
++    /// CIPHERLINE PATCH: what happened to the `.audioApp` buffers so far (numbers only), for the extension's stats and the app's
++    /// "Last screen share" card.
++    public var audioCounters: BroadcastAudioCounters { uploader?.audioCounters ?? BroadcastAudioCounters() }
++
+     override public func processSampleBuffer(_ sampleBuffer: CMSampleBuffer, with type: RPSampleBufferType) {
+         do {
+             try uploader?.upload(sampleBuffer, with: type)
+diff -ruN a/Sources/LiveKit/Core/RoomDependencies.swift b/Sources/LiveKit/Core/RoomDependencies.swift
+--- a/Sources/LiveKit/Core/RoomDependencies.swift	2026-11-24 00:22:37.899554427 +0000
++++ b/Sources/LiveKit/Core/RoomDependencies.swift	2026-11-24 00:22:37.926554672 +0000
+@@ -92,7 +92,8 @@
+                                             target: .publisher,
+                                             primary: true,
+                                             singlePCMode: true,
+-                                            delegate: room)
++                                            delegate: room,
++                                            factory: room.externalRTCFactory) // CIPHERLINE PATCH
+ 
+         // Created before the offer so its `m=application` section is negotiated by the JOIN
+         // exchange rather than costing a second one.
+@@ -214,7 +215,8 @@
+                                             target: .publisher,
+                                             primary: isSinglePC || !isSubscriberPrimary,
+                                             singlePCMode: isSinglePC,
+-                                            delegate: room)
++                                            delegate: room,
++                                            factory: room.externalRTCFactory) // CIPHERLINE PATCH
+             dataChannels = await PublisherDataChannels.make(on: publisher)
+         }
+ 
+@@ -233,7 +235,8 @@
+             try await Transport(config: rtcConfiguration,
+                                 target: .subscriber,
+                                 primary: isSubscriberPrimary,
+-                                delegate: room)
++                                delegate: room,
++                                factory: room.externalRTCFactory) // CIPHERLINE PATCH
+         }
+ 
+         let transport: TransportMode = if let subscriber, isSubscriberPrimary {
+diff -ruN a/Sources/LiveKit/Core/Room.swift b/Sources/LiveKit/Core/Room.swift
+--- a/Sources/LiveKit/Core/Room.swift	2026-11-24 00:22:37.899554427 +0000
++++ b/Sources/LiveKit/Core/Room.swift	2026-11-24 00:22:37.926554672 +0000
+@@ -158,6 +158,10 @@
+ 
+     var _queuedBlocks = [ConditionalExecutionEntry]()
+ 
++    // CIPHERLINE PATCH: the Room's own peer-connection factory (nil = the process-wide stock one). Created on first use, never for a
++    // Room without `RoomOptions.externalAudioSource`.
++    var externalRTCFactory: LKRTCPeerConnectionFactory? { _state.roomOptions.externalAudioSource?.rtcFactory() }
++
+     // MARK: - RPC
+ 
+     let rpcClient = RpcClientManager()
+diff -ruN a/Sources/LiveKit/Core/RTC.swift b/Sources/LiveKit/Core/RTC.swift
+--- a/Sources/LiveKit/Core/RTC.swift	2026-11-24 00:22:37.898554417 +0000
++++ b/Sources/LiveKit/Core/RTC.swift	2026-11-24 00:22:37.925554663 +0000
+@@ -106,12 +106,14 @@
+ // both directions (synchronous `@RTC` code cannot call an instance member, and an instance member
+ // cannot synchronously call an `@RTC` closure), so instance members do not compose.
+ @RTC extension RTC {
++    // CIPHERLINE PATCH: `factory` = the Room's own factory (nil = the process-wide one, the stock behaviour).
+     static func createPeerConnection(_ configuration: LKRTCConfiguration,
+-                                     constraints: LKRTCMediaConstraints) -> LKRTCPeerConnection?
++                                     constraints: LKRTCMediaConstraints,
++                                     factory: LKRTCPeerConnectionFactory? = nil) -> LKRTCPeerConnection?
+     {
+-        peerConnectionFactory.peerConnection(with: configuration,
+-                                             constraints: constraints,
+-                                             delegate: nil)
++        (factory ?? peerConnectionFactory).peerConnection(with: configuration,
++                                                          constraints: constraints,
++                                                          delegate: nil)
+     }
+ }
+ 
+diff -ruN a/Sources/LiveKit/Core/Transport.swift b/Sources/LiveKit/Core/Transport.swift
+--- a/Sources/LiveKit/Core/Transport.swift	2026-11-24 00:22:37.899554427 +0000
++++ b/Sources/LiveKit/Core/Transport.swift	2026-11-24 00:22:37.927554681 +0000
+@@ -105,10 +105,11 @@
+          target: Livekit_SignalTarget,
+          primary: Bool,
+          singlePCMode: Bool = false,
+-         delegate: TransportDelegate) throws
++         delegate: TransportDelegate,
++         factory: LKRTCPeerConnectionFactory? = nil) throws // CIPHERLINE PATCH: factory
+     {
+         // try create peerConnection
+-        guard let pc = RTC.createPeerConnection(config, constraints: .defaultPCConstraints) else {
++        guard let pc = RTC.createPeerConnection(config, constraints: .defaultPCConstraints, factory: factory) else {
+             // log("[WebRTC] Failed to create PeerConnection", .error)
+             throw LiveKitError(.webRTC, message: "Failed to create PeerConnection")
+         }
+diff -ruN a/Sources/LiveKit/E2EE/E2EEManager.swift b/Sources/LiveKit/E2EE/E2EEManager.swift
+--- a/Sources/LiveKit/E2EE/E2EEManager.swift	2026-11-24 00:22:37.901554445 +0000
++++ b/Sources/LiveKit/E2EE/E2EEManager.swift	2026-11-24 00:22:37.929554700 +0000
+@@ -192,7 +192,7 @@
+         // The raw sender is `@RTC`-confined and `LKRTCFrameCryptor` is not `Sendable`, so build
+         // and install it entirely on the RTC executor.
+         await RTC.run {
+-            guard let frameCryptor = LKRTCFrameCryptor(factory: RTC.peerConnectionFactory,
++            guard let frameCryptor = LKRTCFrameCryptor(factory: _room?.externalRTCFactory ?? RTC.peerConnectionFactory, // CIPHERLINE PATCH: the room's own factory
+                                                        rtpSender: sender.raw,
+                                                        participantId: participantIdentity.stringValue,
+                                                        algorithm: .aesGcm,
+@@ -225,7 +225,7 @@
+         // The raw receiver is `@RTC`-confined and `LKRTCFrameCryptor` is not `Sendable`, so build
+         // and install it entirely on the RTC executor.
+         await RTC.run {
+-            guard let frameCryptor = LKRTCFrameCryptor(factory: RTC.peerConnectionFactory,
++            guard let frameCryptor = LKRTCFrameCryptor(factory: _room?.externalRTCFactory ?? RTC.peerConnectionFactory, // CIPHERLINE PATCH: the room's own factory
+                                                        rtpReceiver: receiver.raw,
+                                                        participantId: participantIdentity.stringValue,
+                                                        algorithm: .aesGcm,
+diff -ruN a/Sources/LiveKit/Participant/LocalParticipant.swift b/Sources/LiveKit/Participant/LocalParticipant.swift
+--- a/Sources/LiveKit/Participant/LocalParticipant.swift	2026-11-24 00:22:37.902554454 +0000
++++ b/Sources/LiveKit/Participant/LocalParticipant.swift	2026-11-24 00:22:37.932554727 +0000
+@@ -925,7 +925,7 @@
+             }()
+ 
+             // At this point at least 1 audio frame should be generated to continue
+-            if let track = track as? LocalAudioTrack {
++            if let track = track as? LocalAudioTrack, !track.isExternalSource { // CIPHERLINE PATCH: external source = no global-device frame wait
+                 // Only wait for frames if audio engine is allowed to start; reading the device
+                 // module's availability waits on WebRTC's worker thread.
+                 if await RTC.run({ AudioManager.shared.engineAvailability.isInputAvailable }) {
+diff -ruN a/Sources/LiveKit/Track/Local/LocalAudioTrack.swift b/Sources/LiveKit/Track/Local/LocalAudioTrack.swift
+--- a/Sources/LiveKit/Track/Local/LocalAudioTrack.swift	2026-11-24 00:22:37.908554509 +0000
++++ b/Sources/LiveKit/Track/Local/LocalAudioTrack.swift	2026-11-24 00:22:37.940554800 +0000
+@@ -33,6 +33,10 @@
+ 
+     let _frameWatcherState = StateSync(FrameWatcherState())
+ 
++    /// CIPHERLINE PATCH: true for a track fed by an ``ExternalAudioSource`` (its own factory / audio device): it never starts, reads or
++    /// waits on the process-wide audio device (`AudioManager.shared`), i.e. never touches the call's microphone.
++    private(set) var isExternalSource = false
++
+     init(name: String,
+          source: Track.Source,
+          track: RTCMediaTrack,
+@@ -104,6 +108,36 @@
+                                captureOptions: options)
+     }
+ 
++    /// CIPHERLINE PATCH: a local audio track of `source`'s own factory (see ``ExternalAudioSource``), labelled `trackSource`
++    /// (`.screenShareAudio` for share audio). Capture options are all OFF (no AEC / NS / AGC: this is app audio, not a voice).
++    public static func createExternalSourceTrack(source: ExternalAudioSource,
++                                                 name: String = "screen-audio",
++                                                 trackSource: Track.Source = .screenShareAudio) async -> LocalAudioTrack
++    {
++        await RTC.run { _createExternalSourceTrack(source: source, name: name, trackSource: trackSource) }
++    }
++
++    static func _createExternalSourceTrack(source: ExternalAudioSource, name: String, trackSource: Track.Source) -> LocalAudioTrack {
++        let options = AudioCaptureOptions(echoCancellation: false, autoGainControl: false, noiseSuppression: false,
++                                          highpassFilter: false, typingNoiseDetection: false)
++        let constraints: [String: String] = [
++            "googEchoCancellation": options.echoCancellation.toString(),
++            "googAutoGainControl": options.autoGainControl.toString(),
++            "googNoiseSuppression": options.noiseSuppression.toString(),
++            "googTypingNoiseDetection": options.typingNoiseDetection.toString(),
++            "googHighpassFilter": options.highpassFilter.toString(),
++        ]
++        let audioConstraints = LKRTCMediaConstraints(mandatoryConstraints: nil, optionalConstraints: constraints)
++        let factory = source.rtcFactory()
++        let audioSource = factory.audioSource(with: audioConstraints)
++        let rtcTrack = factory.audioTrack(with: audioSource, trackId: UUID().uuidString)
++        rtcTrack.isEnabled = true
++        let track = LocalAudioTrack(name: name, source: trackSource, track: RTCMediaTrack(rtcTrack),
++                                    reportStatistics: false, captureOptions: options)
++        track.isExternalSource = true
++        return track
++    }
++
+     public func mute() async throws {
+         try await super._mute()
+     }
+@@ -142,6 +176,8 @@
+     // MARK: - Internal
+ 
+     override func startCapture() async throws {
++        // CIPHERLINE PATCH: an external-source track has its own audio device; the process-wide one (the call's microphone) stays untouched.
++        if isExternalSource { return }
+         // The WebRTC audio device no longer prompts for mic permission (see webrtc-sdk#265),
+         // so request it here while foregrounded before starting recording. Manual rendering mode
+         // publishes app audio without ever opening the microphone, and disabled input availability
+diff -ruN a/Sources/LiveKit/Types/Options/RoomOptions.swift b/Sources/LiveKit/Types/Options/RoomOptions.swift
+--- a/Sources/LiveKit/Types/Options/RoomOptions.swift	2026-11-24 00:22:37.911554536 +0000
++++ b/Sources/LiveKit/Types/Options/RoomOptions.swift	2026-11-24 00:22:37.944554836 +0000
+@@ -65,6 +65,11 @@
+     /// - Note: Requires LiveKit Cloud or LiveKit OSS >= 1.9.2.
+     public let singlePeerConnection: Bool
+ 
++    /// CIPHERLINE PATCH: when set, this Room runs on its OWN peer-connection factory whose audio device is `externalAudioSource`
++    /// (never the microphone), so it can publish a track fed from app-supplied PCM without touching the process-wide audio device.
++    /// nil = stock behaviour.
++    public let externalAudioSource: ExternalAudioSource?
++
+     override public init() {
+         defaultCameraCaptureOptions = CameraCaptureOptions()
+         defaultScreenShareCaptureOptions = ScreenShareCaptureOptions()
+@@ -80,6 +85,7 @@
+         encryptionOptions = nil
+         reportRemoteTrackStatistics = false
+         singlePeerConnection = false
++        externalAudioSource = nil
+     }
+ 
+     public init(defaultCameraCaptureOptions: CameraCaptureOptions = CameraCaptureOptions(),
+@@ -95,7 +101,8 @@
+                 e2eeOptions: E2EEOptions? = nil,
+                 encryptionOptions: EncryptionOptions? = nil,
+                 reportRemoteTrackStatistics: Bool = false,
+-                singlePeerConnection: Bool = false)
++                singlePeerConnection: Bool = false,
++                externalAudioSource: ExternalAudioSource? = nil) // CIPHERLINE PATCH
+     {
+         self.defaultCameraCaptureOptions = defaultCameraCaptureOptions
+         self.defaultScreenShareCaptureOptions = defaultScreenShareCaptureOptions
+@@ -111,6 +118,7 @@
+         self.encryptionOptions = encryptionOptions
+         self.reportRemoteTrackStatistics = reportRemoteTrackStatistics
+         self.singlePeerConnection = singlePeerConnection
++        self.externalAudioSource = externalAudioSource
+ 
+         super.init()
+ 
+@@ -136,7 +144,8 @@
+             e2eeOptions == other.e2eeOptions &&
+             encryptionOptions == other.encryptionOptions &&
+             reportRemoteTrackStatistics == other.reportRemoteTrackStatistics &&
+-            singlePeerConnection == other.singlePeerConnection
++            singlePeerConnection == other.singlePeerConnection &&
++            externalAudioSource === other.externalAudioSource
+     }
+ 
+     override public var hash: Int {
+@@ -155,6 +164,7 @@
+         hasher.combine(encryptionOptions)
+         hasher.combine(reportRemoteTrackStatistics)
+         hasher.combine(singlePeerConnection)
++        if let externalAudioSource { hasher.combine(ObjectIdentifier(externalAudioSource)) }
+         return hasher.finalize()
+     }
+ }

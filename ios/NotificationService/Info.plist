@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>Cipherline</string>
+	<key>CFBundleName</key>
+	<string>$(PRODUCT_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>$(PRODUCT_BUNDLE_IDENTIFIER)</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundlePackageType</key>
+	<string>XPC!</string>
+	<key>CFBundleShortVersionString</key>
+	<string>$(MARKETING_VERSION)</string>
+	<key>CFBundleVersion</key>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<!-- Same server switch as the app (ApiEnv): dev / staging / prod, set at build time. -->
+	<key>CLEnv</key>
+	<string>$(CL_ENV)</string>
+	<key>CLAttestSecret</key>
+	<string>$(CL_ATTEST_SECRET)</string>
+	<!-- "1" only in a build signed with com.apple.developer.usernotifications.filtering (CL_NSE_FILTERING=1): then a push with
+	     nothing to show (muted chat, read elsewhere, another device in use, a call key) is dropped instead of shown quietly. -->
+	<key>CLNseFiltering</key>
+	<string>$(CL_NSE_FILTERING)</string>
+	<key>NSExtension</key>
+	<dict>
+		<key>NSExtensionPointIdentifier</key>
+		<string>com.apple.usernotifications.service</string>
+		<key>NSExtensionPrincipalClass</key>
+		<string>$(PRODUCT_MODULE_NAME).NotificationService</string>
+		<key>NSExtensionAttributes</key>
+		<dict>
+			<!-- Communication notifications (the sender's picture leads the banner), like the app's own banners. -->
+			<key>IntentsSupported</key>
+			<array>
+				<string>INSendMessageIntent</string>
+			</array>
+		</dict>
+	</dict>
+</dict>
+</plist>

@@ -1,0 +1,178 @@
+{
+  "schema": "cipherline.oracle.backup-container-v3.v1",
+  "source": [
+    "apps/desktop/src/utils/backupContainer.ts:1-395 (ContainerWriter, openContainer, sha256Hex, MemoryContainer)"
+  ],
+  "format": {
+    "header": "36 bytes: magic \"CL\"+0x03 (3B), flags (1B), salt (16B), KDF iterations u32BE (4B), indexOffset u64BE (8B), indexLen u32BE (4B)",
+    "record": "frameLen u32BE (4B) ‖ IV (12B) ‖ AES-256-GCM ciphertext+tag — frameLen = 12 + ciphertext.length",
+    "record_aad": "utf8(\"cl3:rec:<record-id>\") — binds each record to its logical id",
+    "index_aad": "utf8(\"cl3:index\")",
+    "index_json": "{v, userId, createdAt, fingerprint, generation, records:[{id,offset,len,size,hash}]}",
+    "container_version": 3,
+    "immutable_hash_sentinel": "immutable",
+    "kdf": "deriveBackupKey(password, header_salt, 600_000, \"SHA-512\") — SAME function+params as the v2 recovery-backup format, but its OWN independently-chosen salt"
+  },
+  "password": "container-oracle-password-!42",
+  "userId": "11111111-1111-4111-8111-111111111111",
+  "generation_1_fresh_write": {
+    "description": "5 records added, then finish() appends the index and flips the header pointer.",
+    "record_ids": [
+      "meta",
+      "dm:44444444-4444-4444-8444-444444444444:2026-01",
+      "ch:55555555-5555-4555-8555-555555555555:2026-01",
+      "gif:gif-001",
+      "sound:notify.mp3"
+    ],
+    "container_b64": "Q0wDAMGRvTz3Gl/icV8zyQfMAccACSfAAAAAAAAAAesAAAN8AAAAUUINxUa44Djmr1wJ8ZHQmc0nlDrbTPdRBjewuqLfiDkzfB2ckD4O5sPXCW83P3YlSfqdcVSTgNdouwck3s4bvbIcSVOb9NWPy9hIEQQR/lOnMQAAAF+U4VI3Ugqr+w+GowSwPqtv/nN8vcObsRc1GYH9aeeuww0DcRVu+uKKB86/+TUbW3OSlXSFivn8oTL6l/Y6Q6t7SpjV89wltVFiJq5Mv3Wx0+L0hfhHn1EFUi5hWoYykwAAAGg4tTfRwYldeXfn5s5nBO+xJRgFev/h7AaoLVvvp1Q2vPDBd9VluW79qjeN8NLrPyn90ra1zR2PsUAKDyYraAQST5bicU65brOixpJWlI68Z21GOU6vh+947Qf1UrHOWXSeepsNGurykgAAAFVKUI9qGVOipHf+F9k5ORGHz2C7fimSPlmkNgXEvAJG52Hn/QvHsXOH5zlOv4VJ7BYa++GYz6Dcgjn4n9GUj9p7NpSX9iXR9vzw+Rvy8iMKpFb3TTl/AAAARlKr3E54XhSDQkF4Rcl6qyVksd+AxFMjxcT2JJ3eUC484pSUzS6MjR56VYd6QJ0XP+30pEhVzAaGqaJXz7WwFA2cZoWrUlEAAAN4WxAvv0UbbmFvBsJ8yTrdkIDGGEhh1Do2Z2hIpDvZa0ytlKQDKafDvNjDvgtdcMtciuAyn+FNoCvSgDZq3sG8CpgihrbIkyU2Qt7M1sM/bH3wri3N2QEavWfQpUFWFjjUPQMuPmnka3vfBK78bd0/f/MNDyj1c19N7rfH/X6STKr9TXmCSjP55xl+zNKnBtYbgX+fQfD7J71G9QJT5Z26EAf/H7Mt7EfwofzuqX/iYsxVdWomy9BEfHlS7vz7iectd2GFKaQ/7a1VLELuhjtqIn2RJ+1MjFGNFXPG/ZR63+biI42vyQ/3xG2dRhPNfqZDrfGmHzgrn2X5Qjg4Mn9ixSclx0k8fqA8j2R1BO4IsGkE6sJ+n5FjtIKnce1zGO4U48UJ+xv1Y6oStIW4XU/wnXtQHziBkVO0u/2mzNuaeMOa6Mqt9bzy6/kystn+i0nDJuk8pSAy3Lr/LOlnYs+c7aomT1U1fIN5nqwsvCntHMQCAZLWVT9mCEwNRu9LqB+fa1+iKi6GrzHiUGoyw4fcOY8/BsK+8SlRK7qoWss+waHFxriXw6aRFnc1RDrsqc99pPWnAGUcpPuZEDVmaAasnaFcdXmd01kDI+B1VLUhqW5Y3c9RoJbJ26l0KgH7pBPWHcfFfbJwhoAi+95KQ6hefkXDwWLOIAyzwnYgfpa/z0cI6zu1FautCPzo8gcR7v6Lt2JcrwQm9I7EZwCjNFRlo22MJXuTVpOXh3jFo5I11DBdTtNf7ZIBKN2zc2Q2D8ZhHHWlbZTUfMoi7b76VNVa/rh3YrxYnJgDmNNTg4jBLmp56XOc6zOcXA7vuBfhDO7E59Cx/Uz+qRX2aUlil0sZ89Htm0425TXrBnrTMD1idnudSVVFmHGfX04qJ6O+yzbxJwCzJFN8YmvqTeiikWHsPPlYY70101YElyVlvYPSTJxGIgj/7PiV3IO+C2LGi+sQWkKByms0OzqGB40VFm9ECRgb3wzsC1ynTEebB1t7s8tzBdercl219RHfr9wo1uhXEwbUYrP4ZqgrDUDqy0OwRq91Ye8SXTniLRnBdokJlZuo7mfWKGKANy7xd6ydBO/KPxk7Sc1c3lK4lGgN70znE2LupNf7ti8Dckerw6tBLN/hZKCBeCXa85qI6H0qQDEszOcwTdqseM1XKkkqOZ5TzMmDb/kC78Yw",
+    "container_byte_length": 1383,
+    "index": {
+      "v": 3,
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-09-07T16:40:18.156Z",
+      "fingerprint": "fingerprint-gen-1",
+      "generation": 1,
+      "records": [
+        {
+          "id": "meta",
+          "offset": 36,
+          "len": 85,
+          "size": 53,
+          "hash": "973480ae9612e560c8a06148c730d1801fe5385067099fee9602676218602ec8"
+        },
+        {
+          "id": "dm:44444444-4444-4444-8444-444444444444:2026-01",
+          "offset": 121,
+          "len": 99,
+          "size": 67,
+          "hash": "b069950031aad6e8b1b339c3668ae71be1967a2d87b37ce4b046fe5ced2020f6"
+        },
+        {
+          "id": "ch:55555555-5555-4555-8555-555555555555:2026-01",
+          "offset": 220,
+          "len": 108,
+          "size": 76,
+          "hash": "d4a8558a6f60d869cacc0c4bf418641cb7bf0583f1a8c5695a0abf10d63bc1d5"
+        },
+        {
+          "id": "gif:gif-001",
+          "offset": 328,
+          "len": 89,
+          "size": 57,
+          "hash": "763386fd66431ad27195ed22c1812e5958ccad2d98102629ef7f5c30797a14f7"
+        },
+        {
+          "id": "sound:notify.mp3",
+          "offset": 417,
+          "len": 74,
+          "size": 42,
+          "hash": "096f3e554fc92ed31d9f3018cb160804d23abeb3eb57532eb2ddf45c82ac5fd0"
+        }
+      ]
+    },
+    "total_bytes": 1383,
+    "dead_bytes": 0,
+    "read_back_every_record": [
+      {
+        "id": "meta",
+        "matches": true
+      },
+      {
+        "id": "dm:44444444-4444-4444-8444-444444444444:2026-01",
+        "matches": true
+      },
+      {
+        "id": "ch:55555555-5555-4555-8555-555555555555:2026-01",
+        "matches": true
+      },
+      {
+        "id": "gif:gif-001",
+        "matches": true
+      },
+      {
+        "id": "sound:notify.mp3",
+        "matches": true
+      }
+    ],
+    "all_records_match": true,
+    "wrong_password_MUST_FAIL": {
+      "expected_to_throw": true,
+      "actual_error": "Could not decrypt this backup with the given passphrase."
+    }
+  },
+  "generation_2_in_place_update": {
+    "description": "ONE record (\"meta\") changed and re-appended; the other 4 are carry()'d by reference (byte range untouched, never re-read/re-encrypted). The file only grows by the new \"meta\" record + new index, not by re-writing everything.",
+    "changed_record_id": "meta",
+    "changed_record_new_value": {
+      "schemaVersion": 4,
+      "deviceName": "Oracle Test Device (renamed)"
+    },
+    "unchanged_record_hash_before": "973480ae9612e560c8a06148c730d1801fe5385067099fee9602676218602ec8",
+    "changed_record_hash_after": "4a9675c35b9b8a728da441c670b243af2c9d507da09248b77c9aa6967ce2a3ee",
+    "container_b64": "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",
+    "container_byte_length": 2372,
+    "byte_growth_from_generation_1": 989,
+    "index": {
+      "v": 3,
+      "userId": "11111111-1111-4111-8111-111111111111",
+      "createdAt": "2026-09-07T16:40:24.941Z",
+      "fingerprint": "fingerprint-gen-2",
+      "generation": 2,
+      "records": [
+        {
+          "id": "meta",
+          "offset": 1383,
+          "len": 95,
+          "size": 63,
+          "hash": "4a9675c35b9b8a728da441c670b243af2c9d507da09248b77c9aa6967ce2a3ee"
+        },
+        {
+          "id": "dm:44444444-4444-4444-8444-444444444444:2026-01",
+          "offset": 121,
+          "len": 99,
+          "size": 67,
+          "hash": "b069950031aad6e8b1b339c3668ae71be1967a2d87b37ce4b046fe5ced2020f6"
+        },
+        {
+          "id": "ch:55555555-5555-4555-8555-555555555555:2026-01",
+          "offset": 220,
+          "len": 108,
+          "size": 76,
+          "hash": "d4a8558a6f60d869cacc0c4bf418641cb7bf0583f1a8c5695a0abf10d63bc1d5"
+        },
+        {
+          "id": "gif:gif-001",
+          "offset": 328,
+          "len": 89,
+          "size": 57,
+          "hash": "763386fd66431ad27195ed22c1812e5958ccad2d98102629ef7f5c30797a14f7"
+        },
+        {
+          "id": "sound:notify.mp3",
+          "offset": 417,
+          "len": 74,
+          "size": 42,
+          "hash": "096f3e554fc92ed31d9f3018cb160804d23abeb3eb57532eb2ddf45c82ac5fd0"
+        }
+      ]
+    },
+    "generation_incremented": true,
+    "meta_after_update": {
+      "schemaVersion": 4,
+      "deviceName": "Oracle Test Device (renamed)"
+    },
+    "meta_matches_new_value": true,
+    "dm_record_still_readable_unchanged": true
+  },
+  "legacy_v2_full_vault_note": "The \"legacy v2 vault\" the task description refers to is a DIFFERENT, older system than this v3 container — it is the full-vault JSON blob (exportLocalHistory()'s BackupVault, versioned 1-4 internally via VAULT_VERSION) historically written whole via the \"recovery backup\" v1/v2 byte format in §5.5/file-crypto.json (magic \"CL\"+0x02, PBKDF2-SHA-512/600k). It is NOT the chunked/manifest layout backupContainer.ts also reads for backward compatibility (the \"chunked-era files\"), which lives in incrementalBackup.ts and was out of scope for a \"reasonably cheap\" sample here — it composes MANY small encryptWithKey()-encrypted chunk files rather than one container, so a representative sample is a whole separate multi-file fixture, not a single JSON-embeddable blob. See file-crypto.json's local_recovery_backup_v2_current case for a fully-driven, real v2 full-vault-style blob.",
+  "cases": [
+    {
+      "name": "generation-1-fresh-write",
+      "result": "see generation_1_fresh_write above"
+    },
+    {
+      "name": "generation-2-in-place-update",
+      "result": "see generation_2_in_place_update above"
+    }
+  ]
+}

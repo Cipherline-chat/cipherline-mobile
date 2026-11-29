@@ -1,0 +1,212 @@
+package chat.cipherline.nativeapp.near
+
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+// NEW USER-FACING STRINGS — near-android-3 (passkeys, recovery, recovery alerts, the permission pop-up).
+// ONE block, so the iOS lane can copy it. Keys are the desktop's (`apps/desktop/src/utils/nearStrings.ts` on near-passkey-ui)
+// wherever the desktop has the same line, verbatim; lines marked `// phone` are new (Android / phone-only states) and are listed in
+// docs/handoff/near-android.md. `{x}` = variable, `**x**` = bold run. Screens never match English: every line is picked by a stable code.
+// ═══════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════════
+object RS {
+    // ── G. Passkeys ──
+    const val gPromptTitle = "Add a way back into your account"
+    const val gPromptBody = "If you ever lose all your devices, a passkey or an authenticator app is how you get back in. Every account needs one."
+    const val gPromptDate = "Required from {date}."
+    const val gPromptPkT = "Passkey"
+    const val gPromptPkS = "Uses your fingerprint, face or screen lock. Nothing to type."
+    const val gPromptPkBtn = "Add a passkey"
+    const val gPromptTotp = "Use an authenticator app instead"
+    const val gPromptLater = "Remind me later"
+    const val gPromptTotpOnly = "Set up an authenticator app"
+    const val gHandoff = "Finish in the window that opened…"
+    const val gOkTitle = "Passkey added"
+    const val gOkBody = "If you lose your devices, use it to get back in. It’s kept by your device’s password manager, not by Cipherline."
+    const val gCancelled = "No passkey was saved. Try again, or use an authenticator app."
+    const val gErr = "Couldn’t add a passkey. Try again, or use an authenticator app instead."
+    const val gSPkT = "Passkeys"
+    const val gSPkNone = "Not set up"
+    const val gSPkNeed = "Needed"
+    const val gSPkAdd = "Add a passkey"
+    const val gSPkRow = "Added {added} · last used {used}"
+    const val gSPkRename = "Rename"
+    const val gSPkRemove = "Remove"
+    const val gSPkNever = "never"
+    const val gSPkToday = "today"
+    const val gSPkFlagged = "Can’t be used any more: it may have been copied. Remove it."
+    const val gSPkFlaggedChip = "Blocked"
+    const val gSPkLoadErr = "Couldn’t load your passkeys."
+    const val gSPkEmpty = "Add one so you can get back in if you lose your devices."
+    const val gRenameTitle = "Rename passkey"
+    const val gRenameLabel = "Name"
+    const val gRenameBtn = "Save"
+    const val gRenameErr = "Couldn’t rename it. Try again."
+    const val gRemoveTitle = "Remove this passkey?"
+    const val gRemoveBody = "You won’t be able to recover your account with it. The copy in your password manager stays there until you delete it."
+    const val gRemoveBtn = "Remove passkey"
+    const val gRemoveErr = "Couldn’t remove it. Try again."
+    const val gLastTitle = "Add another way back in first"
+    const val gLastBody = "This is the only way you can recover your account. Add a passkey or an authenticator app before you remove it."
+    const val gStepUpTitle = "Confirm it’s you"
+    const val gStepUpTotp = "Enter a code from your authenticator app, or a backup code."
+    const val gStepUpPw = "Enter your account password."
+    const val gStepUpTotpLabel = "Authenticator or backup code"
+    const val gStepUpPwLabel = "Account password"
+    const val gStepUpWrongTotp = "That code didn’t work. Try again."
+    const val gStepUpWrongPw = "That password didn’t work. Try again."
+    const val gLabelLabel = "Name it so you can tell it apart"
+    const val gLabelDefault = "Passkey on {device}"
+    const val gLimit = "This account already has 10 passkeys, the most it can hold. Remove one first."
+    const val gExists = "That passkey is already on your account."
+    const val gExpired = "That took too long. Start again."
+    const val gNotApproved = "Add a passkey from a device that’s signed in and approved."
+    const val gUnsupported = "Passkeys can’t be added from this app yet. Use an authenticator app, or add a passkey from your phone."
+    const val gRate = "Too many attempts. Wait a few minutes and try again."
+    const val gOffline = "Can’t reach Cipherline. Check your connection and try again."
+    const val gSTotpT = "Authenticator app"
+    // phone: why passkeys cannot be used here (server off / no password manager / no screen lock)
+    const val gUnavailServer = "Passkeys aren’t available for your account yet. Use an authenticator app for now."          // phone
+    const val gUnavailProvider = "This phone has no password manager that can keep a passkey. Turn one on in Android Settings › Passwords & accounts, or use an authenticator app."   // phone
+    const val gUnavailLock = "Set a screen lock on this phone first: a passkey is unlocked with your fingerprint, face or screen lock."   // phone
+    const val gUnavailLockBtn = "Open security settings"   // phone
+    const val gTempUnavail = "Passkeys aren’t working right now. Try again in a few minutes."   // phone (passkeys_temporarily_unavailable)
+    const val gContinue = "Continue"   // phone: the step-up sheet's button
+
+    // ── H. Recovery (new device) ──
+    const val hStartTitle = "Get back into your account"
+    const val hStartBody = "Use this if you don’t have a signed-in device with you. This device signs in as a new device."
+    const val hOptPkT = "Use a passkey"
+    const val hOptPkS = "Right away. Your other devices are told."
+    const val hOptPwT = "Use your password and authenticator app"
+    const val hOptPwS = "If another of your devices was used in the last 14 days, this takes 24 hours, so that device can stop it if it isn’t you."
+    const val hWhat = "Your account comes back. Your messages come back only from a backup: they were kept on your devices, not by us."
+    const val hPwTitle = "Recover with your password"
+    const val hPwUser = "Email or username"
+    const val hPwPass = "Password"
+    const val hPwForgot = "Forgot your password?"
+    const val hPwBad = "That email, username or password isn’t right."
+    const val hPwVerify = "Verify your email address first: sign in once from a device you already use."
+    const val hTotpTitle = "Authenticator code"
+    const val hTotpSub = "Enter the 6-digit code from your authenticator app."
+    const val hTotpBackup = "Use a backup code"
+    const val hTotpBackupSub = "Enter one of the backup codes you saved when you set up your authenticator app."
+    const val hTotpUseApp = "Use the authenticator app"
+    const val hTotpBad = "That code didn’t work. Try again."
+    const val hTotpExpired = "That took too long. Enter your password again."
+    const val hWaitTitle = "Recovery is under way"
+    const val hWaitLeft = "{h} h {m} min left"
+    const val hWaitWhen = "This device signs in at **{time} {day}**, unless one of your devices stops it."
+    // server v14 (wording = desktop nearStrings.ts)
+    const val hWaitPk = "Your passkey is new, so Cipherline waits before it can sign in a device. The devices you already use were told, and any of them can stop it."
+    const val hLimitTitle = "Too many recovery requests today"
+    const val hLimitBody = "A new recovery can’t start right now. Approve this device from one of your signed-in devices, or try again tomorrow."
+    const val gChangedAddedT = "A passkey was added to your account"; const val gChangedRemovedT = "A passkey was removed from your account"
+    const val gChangedS = "{label} · {when}. If this wasn’t you, remove it in **Settings › Security & devices** and change your password."
+    const val hWaitWhat = "We told your other devices. If someone else started this, they can deny it there."
+    const val hWaitClose = "You can close Cipherline. Open it after {time} to finish."
+    const val hWaitCancel = "Cancel recovery"
+    const val hWaitCancelT = "Cancel recovery?"
+    const val hWaitCancelS = "To try again you’d start a new 24-hour wait."
+    const val hWaitKeep = "Keep waiting"
+    const val hWaitNotifT = "Your recovery wait is over"
+    const val hWaitNotifB = "Open Cipherline to finish."
+    const val hWaitOffline = "Can’t reach Cipherline right now. The wait keeps running; this screen checks again when you’re back online."
+    const val hWaitCancelErr = "Couldn’t cancel it. Check your connection and try again."
+    const val hWaitReady = "Finishing…"   // phone: the wait is over and this device is asking the server to complete it
+    const val hDoneTitle = "You’re back in"
+    const val hDoneBody = "This device is signed in as a new device."
+    const val hDoneBack = "**Back:** your account, friends and servers."
+    const val hDoneNotBack = "**Not back yet:** your messages. They were only on your old devices — restore a backup to bring them back."
+    const val hDoneIdentity = "People you message directly will see that your safety number changed, because this device has new keys. That’s expected."
+    const val hDoneRestore = "Restore a backup"
+    const val hDoneContinue = "Continue"
+    const val hDoneSignOutOthers = "Sign out your other devices"   // phone: offered after a recovery (core `offer_sign_out_others`)
+    const val hDoneSignOutOthersS = "If you didn’t start this from a device you own, sign the others out now."   // phone
+    const val hDeniedTitle = "Recovery was stopped"
+    const val hDeniedBody = "One of your signed-in devices said this wasn’t you, so this device wasn’t signed in. If it was you, add this device from that one instead."
+    const val hDeniedBtn = "Back to sign in"
+    const val hNeitherTitle = "This account can’t be recovered here"
+    const val hNeitherBody = "It has no passkey or authenticator app, and a password alone can’t sign in a new device. Sign in from a device you already use, then add a passkey in **Settings › Security & devices**."
+    const val hBack = "Back"
+    const val hBackToSignIn = "Back to sign in"
+    const val hPkCancelled = "No passkey was used. Try again, or use your password and authenticator app."
+    const val hPkFailed = "That passkey couldn’t sign you in. Try another one, or use your password and authenticator app."
+    const val hPkUnsupported = "Passkeys can’t be used in this app yet. Use your password and authenticator app, or recover on your phone."
+    const val hPkNone = "There’s no Cipherline passkey on this phone. Use your password and authenticator app, or a passkey from another password manager."   // phone (NoCredentialException)
+    const val hErrOffline = "Can’t reach Cipherline. Check your connection and try again."
+    const val hErrRate = "Too many attempts. Wait a minute and try again."
+    const val hErrGeneric = "Something went wrong on our side. Try again in a moment."
+    const val hErrLocked = "This account is locked for a while after too many attempts. Try again later."   // phone (account_locked)
+    const val hErrDisabled = "This account is disabled."   // phone (account_disabled)
+    const val hWorking = "Signing this device in…"
+    const val hNoauthTitle = "This account has no authenticator app"
+    const val hNoauthBody = "It signs in with emailed codes, and an emailed code can’t sign in a new device. If you added a passkey, use it. Otherwise sign in from a device you already use."
+    const val hCooldownTitle = "Recovery was stopped recently"
+    const val hCooldownBody = "One of your signed-in devices denied a recovery in the last day, so a new one can’t start yet. Use a passkey, add this device from one of your devices, or try again tomorrow."
+    const val hCooldownUntil = "A new recovery can start after **{time} {day}**."   // phone: the server's denied_until
+    const val hSupersededTitle = "One of your devices was used"
+    const val hSupersededBody = "Recovery stops when one of your signed-in devices is used during the wait, because that device can add this one instead. Open Cipherline there and go to **Settings › Security & devices › Add a device**."
+    const val hSupersededAgain = "Start a new recovery"   // phone (recovery_open_wait from the stopped state)
+    const val hExpiredTitle = "This recovery ran out"
+    const val hExpiredBody = "It wasn’t finished within a day of the wait ending, so it was closed. Start again to make a new one."
+    const val hExpiredBtn = "Start again"
+    const val hApproveTitle = "Approve this device from one you already use"   // phone (an ordinary request: older server)
+    const val hApproveBody = "On it, open **Settings › Security & devices** and approve the request that shows this number."   // phone
+    const val hApproveLost = "I can’t use another device"   // phone (recovery_open_wait)
+    const val hEndedTitle = "This sign-in ended"   // phone (request_ended: withdrawn or removed, nothing more known)
+    const val hEndedBody = "This device wasn’t signed in. Start again, or add it from a device you already use."   // phone
+
+    // ── H. Alerts on the existing devices ──
+    const val hAlT = "Someone is recovering your account"
+    const val hAlS = "“{device}” ({platform}) started recovery with your password and authenticator code. It gets in at {time} {day} unless you deny it."
+    const val hAlDeny = "Deny"
+    const val hAlMe = "It’s me"
+    const val hAlReview = "Review"
+    const val hAlNotifT = "Someone is recovering your account"
+    const val hAlNotifB = "“{device}” gets in at {time} {day} unless you deny it. Open Cipherline to review."
+    const val hAlDetailWarn = "If this isn’t you, deny it, then change your password and authenticator: whoever started this knows both."
+    const val hAlKDevice = "Device"
+    const val hAlKType = "Type"
+    const val hAlKStarted = "Started"
+    const val hAlKGets = "Gets in"
+    const val hAlDeniedT = "Recovery stopped"
+    const val hAlDeniedS = "“{device}” won’t be signed in. Whoever started it knows your password and authenticator code — change both now."
+    const val hAlDeniedBtn = "Change password"
+    const val hAlMeS = "OK. “{device}” signs in at {time} {day}."
+    const val hAlErr = "Couldn’t deny it from here. Check your connection and try again."
+    const val hAlReported = "as the new device reports it"   // phone: the self-asserted name/type caption in the details sheet
+    const val hPkT = "A new device signed in with your passkey"
+    const val hPkS = "“{device}” ({platform}), {when}. If it isn’t yours, remove it now."
+    const val hPkRemove = "Remove device"
+    const val hPkNotifB = "“{device}” signed in just now. Open Cipherline if this wasn’t you."
+    const val hPkRemovedT = "Device removed"
+    const val hPkRemovedS = "Someone used your passkey. Check the account that keeps your passkeys (Apple, Google or Microsoft) and change its password."
+    const val hPkRemoveErr = "Couldn’t remove it. Try again, or remove it in Settings › Security & devices."
+    const val hAuT = "A new device signed in with your password and authenticator"
+    const val hAuNotifB = "“{device}” signed in after a recovery. Open Cipherline if this wasn’t you."
+    const val hAuRemovedS = "Whoever signed in knows your password and authenticator code — change both now."   // phone: H-pk-removed after an authenticator sign-in
+    const val justNow = "just now"   // phone
+    const val secPushT = "Security alert"   // server v13 push text, repeated by the phone's own local notification (fixed, no details)
+    const val secPushB = "Open Cipherline to review a sign-in to your account"
+    const val removeTitle = "Remove {device}?"
+    const val removeBody = "It will be signed out right away, and any messages still waiting for it will be deleted."
+    const val removeBtn = "Remove device"
+
+    // ── The permission pop-up (owner 2026-11-20: "if they're denied we should have a pop up explaining that it is needed for authentication") ── all phone
+    // Wording = the iOS Round 2 pop-up (ios/Cipherline/Near/NearStringsGH.swift `perm*`); only the platform's own nouns differ (the permission is "Nearby devices" here,
+    // "Bluetooth" on iOS; "Settings › Permissions" vs "Settings"; Quick Settings vs Control Center). See docs/handoff/near-phone-int.md for the line-by-line list.
+    const val needBtTitle = "Bluetooth is needed to sign in"
+    const val needBtBody = "Before a device signs in to your account, Cipherline checks that it’s right next to one you already use. Bluetooth is how it checks, so someone far away can’t sign in as you. Android calls the permission “Nearby devices”: allow it for Cipherline, then the check carries on."
+    const val needBtPermBody = "Before a device signs in to your account, Cipherline checks that it’s right next to one you already use. Bluetooth is how it checks, so someone far away can’t sign in as you. Cipherline isn’t allowed to use Nearby devices, and Android won’t ask again: turn it on for Cipherline in **Settings › Permissions › Nearby devices**, then come back."
+    const val needBtOffTitle = "Turn on Bluetooth"
+    const val needBtOffBody = "Before a device signs in to your account, Cipherline checks that it’s right next to one you already use, over Bluetooth. Swipe down for Quick Settings and tap Bluetooth — the check carries on by itself."
+    const val needLnTitle = "Local network access is needed"
+    const val needLnBody = "Before a device signs in to your account, Cipherline checks that it’s right next to one you already use. When Bluetooth can’t, it checks that both are on the same Wi‑Fi. Allow local network access for Cipherline, then try again."
+    const val needLnPermBody = "Before a device signs in to your account, Cipherline checks that it’s right next to one you already use. When Bluetooth can’t, it checks that both are on the same Wi‑Fi. Turn on local network access for Cipherline in **Settings › Permissions**, then try again."
+    const val needLnFirewallTitle = "Your network blocked the check"
+    const val needLnFirewallBody = "Something on this network (a firewall or a guest network) stops your devices reaching each other. Use Bluetooth, or join both devices to another Wi‑Fi."
+    const val needAllow = "Allow"
+    const val needOpenSettings = "Open settings"
+    const val needTurnOn = "Turn on Bluetooth"
+    const val needUseWifi = "Use Wi‑Fi instead"
+    const val needNotNow = "Not now"
+    const val needOk = "OK"
+}

@@ -1,0 +1,105 @@
+{
+  "schema": "cipherline.oracle.contact-code.v1",
+  "source": [
+    "apps/desktop/src/utils/verificationCode.ts (computeContactCode, formatCode, normalizeCode, checkCode)"
+  ],
+  "algorithm": "fp = SHA-512( \"cipherline-contact-fingerprint-v1\" || 0x00 || userId || (0x00 || pub_bytes)* [pubs sorted as base64 STRINGS before decoding] )[0..25] -> Crockford base32 (alphabet \"0123456789ABCDEFGHJKMNPQRSTVWXYZ\", excludes I L O U) -> exactly 40 characters, no padding.",
+  "constants": {
+    "CODE_LENGTH": 40,
+    "FINGERPRINT_BYTES": 25
+  },
+  "display_formatting": "formatCode() groups the 40 raw characters into 10 groups of 4, space-separated.",
+  "normalize_rule": "normalizeCode: uppercase -> strip everything but [A-Z0-9] -> map I/L/Í to '1' -> map O to '0' -> map U to 'V'.",
+  "check_code_rule": "checkCode: normalize both sides; malformed if empty, wrong length (!=40), or contains a character outside the emitting alphabet; otherwise a full-width comparison -> match or mismatch.",
+  "cases": [
+    {
+      "name": "single-device",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "device_pubs_b64": [
+        "CD1qpJluAdJOEsOrl6XsRviaahgAjHnkx6Q/yVzezjA="
+      ],
+      "code": "CMSZH62AWX80CNZE5KXC8FCJTYFH25R0XVP4ZTR8",
+      "formatted": "CMSZ H62A WX80 CNZE 5KXC 8FCJ TYFH 25R0 XVP4 ZTR8",
+      "code_length": 40,
+      "group_count": 10
+    },
+    {
+      "name": "multi-device-order-independence",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "device_pubs_b64_in_directory_order": [
+        "MBMmhKg7okxCOW3ZeEtxHrFePyND4UYOAdjfmRh93T4=",
+        "xR10I7kkfCFeLvXnrPyR8ZL2L8TkwWVF2BR070mJPts=",
+        "5riFWqAtMuHrK4Pupww+gg86y+Gpvat4gaEMy4TT7ts="
+      ],
+      "code_forward_order": "C510TGR1J35PB5E737ERVPMKCM6D1GWAP089DM3S",
+      "code_shuffled_order": "C510TGR1J35PB5E737ERVPMKCM6D1GWAP089DM3S",
+      "code_reversed_order": "C510TGR1J35PB5E737ERVPMKCM6D1GWAP089DM3S",
+      "order_independent": true,
+      "formatted": "C510 TGR1 J35P B5E7 37ER VPMK CM6D 1GWA P089 DM3S"
+    },
+    {
+      "name": "user-id-binding",
+      "device_pubs_b64": [
+        "eZdq9cBtFMo8Y2ixAU165Xj3C1XuZuC9+zPJdj+mwK8="
+      ],
+      "user_id_a": "11111111-1111-4111-8111-111111111111",
+      "code_for_user_a": "5D95S9YN1TRSQPTQ77A6YGNNBW2CQ4RF0CCMCKSW",
+      "user_id_b": "33333333-3333-4333-8333-333333333331",
+      "code_for_user_b": "78M6M3XEE98X52700S7AZZD4X2W4A64S1K1CCKM6",
+      "codes_differ": true
+    },
+    {
+      "name": "check-code-match",
+      "expected_code": "6M6A0ZRF2ZAKCMXXDDWKCZF8A88696Q49TGH44TA",
+      "pasted_input": "6M6A 0ZRF 2ZAK CMXX DDWK CZF8 A886 96Q4 9TGH 44TA",
+      "check_result": {
+        "result": "match"
+      }
+    },
+    {
+      "name": "check-code-mismatch",
+      "expected_code": "G05JXF768CXY320GTVVAC6MNKFPWDR2A25T4GZFV",
+      "pasted_input": "16NX 6PXP A5ZE HSNY V4VH KR53 BFH6 DVJ5 D4SD JQ32",
+      "check_result": {
+        "result": "mismatch"
+      }
+    },
+    {
+      "name": "check-code-malformed-wrong-length",
+      "expected_code": "W3B51TSZP2G8WSRYDVDNPDC284Z7J1DME2CRF022",
+      "pasted_input": "W3B5 1TSZ P2G8 WSRY DVDN PDC2 84Z7 J1DM E2C",
+      "check_result": {
+        "result": "malformed",
+        "reason": "That code is 35 characters — it should be 40. Check you copied all of it."
+      }
+    },
+    {
+      "name": "check-code-malformed-trailing-junk-changes-length",
+      "expected_code": "4B0C4TCHPTYP5F2MCJGZA3PBSD0VWGXGSC56DA4K",
+      "pasted_input": "4B0C4TCHPTYP5F2MCJGZA3PBSD0VWGXGSC56DA4K999",
+      "check_result": {
+        "result": "malformed",
+        "reason": "That code is 43 characters — it should be 40. Check you copied all of it."
+      }
+    },
+    {
+      "name": "normalize-code-lookalike-round-trip",
+      "expected_code": "FN098M7VFHFEYBN6V3G26H8F39WS467CP6VFQB94",
+      "mangled_input": "fno9 - 8m7u - fhfe - ybn6 - u3g2 - 6h8f - 39ws - 467c - p6uf - qb94",
+      "normalized_output": "FN098M7VFHFEYBN6V3G26H8F39WS467CP6VFQB94",
+      "normalized_equals_expected": true,
+      "check_result": {
+        "result": "match"
+      }
+    },
+    {
+      "name": "normalize-code-empty-input",
+      "raw_input": "   ",
+      "normalized_output": "",
+      "check_result": {
+        "result": "malformed",
+        "reason": "Paste or type their code to compare it."
+      }
+    }
+  ]
+}

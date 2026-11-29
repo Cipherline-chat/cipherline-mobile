@@ -1,0 +1,565 @@
+{
+  "schema": "cipherline.oracle.safety-number-embed.v1",
+  "source": [
+    "apps/desktop/src/components/ChatPane.tsx (handleSendSafetyNumber content literal, evaluated)",
+    "apps/desktop/src/utils/safetyNumberEmbed.ts (evaluateSafetyNumberEmbed, deriveEmbedRestingState)",
+    "apps/desktop/src/utils/contactTrust.ts (trustLabel, trustExplanation)",
+    "apps/desktop/src/utils/verificationCode.ts (computeContactCode, formatCode)"
+  ],
+  "ids": {
+    "sender": "11111111-1111-4111-8111-111111111111",
+    "other": "33333333-3333-4333-8333-333333333331",
+    "device_1": "11111111-1111-4111-8111-111111111112",
+    "device_2": "11111111-1111-4111-8111-111111111113"
+  },
+  "keys": {
+    "A": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+    "B": "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE=",
+    "A2": "DPXOH91WkR5cXsSZC+HBPGdfzYLVxWcJ+3eYSkzAl70=",
+    "EVIL": "9umaBb7VIn9M4barm5mFU2RHRNyyYVSGJx9/T1H6F9s="
+  },
+  "codes": {
+    "codeAB": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+    "codeA": "C21J2MHCN64HKSTZJ2NE2TZ8W9GKD32ZY4TXEEZ8",
+    "codeEvil": "2909NDD5RE6BVRRPBKJ7APPSDB0SEGDK7K5YHBXN",
+    "codeABforOther": "VT55E5BYXZ4W7WHG69KXMN5T96HZYH39JDYM6DQH"
+  },
+  "wire": {
+    "encoder_source": "apps/desktop/src/components/ChatPane.tsx handleSendSafetyNumber",
+    "encoder_literal": "{ client_msg_id: safeUUID, type: 'safety_number', user_id: user.user_id, code, device_count: deviceCount, }",
+    "sender_user_id": "11111111-1111-4111-8111-111111111111",
+    "directory": [
+      {
+        "device_id": "11111111-1111-4111-8111-111111111112",
+        "identity_key_pub_b64": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE="
+      },
+      {
+        "device_id": "11111111-1111-4111-8111-111111111113",
+        "identity_key_pub_b64": "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+      }
+    ],
+    "content": {
+      "client_msg_id": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "type": "safety_number",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "code": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+      "device_count": 2
+    },
+    "content_json": "{\"client_msg_id\":\"aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa\",\"type\":\"safety_number\",\"user_id\":\"11111111-1111-4111-8111-111111111111\",\"code\":\"MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP\",\"device_count\":2}"
+  },
+  "evaluate": [
+    {
+      "name": "match-two-devices-any-order",
+      "note": "Directory order does not matter; the code commits to the set.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "localDevicePubsB64": [
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE=",
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE="
+        ]
+      },
+      "expected": {
+        "kind": "match"
+      }
+    },
+    {
+      "name": "match-grouped-lowercase",
+      "note": "normalizeCode forgives case and grouping.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "msxx e1kb 1xg6 me28 tm5f m9z0 6dp9 7t7v 0wm4 jzcp",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "match"
+      }
+    },
+    {
+      "name": "match-empty-claimed-user-id",
+      "note": "An empty content.user_id is not a disagreement; the envelope sender is the subject either way.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "match"
+      }
+    },
+    {
+      "name": "stale-card-device-added-since",
+      "note": "Card sent when the contact had one device; they have two now.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "C21J2MHCN64HKSTZJ2NE2TZ8W9GKD32ZY4TXEEZ8",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "mismatch"
+      }
+    },
+    {
+      "name": "stale-card-key-changed-since",
+      "note": "Card sent before a reinstall rotated device A's key.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "C21J2MHCN64HKSTZJ2NE2TZ8W9GKD32ZY4TXEEZ8",
+        "localDevicePubsB64": [
+          "DPXOH91WkR5cXsSZC+HBPGdfzYLVxWcJ+3eYSkzAl70="
+        ]
+      },
+      "expected": {
+        "kind": "mismatch"
+      }
+    },
+    {
+      "name": "forged-code-for-substituted-key",
+      "note": "A code committing to keys this device does not hold for the sender never matches.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "2909NDD5RE6BVRRPBKJ7APPSDB0SEGDK7K5YHBXN",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "mismatch"
+      }
+    },
+    {
+      "name": "sender-mismatch",
+      "note": "content.user_id names another account: never compared, whatever the code.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "33333333-3333-4333-8333-333333333331",
+        "claimedCode": "VT55E5BYXZ4W7WHG69KXMN5T96HZYH39JDYM6DQH",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "sender_mismatch"
+      }
+    },
+    {
+      "name": "malformed-short",
+      "note": "Not 40 characters.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "ABCD EFGH",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "malformed",
+        "reason": "That code is 8 characters — it should be 40. Check you copied all of it."
+      }
+    },
+    {
+      "name": "malformed-empty",
+      "note": "Empty code.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "malformed",
+        "reason": "Paste or type their code to compare it."
+      }
+    },
+    {
+      "name": "unavailable-no-directory-keys",
+      "note": "The directory returned nothing for the sender.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "localDevicePubsB64": []
+      },
+      "expected": {
+        "kind": "unavailable",
+        "reason": "Could not read this contact's encryption keys."
+      }
+    },
+    {
+      "name": "unavailable-no-envelope-sender",
+      "note": "No attributable sender; never falls back to content.user_id.",
+      "input": {
+        "senderUserId": "",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "localDevicePubsB64": [
+          "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+          "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE="
+        ]
+      },
+      "expected": {
+        "kind": "unavailable",
+        "reason": "This message has no verified sender to check against."
+      }
+    }
+  ],
+  "resting": [
+    {
+      "name": "silent-nothing-pinned",
+      "note": "",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "pinned": [],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "silent"
+      }
+    },
+    {
+      "name": "silent-pinned-never-verified",
+      "note": "",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+            "verified": false
+          },
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111113",
+            "pub": "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE=",
+            "verified": false
+          }
+        ],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "silent"
+      }
+    },
+    {
+      "name": "verified-and-commits",
+      "note": "The one case that earns green at rest.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+            "verified": true
+          },
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111113",
+            "pub": "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE=",
+            "verified": true
+          }
+        ],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "trust",
+        "trust": {
+          "verdict": null,
+          "verifiedCount": 2,
+          "deviceCount": 2,
+          "level": "verified"
+        },
+        "commitsToPinnedSet": true
+      }
+    },
+    {
+      "name": "verified-but-stale-card",
+      "note": "Contact fully verified, but this card commits to a device set that is not the pinned one.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "C21J2MHCN64HKSTZJ2NE2TZ8W9GKD32ZY4TXEEZ8",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+            "verified": true
+          },
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111113",
+            "pub": "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE=",
+            "verified": true
+          }
+        ],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "trust",
+        "trust": {
+          "verdict": null,
+          "verifiedCount": 2,
+          "deviceCount": 2,
+          "level": "verified"
+        },
+        "commitsToPinnedSet": false
+      }
+    },
+    {
+      "name": "verified-after-key-change-old-card",
+      "note": "User re-verified the reinstalled device; this older card commits to the retired key.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "C21J2MHCN64HKSTZJ2NE2TZ8W9GKD32ZY4TXEEZ8",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "DPXOH91WkR5cXsSZC+HBPGdfzYLVxWcJ+3eYSkzAl70=",
+            "verified": true
+          }
+        ],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "trust",
+        "trust": {
+          "verdict": null,
+          "verifiedCount": 1,
+          "deviceCount": 1,
+          "level": "verified"
+        },
+        "commitsToPinnedSet": false
+      }
+    },
+    {
+      "name": "partially-verified",
+      "note": "Amber, never green.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+            "verified": true
+          },
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111113",
+            "pub": "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE=",
+            "verified": false
+          }
+        ],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "trust",
+        "trust": {
+          "verdict": null,
+          "verifiedCount": 1,
+          "deviceCount": 2,
+          "level": "partially_verified"
+        },
+        "commitsToPinnedSet": true
+      }
+    },
+    {
+      "name": "compromised-key-changed",
+      "note": "An active warning outranks the pins.",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+            "verified": true
+          },
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111113",
+            "pub": "8O7Vk8QO1aHabUdxb8wue9irfj1zeU5aFn6oC9I5CBE=",
+            "verified": true
+          }
+        ],
+        "verdict": "key_changed"
+      },
+      "expected": {
+        "kind": "trust",
+        "trust": {
+          "verdict": "key_changed",
+          "verifiedCount": 2,
+          "deviceCount": 2,
+          "level": "compromised"
+        },
+        "commitsToPinnedSet": false
+      }
+    },
+    {
+      "name": "silent-sender-mismatch",
+      "note": "",
+      "input": {
+        "senderUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedUserId": "33333333-3333-4333-8333-333333333331",
+        "claimedCode": "VT55E5BYXZ4W7WHG69KXMN5T96HZYH39JDYM6DQH",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+            "verified": true
+          }
+        ],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "silent"
+      }
+    },
+    {
+      "name": "silent-no-sender",
+      "note": "",
+      "input": {
+        "senderUserId": null,
+        "claimedUserId": "11111111-1111-4111-8111-111111111111",
+        "claimedCode": "MSXXE1KB1XG6ME28TM5FM9Z06DP97T7V0WM4JZCP",
+        "pinned": [
+          {
+            "deviceId": "11111111-1111-4111-8111-111111111112",
+            "pub": "18EQUcIqnAFJ/PyfutnomiLt+venWrHr3oaq9uPxyaE=",
+            "verified": true
+          }
+        ],
+        "verdict": null
+      },
+      "expected": {
+        "kind": "silent"
+      }
+    }
+  ],
+  "copy": [
+    {
+      "trust": {
+        "level": "verified",
+        "verdict": null,
+        "verifiedCount": 1,
+        "deviceCount": 1
+      },
+      "display_name": "Robin",
+      "label": "Verified",
+      "explanation": "You have confirmed Robin's identity out of band. Messages and calls with them are end-to-end encrypted to a key you have personally vouched for."
+    },
+    {
+      "trust": {
+        "level": "verified",
+        "verdict": null,
+        "verifiedCount": 3,
+        "deviceCount": 3
+      },
+      "display_name": "Robin",
+      "label": "Verified",
+      "explanation": "You have confirmed all 3 of Robin's devices out of band. Messages and calls with them are end-to-end encrypted to keys you have personally vouched for."
+    },
+    {
+      "trust": {
+        "level": "partially_verified",
+        "verdict": null,
+        "verifiedCount": 1,
+        "deviceCount": 2
+      },
+      "display_name": "Robin",
+      "label": "Partly verified (1/2)",
+      "explanation": "You have confirmed 1 of Robin's 2 devices. The other 1 is not verified — and everything you send reaches it too. Verify the rest for a full green shield."
+    },
+    {
+      "trust": {
+        "level": "partially_verified",
+        "verdict": null,
+        "verifiedCount": 1,
+        "deviceCount": 3
+      },
+      "display_name": "Robin",
+      "label": "Partly verified (1/3)",
+      "explanation": "You have confirmed 1 of Robin's 3 devices. The other 2 are not verified — and everything you send reaches them too. Verify the rest for a full green shield."
+    },
+    {
+      "trust": {
+        "level": "unverified",
+        "verdict": null,
+        "verifiedCount": 0,
+        "deviceCount": 2
+      },
+      "display_name": "Robin",
+      "label": "Not verified",
+      "explanation": "You have never confirmed Robin's identity out of band. The encryption is working, but nothing except the server's word says these keys are really theirs."
+    },
+    {
+      "trust": {
+        "level": "unverifiable",
+        "verdict": null,
+        "verifiedCount": 0,
+        "deviceCount": 0
+      },
+      "display_name": "Robin",
+      "label": "No keys on record",
+      "explanation": "Robin has no encryption keys on record yet, so there is nothing to verify. Wait until they have connected from a device."
+    },
+    {
+      "trust": {
+        "level": "compromised",
+        "verdict": "key_changed",
+        "verifiedCount": 2,
+        "deviceCount": 2
+      },
+      "display_name": "Robin",
+      "label": "Safety number changed",
+      "explanation": "Robin's identity does not check out. Do not treat this as confirmed until you have verified their safety number again."
+    },
+    {
+      "trust": {
+        "level": "compromised",
+        "verdict": "unrecognized_verified",
+        "verifiedCount": 2,
+        "deviceCount": 2
+      },
+      "display_name": "Robin",
+      "label": "Unvouched device",
+      "explanation": "Robin's identity does not check out. Do not treat this as confirmed until you have verified their safety number again."
+    },
+    {
+      "trust": {
+        "level": "compromised",
+        "verdict": "unattributed",
+        "verifiedCount": 2,
+        "deviceCount": 2
+      },
+      "display_name": "Robin",
+      "label": "Key not published",
+      "explanation": "Robin's identity does not check out. Do not treat this as confirmed until you have verified their safety number again."
+    }
+  ]
+}

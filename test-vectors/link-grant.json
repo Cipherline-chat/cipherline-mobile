@@ -1,0 +1,91 @@
+{
+ "grants": [
+  {
+   "link_id": "lQV0vR7qyUKP4WKmjRwmvw",
+   "ek_pub_b64": "QiBYkLmKKXGV+agUlAV39ISy/7bbCnJyM4prpodNnV0=",
+   "ek_priv_hex": "0850b2a33741cb0344e882a64028894eabe44b3a3f2bb94a41bcf6cb9e47be41",
+   "envelope_b64": "eyJ2IjoxLCJlc19wdWJfYjY0IjoiVEc3VEdGdFRlcno4UzI1a21NSVM1Sit0YzJSNmc3UThjSmg0VFVUMURoQT0iLCJub25jZV9iNjQiOiI4WEtrTFNoRXczcmFvQTBvIiwiY3RfYjY0IjoiZ2ZLaTF5emN5aXNsQjhpODRaQVRiU1VsdzRjTXEycE8rNWJyeTVRRGNlMHlsQ1pTZ3VMVGJhVlhNeVBIUVJyVkw2b1czZUYvSm5nTDhjeEkyRGo1OHBIb0tiVjJUVmhvV2pUSWt0VkQ4S09wTjZQNWVOTXgyVGxlYTlUdXczQzc0dDJBcjhUcjJVdTB5S09rQ200cTZOajUwa2UycmI1bzVOWGs5aUprV2c2VVMxTUpZTE5vQTNSUW5TVlo5L2RBZmxHZm9leUhxYnBTMzQ0U1BZVWNJZ2lNR3J0eCtkaTgxWDB2WmN0bGpTejFOdzNoR3hlaEZsUUVYYVVQQktrR3lja2JDajZyUGgwNnUyTG5PV1JOaWs1em5mOHRkaUJBQnN5emd2cERxOVloRWt0TzJ6Y3hmQTMrVVBpcjlEN2JoQ1FPWHBSRHJxWEN1RUg4MDhOdWw3YlE1bS9UV1hkTnB6Yz0ifQ==",
+   "payload": {
+    "type": "link_grant",
+    "v": 2,
+    "link_id": "lQV0vR7qyUKP4WKmjRwmvw",
+    "user_id": "user-0",
+    "claim_secret": "X9MUf72wMtMfRVoUxcvoN_VCgoe-hO8j0ye49nw1ytA",
+    "approved_by_device_id": "dev-0",
+    "approved_by_device_name": "Laptop 0",
+    "issued_at": "2026-11-14T16:52:37.832Z"
+   }
+  },
+  {
+   "link_id": "D0_esqJCZzNp1o8GsBYx0w",
+   "ek_pub_b64": "Y7ZYKtH2DGh9gg7RyxsXPP2q3bHZ/eQelxgrCIOgeCs=",
+   "ek_priv_hex": "300a82489011c67916ac43f5e4cf1f4ed5a082be5bb0f77001798098b96ad847",
+   "envelope_b64": "eyJ2IjoxLCJlc19wdWJfYjY0Ijoidy9CaFBlSDltZFloSm1Cb05MTWdyc2VrdTZDVmtDb3FCTDVvS01SMnpoTT0iLCJub25jZV9iNjQiOiJkK0x3Z1dyek5WMjdTUHZTIiwiY3RfYjY0IjoiTlF6UWd6S1dJYVowYkUzNzZjZElyRkgwT0V0dStmRXM1czdpNW9DMDM0TmdHcWZFR1UyS3RySmZsbXdmVk12MVB6MW5uMDdSZ2UrZTR2dnNjTm9OeWJvUmJxM0R0RE5ZM3JuWUpNU0c4UlEzaWREQmdZSHo0QzRiODlMSU1sZnFOWmVqS2NidU1QSFhwQXZNbWhPOG9nVVM0ZFBpaHkxWFlYbGk5NGhLaERPSExoSU9EbklucmM4T2lVYW84d0xHR3RxVSs0b21INCtHWlVNZmNHUjZ6akpIbUpKeUQ3NStLNm50SmlCZWdTVFllMjZpM0puUzF0dFZjZm8reE45RjZlY1RTNmR1MWhtaCtEMnkvQjNLRWxWaG1ZbmFhRGV5NlFnd1RTYnNmUUpKbGVZOHZpMnpRTnlOM3JHY1htMUNZaTdDNUtoUDR5TzJDVW1idzRJQzBkaTg3L2JOOXBtMWN5UT0ifQ==",
+   "payload": {
+    "type": "link_grant",
+    "v": 2,
+    "link_id": "D0_esqJCZzNp1o8GsBYx0w",
+    "user_id": "user-1",
+    "claim_secret": "F3Asj6vXaplY_73LCBcYx3sVVE_iDKaU_VjdL1TY31w",
+    "approved_by_device_id": "dev-1",
+    "approved_by_device_name": "Laptop 1",
+    "issued_at": "2026-11-14T16:52:37.838Z"
+   }
+  },
+  {
+   "link_id": "t7Ygc7fXH4-30f0C6vB-1w",
+   "ek_pub_b64": "tICFa98/fu+3nilbZ4WNTn9keMaffviJe+vK/kboKV0=",
+   "ek_priv_hex": "18e2f91ed5ee660d0177dec81c46fc3b09afa5f973fc9a477f70a30a2da05053",
+   "envelope_b64": "eyJ2IjoxLCJlc19wdWJfYjY0IjoiUmJnSEFQN1BTYkhMN1VhZ2JpbmhTeWJZckhHZnhKbUxZOGVUekFKcm9pVT0iLCJub25jZV9iNjQiOiJIbkZkUnJseWQ4MlRPY3FEIiwiY3RfYjY0IjoiQlM4K3hlaFh1TVFLRXVNVG0zSTF0Wm5DMTBxaFVLNU9SNGhBTm9MMVk2NEtmekJHbUFHQjZzU3N3aUhFcHlPVG1ZcXY2S1JiVHJyblA2bm9aMW1Td05zVlp0MjU0ajFxbFdkT05lajh4Z0VMbThYOWJvY3A3elQ3b0Z5elJuNXAwR2NHTGcxZldWZnFhWW1ZNVQwbm1rY3ByYzNXSld6RUZERjJBRWtubng4a3FDSEZCWERhbk5ta3FIaWZ5VDFnZzJockNwU1F6bjhPVE1WaC9EenFyOFFaajZGaUwxQ3lPeENSTXpoZis0M1kvczVFcXZEOEJKTVVDdTMyV2cxa3hmYitRaWdRUXJJRFc4Mm9QTzhYc2RzVVQ4WjMveU5oeHFRT3BOVS9ydENxa3B0WHhKemExOThtcTE5Undxa3pjM083dmdnTXV2OVdEeFRQVWRoSHNpbnFjYXYvZ2JzdFovVT0ifQ==",
+   "payload": {
+    "type": "link_grant",
+    "v": 2,
+    "link_id": "t7Ygc7fXH4-30f0C6vB-1w",
+    "user_id": "user-2",
+    "claim_secret": "HRu1Y1Nej5xejpTdm8rIzjUWMgT0aIIFc3EnOr-M8xY",
+    "approved_by_device_id": "dev-2",
+    "approved_by_device_name": "Laptop 2",
+    "issued_at": "2026-11-14T16:52:37.839Z"
+   }
+  }
+ ],
+ "fingerprints": [
+  {
+   "ek_pub_b64": "QiBYkLmKKXGV+agUlAV39ISy/7bbCnJyM4prpodNnV0=",
+   "fingerprint": "CVKJ-8Z34"
+  },
+  {
+   "ek_pub_b64": "Y7ZYKtH2DGh9gg7RyxsXPP2q3bHZ/eQelxgrCIOgeCs=",
+   "fingerprint": "P268-387H"
+  },
+  {
+   "ek_pub_b64": "tICFa98/fu+3nilbZ4WNTn9keMaffviJe+vK/kboKV0=",
+   "fingerprint": "5K2E-H2WK"
+  }
+ ],
+ "approval_codes": [
+  {
+   "user_id": "u-1",
+   "key": "S2V5S2V5S2V5S2V5S2V5S2V5S2V5S2s=",
+   "nonce": "bm9uY2Vub25jZW5vbmNl",
+   "code": "386349"
+  }
+ ],
+ "messages": {
+  "link_approve": {
+   "args": [
+    "u",
+    "dev",
+    "LID",
+    "KEY",
+    1780000000
+   ],
+   "msg": "cipherline-link-approve:v1:u:dev:LID:KEY:1780000000",
+   "none": "cipherline-link-approve:v1:u:dev:LID:-:5"
+  },
+  "decision": {
+   "approve": "cipherline-device-approve:v1:u:a:p:K:approve:9",
+   "deny": "cipherline-device-approve:v1:u:a:p:K:deny:9"
+  }
+ }
+}

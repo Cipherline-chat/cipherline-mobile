@@ -1,0 +1,408 @@
+# XcodeGen spec — `xcodegen generate` in ios/ writes Cipherline.xcodeproj (not committed).
+name: Cipherline
+options:
+  bundleIdPrefix: chat.cipherline
+  deploymentTarget:
+    iOS: "16.0"
+# Version numbers live in Config/Version.xcconfig (overridable from the command line or Version.local.xcconfig).
+configFiles:
+  Debug: Config/Version.xcconfig
+  Release: Config/Version.xcconfig
+packages:
+  # Calls: LiveKit's native Swift SDK (Apache-2.0). E2EE frame keys use HKDF like desktop.
+  # share-audio fork (docs/specs/ios-share-audio-fork.md): a VENDORED, patched copy of client-sdk-swift 2.18.0 (93a72510). Patches are
+  # tagged "CIPHERLINE PATCH" and listed in Vendor/LiveKit/CIPHERLINE-PATCHES.md; upgrading upstream is mechanical (see there).
+  LiveKit:
+    path: Vendor/LiveKit
+targets:
+  Cipherline:
+    type: application
+    platform: iOS
+    sources:
+      - path: Cipherline
+        excludes: [Info.plist, Cipherline.entitlements, CipherlineRelease.entitlements]
+      - path: Generated/cl_ffi.swift
+      # ios-nse: DEBUG builds of the app also compile the extension's code, for NseSelfTest (simctl push on Xcode 27 adds the alert
+      # directly and never runs a Notification Service Extension). Excluded from Release below.
+      - path: NotificationService/NotificationService.swift
+      - path: NotificationService/NseArt.swift
+    dependencies:
+      - framework: Generated/ClCore.xcframework
+        embed: false
+      - package: LiveKit
+      - target: CipherlineShare
+        embed: true
+      - target: CipherlineBroadcast
+        embed: true
+      # ios-nse: the Notification Service Extension (message alerts decrypted on the phone).
+      - target: CipherlineNotifications
+        embed: true
+    preBuildScripts:
+      - name: Verify CL_ENV
+        basedOnDependencyAnalysis: false
+        script: |
+          case "${CL_ENV}" in
+            dev|staging|prod) ;;
+            *) echo "error: CL_ENV must be dev, staging or prod (got '${CL_ENV}')"; exit 1;;
+          esac
+          if [ "${CL_ENV}" = "staging" ] && [ "${CL_DISPLAY_NAME}" != "Cipherline Staging" ]; then
+            echo "error: a staging build must set CL_DISPLAY_NAME=\"Cipherline Staging\""; exit 1
+          fi
+          if [ "${CL_ENV}" != "dev" ] && [ "${CL_DISPLAY_NAME}" = "Cipherline Staging" ] && [ "${CL_ENV}" != "staging" ]; then
+            echo "error: only a staging build may be called Cipherline Staging"; exit 1
+          fi
+    settings:
+      base:
+        # The real app id: this app replaces the React Native one (owner, 2026-11-11), and the
+        # API's APNs topic (APNS_BUNDLE_ID) is this id.
+        PRODUCT_BUNDLE_IDENTIFIER: chat.cipherline.app
+        DEVELOPMENT_TEAM: 78M5WXKCH9
+        CODE_SIGN_ENTITLEMENTS: Cipherline/Cipherline.entitlements
+        # Release / archive (TestFlight, App Store) is APNs PRODUCTION; Debug is development (sandbox VoIP tokens).
+        "CODE_SIGN_ENTITLEMENTS[config=Release]": Cipherline/CipherlineRelease.entitlements
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        PRODUCT_NAME: Cipherline
+        SWIFT_VERSION: "5.0"
+        GENERATE_INFOPLIST_FILE: YES
+        # App themes (docs/handoff/ios-app-themes.md): no app-wide UIUserInterfaceStyle — it pinned the WINDOW SCENE's trait too,
+        # so "Sync with system" could not read the device's appearance. Each window carries the theme's style instead
+        # (AppThemes.apply), and the launch screen stays dark through Info.plist UILaunchScreen → LaunchBackground (#0B0F1E).
+        # Advanced → Source commit: Info.plist carries CLGitSha = $(CL_GIT_SHA); the value is stamped by
+        # scripts/ios-set-build.sh into the git-ignored Version.local.xcconfig (Xcode-UI archives cannot pass env).
+        INFOPLIST_FILE: Cipherline/Info.plist
+        # CL_GIT_SHA comes from ios/Config/Version.xcconfig ("dev") / Version.local.xcconfig (written by scripts/ios-set-build.sh); a command-line CL_GIT_SHA=... still wins.
+        # Server: CL_ENV = dev (default) | staging | prod, passed to xcodebuild (… CL_ENV=staging CL_DISPLAY_NAME="Cipherline Staging");
+        # Info.plist CLEnv. A "Verify CL_ENV" pre-build phase fails the build on any other value or a mismatched display name.
+        # (DevStack/dev-roots.pem is still copied into every bundle; ApiEnv.devRoots returns nil for staging/prod, so it is inert — it cannot be
+        # removed after signing without breaking the signature.) Staging keeps bundle id chat.cipherline.app (see docs/release/branches.md).
+        CL_ENV: dev
+        # Proximity sign-in (docs/handoff/near-ios.md): OFF unless a build passes CL_NEAR_SIGNIN=1 (xcodebuild ... CL_NEAR_SIGNIN=1, or
+        # ios/Config/Version.local.xcconfig). Info.plist CLNearSignin; "" or anything but 1 = the sign-in and Settings of today.
+        CL_NEAR_SIGNIN: ""
+        # The own-device LAN history transfer is not behind a flag (transfer-signin): NSLocalNetworkUsageDescription is always declared and
+        # Info.plist is no longer preprocessed (CL_NEAR_TRANSFER and the CL_NEAR_*_ON helpers are retired).
+        # Link previews built on this phone (docs/handoff/embeds-send.md, embeds-parity.md): the sender's phone visits the links it sends and puts the
+        # preview inside the encrypted message, like desktop. Info.plist CLLinkPreviews: "0" = off, anything else (empty is the default) = ON in every
+        # build: the owner approved turning them on for the phones on 2026-11-27 ("Turn them on"). The user's own switch is Settings > Privacy
+        # "Generate link previews" (default on, as on desktop). `xcodebuild ... CL_LINK_PREVIEWS=0` still builds an app without them.
+        CL_LINK_PREVIEWS: ""
+        # I-4: the dev box's CA is not bundled into a Release build at all (excluded before signing, so no inert certificate ships in the IPA).
+        # A Release build with CL_ENV=dev therefore cannot trust the dev Caddy; run dev stack builds as Debug.
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Release]": dev-roots.pem NotificationService.swift NseArt.swift NseSelfTest.swift
+        # A Release build (TestFlight / App Store archive) talks to PRODUCTION; override with CL_ENV=staging|dev on the command line.
+        "CL_ENV[config=Release]": prod
+        # Home-screen name: "Cipherline" (dev, prod) or "Cipherline Staging" (staging builds pass it).
+        CL_DISPLAY_NAME: Cipherline
+        INFOPLIST_KEY_CFBundleDisplayName: "$(CL_DISPLAY_NAME)"
+        # Client attestation secret of an official build (release job passes CL_ATTEST_SECRET=…); empty = none.
+        CL_ATTEST_SECRET: ""
+        TARGETED_DEVICE_FAMILY: "1"
+        # Signing: OFF by default (CI-style / unsigned builds keep working). CL_SIGN=YES (or a Release build for a real device,
+        # which is what Product > Archive is) turns on AUTOMATIC signing for team 78M5WXKCH9.
+        CL_SIGN: "NO"
+        "CL_SIGN[config=Release][sdk=iphoneos*]": "YES"
+        CODE_SIGNING_ALLOWED: "$(CL_SIGN)"
+        CODE_SIGN_STYLE: Automatic
+        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": "Apple Development"
+        # Simulator builds are ad-hoc signed: an unsigned app gets no keychain, and the database
+        # key lives there.
+        CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]: YES
+        CODE_SIGN_IDENTITY[sdk=iphonesimulator*]: "-"
+        # The core is built for Apple-silicon simulators only (aarch64-apple-ios-sim).
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+  # share-redo: the Share Extension is the whole share UI (SwiftUI, Share/ShareSheetView.swift) and SENDS from its own process: it opens
+  # the shared database (App Group container) in the core's lean mode like the NSE, queues with a hold for itself, transmits, and hands
+  # what it cannot finish to the app's outbox. Links the Rust core + a subset of the design system (ShareExtShims.swift stands in for
+  # the app-only pieces). Needs the App ID chat.cipherline.app.share with App Groups + the keychain group (like the NSE).
+  CipherlineShare:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: ShareExtension
+        excludes: [Info.plist, ShareExtension.entitlements]
+      - path: Generated/cl_ffi.swift
+      - path: Cipherline/Share
+      - path: Cipherline/Core/HeicStrip.swift
+      - path: Cipherline/Core/MediaClean.swift
+      - path: Cipherline/Core/SharedStore.swift
+      - path: Cipherline/Core/ApiEnv.swift
+      - path: Cipherline/DesignSystem/ClTokens.swift
+      - path: Cipherline/DesignSystem/ClTheme.swift
+      - path: Cipherline/DesignSystem/ClThemeMap.swift
+      - path: Cipherline/DesignSystem/ClTokenKeys.swift
+      - path: Cipherline/DesignSystem/ClIcons.swift
+      - path: Cipherline/DesignSystem/Foundation.swift
+      - path: Cipherline/DesignSystem/Ambient.swift
+      # perf lane E: Ambient's decorative loops read the PerfTier (pure, no app symbols).
+      - path: Cipherline/DesignSystem/PerfTier.swift
+      - path: Cipherline/Core/DeviceClass.swift
+      - path: Cipherline/DesignSystem/A11yMath.swift
+      - path: Cipherline/DesignSystem/ClButton.swift
+      # The brand faces only (Cl.registerFonts), not the accessibility / message fonts.
+      - path: Cipherline/Fonts/Fredoka_500Medium.ttf
+        buildPhase: resources
+      - path: Cipherline/Fonts/Fredoka_600SemiBold.ttf
+        buildPhase: resources
+      - path: Cipherline/Fonts/Nunito_400Regular.ttf
+        buildPhase: resources
+      - path: Cipherline/Fonts/Nunito_600SemiBold.ttf
+        buildPhase: resources
+      - path: Cipherline/Fonts/Nunito_700Bold.ttf
+        buildPhase: resources
+      - path: Cipherline/Fonts/Nunito_800ExtraBold.ttf
+        buildPhase: resources
+      # The dev stack's CA (dev builds only; ApiEnv.devRoots is nil for staging / prod, and Release excludes the file).
+      - path: Cipherline/DevStack/dev-roots.pem
+        buildPhase: resources
+    dependencies:
+      - framework: Generated/ClCore.xcframework
+        embed: false
+      - sdk: SystemConfiguration.framework
+      - sdk: Intents.framework
+      - sdk: QuickLookThumbnailing.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: chat.cipherline.app.share
+        PRODUCT_NAME: CipherlineShare
+        DEVELOPMENT_TEAM: 78M5WXKCH9
+        INFOPLIST_FILE: ShareExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: ShareExtension/ShareExtension.entitlements
+        # Same server switch as the app (Info.plist CLEnv / CLAttestSecret): passed on the xcodebuild command line for all targets.
+        CL_ENV: dev
+        "CL_ENV[config=Release]": prod
+        CL_ATTEST_SECRET: ""
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Release]": dev-roots.pem
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        # Signing: OFF by default (CI-style / unsigned builds keep working). CL_SIGN=YES (or a Release build for a real device,
+        # which is what Product > Archive is) turns on AUTOMATIC signing for team 78M5WXKCH9.
+        CL_SIGN: "NO"
+        "CL_SIGN[config=Release][sdk=iphoneos*]": "YES"
+        CODE_SIGNING_ALLOWED: "$(CL_SIGN)"
+        CODE_SIGN_STYLE: Automatic
+        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": "Apple Development"
+        CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]: YES
+        CODE_SIGN_IDENTITY[sdk=iphonesimulator*]: "-"
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+  # Screen share (calls-os, WRITTEN BLIND): the ReplayKit Broadcast Upload Extension. Needs the same app
+  # group as the app + share extension (group.chat.cipherline.app) and its own App ID
+  # chat.cipherline.app.broadcast with the App Groups capability.
+  CipherlineBroadcast:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastExtension
+        excludes: [Info.plist, BroadcastExtension.entitlements]
+      - path: Cipherline/Calls/ShareFramePlan.swift
+    dependencies:
+      - package: LiveKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: chat.cipherline.app.broadcast
+        PRODUCT_NAME: CipherlineBroadcast
+        DEVELOPMENT_TEAM: 78M5WXKCH9
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
+        CODE_SIGN_ENTITLEMENTS: BroadcastExtension/BroadcastExtension.entitlements
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        # Signing: OFF by default (CI-style / unsigned builds keep working). CL_SIGN=YES (or a Release build for a real device,
+        # which is what Product > Archive is) turns on AUTOMATIC signing for team 78M5WXKCH9.
+        CL_SIGN: "NO"
+        "CL_SIGN[config=Release][sdk=iphoneos*]": "YES"
+        CODE_SIGNING_ALLOWED: "$(CL_SIGN)"
+        CODE_SIGN_STYLE: Automatic
+        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": "Apple Development"
+        CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]: YES
+        CODE_SIGN_IDENTITY[sdk=iphonesimulator*]: "-"
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+  # ios-nse: the Notification Service Extension (docs/handoff/ios-nse.md). The server sends a message wake for a device registered with
+  # apns_mode "nse" as a visible mutable-content alert; this extension opens the shared database (App Group container) in the core's
+  # LEAN mode, decrypts, and rewrites the alert by the app's own rules. Links the Rust core, NOT LiveKit / SwiftUI (memory limit ~24 MB).
+  # Needs its own App ID chat.cipherline.app.notifications with App Groups (group.chat.cipherline.app) and Communication Notifications.
+  CipherlineNotifications:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NotificationService
+        excludes: [Info.plist, "*.entitlements"]
+      - path: Generated/cl_ffi.swift
+      - path: Cipherline/Core/SharedStore.swift
+      - path: Cipherline/Core/ApiEnv.swift
+      - path: Cipherline/Core/NsePlan.swift
+      - path: Cipherline/Share/ShareSuggestionPref.swift
+      - path: Cipherline/Core/NotifAvatarPlan.swift
+      - path: Cipherline/Core/ImageGuard.swift
+      - path: Cipherline/Core/ReactionBanner.swift
+      - path: Cipherline/Core/FriendNoticeCopy.swift
+      - path: Cipherline/Core/MissedCallCopy.swift
+      # The dev stack's CA (dev builds only; ApiEnv.devRoots is nil for staging / prod, and Release excludes the file).
+      - path: Cipherline/DevStack/dev-roots.pem
+        buildPhase: resources
+    dependencies:
+      - framework: Generated/ClCore.xcframework
+        embed: false
+      - sdk: SystemConfiguration.framework
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: chat.cipherline.app.notifications
+        PRODUCT_NAME: CipherlineNotifications
+        DEVELOPMENT_TEAM: 78M5WXKCH9
+        INFOPLIST_FILE: NotificationService/Info.plist
+        # The filtering entitlement (Apple grants it on request) is OFF: CL_NSE_FILTERING=1 picks the entitlements file that carries it
+        # AND tells the extension to drop pushes with nothing to show (muted / read elsewhere / another device in use / call keys).
+        # Until then those are delivered passive + silent + content-free.
+        CL_NSE_FILTERING: "0"
+        CODE_SIGN_ENTITLEMENTS: "NotificationService/NotificationService-filtering$(CL_NSE_FILTERING).entitlements"
+        # Same server switch as the app (Info.plist CLEnv / CLAttestSecret): passed on the xcodebuild command line for both.
+        CL_ENV: dev
+        "CL_ENV[config=Release]": prod
+        CL_ATTEST_SECRET: ""
+        "EXCLUDED_SOURCE_FILE_NAMES[config=Release]": dev-roots.pem
+        SWIFT_VERSION: "5.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        SKIP_INSTALL: YES
+        CL_SIGN: "NO"
+        "CL_SIGN[config=Release][sdk=iphoneos*]": "YES"
+        CODE_SIGNING_ALLOWED: "$(CL_SIGN)"
+        CODE_SIGN_STYLE: Automatic
+        "CODE_SIGN_IDENTITY[sdk=iphoneos*]": "Apple Development"
+        CODE_SIGNING_ALLOWED[sdk=iphonesimulator*]: YES
+        CODE_SIGN_IDENTITY[sdk=iphonesimulator*]: "-"
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+  # Pure logic tests (the VoIP push decision table): no host app, no simulator UI.
+  CipherlineLogicTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - CipherlineLogicTests
+      - path: Cipherline/Core/HeicStrip.swift
+      - path: Cipherline/UI/BiometricOfferPlan.swift
+      - path: Cipherline/UI/LockLifecycle.swift
+      - path: Cipherline/UI/ReviewPromptPlan.swift
+      - path: Cipherline/UI/UpdateTarget.swift
+      - path: Cipherline/UI/LinkChipCopy.swift
+      - path: Cipherline/Core/MediaClean.swift
+      - path: Cipherline/UI/ThreadLoad.swift
+      - path: Cipherline/UI/PickerSupport.swift
+      - path: Cipherline/UI/FriendLinkOutcome.swift
+      - path: Cipherline/UI/MediaBoxPlan.swift
+      - path: Cipherline/UI/SwitcherCoverPlan.swift
+      - path: Cipherline/Share/ShareSuggestionPref.swift
+      - path: Cipherline/Calls/VoipDecision.swift
+      - path: Cipherline/Calls/CallEndPlan.swift
+      - path: Cipherline/Calls/CallLiveness.swift
+      - path: Cipherline/Calls/CallCueRules.swift
+      - path: Cipherline/Calls/CallDnd.swift
+      - path: Cipherline/UI/HappeningNowScope.swift
+      - path: Cipherline/Calls/CameraOrientation.swift
+      - path: Cipherline/Calls/CameraHealth.swift
+      - path: Cipherline/Calls/ShareLayerPick.swift
+      - path: Cipherline/Calls/CallStatsMath.swift
+      - path: Cipherline/Calls/CallKitIcon.swift
+      - path: Cipherline/Calls/PipPolicy.swift
+      - path: Cipherline/Calls/AudioRoutePolicy.swift
+      - path: Cipherline/Calls/ReceiveLeveler.swift
+      - path: Cipherline/Calls/SpeakingFast.swift
+      - path: Cipherline/Calls/AudioEngineParams.swift
+      - path: Cipherline/Calls/StageLayout.swift
+      - path: Cipherline/Calls/ShareFramePlan.swift
+      - path: Cipherline/Calls/CallProximity.swift
+      - path: Cipherline/Calls/CallAudioOrder.swift
+      - path: Cipherline/Calls/CallMeta.swift
+      - path: Cipherline/Calls/ShareAudioHelper.swift
+      - path: Cipherline/Calls/ShareAudioPCM.swift
+      - path: Cipherline/Calls/ShareAudioPlan.swift
+      - path: Cipherline/Calls/CallAudioRecovery.swift
+      - path: Cipherline/Calls/CaptureStageOrder.swift
+      - path: Cipherline/Calls/ShareDiag.swift
+      - path: Vendor/LiveKit/Sources/LiveKit/Broadcast/IPC/BroadcastAudioAdmit.swift
+      - path: Cipherline/Calls/TorchControl.swift
+      - path: Cipherline/UI/PresenceIdlePlan.swift
+      - path: Cipherline/UI/HomeListPlan.swift
+      - path: Cipherline/UI/ServerOpenPlan.swift
+      - path: Cipherline/UI/ChannelOpenPlan.swift
+      - path: Cipherline/UI/GifGuard.swift
+      - path: Cipherline/UI/ConnectionRules.swift
+      - path: Cipherline/UI/CanvasTiling.swift
+      - path: Cipherline/DesignSystem/StatusShape.swift
+      - path: Cipherline/UI/RoleChipsRule.swift
+      - path: Cipherline/UI/RoleGradientRule.swift
+      - path: Cipherline/UI/FastIso.swift
+      - path: Cipherline/UI/MediaSessionPolicy.swift
+      - path: Cipherline/Core/FriendNoticeCopy.swift
+      - path: Cipherline/Core/MissedCallCopy.swift
+      - path: Cipherline/DesignSystem/ServerIconRule.swift
+      - path: Cipherline/UI/ProfileTabMath.swift
+      - path: Cipherline/UI/Onboarding/KeyTilt.swift
+      - path: Cipherline/DesignSystem/TouchIntent.swift
+      - path: Cipherline/DesignSystem/PagerLogic.swift
+      - path: Cipherline/DesignSystem/FrameRatePlan.swift
+      - path: Cipherline/DesignSystem/AnimationTiming.swift
+      - path: Cipherline/DesignSystem/HugSheetMath.swift
+      - path: Cipherline/DesignSystem/A11yMath.swift
+      - path: Cipherline/UI/MuteHintText.swift
+      - path: Cipherline/Near/NearLogic.swift
+      - path: Cipherline/Near/NearStrings.swift
+      - path: Cipherline/Near/NearStringsGH.swift
+      - path: Cipherline/Near/RecoveryLogic.swift
+      - path: Cipherline/UI/RoleSearchRule.swift
+      - path: Cipherline/UI/FriendPick.swift
+      - path: Cipherline/Core/NotifAvatarPlan.swift
+      - path: Cipherline/Core/BadgePlan.swift
+      - path: Cipherline/Core/NsePlan.swift
+      - path: Cipherline/Core/SharedStore.swift
+      - path: Cipherline/UI/ReportEmojiNote.swift
+      - path: Cipherline/Core/FirstRunPlan.swift
+      - path: Cipherline/UI/CosmeticAccess.swift
+      - path: Cipherline/Core/ReactionBanner.swift
+      - path: Cipherline/Core/HygieneRules.swift
+      - path: Cipherline/Core/CrashNote.swift
+      - path: Cipherline/Core/DbAccessGate.swift
+      # share-redo: the share sheet's wording and decisions (twin of Android ShareCopy).
+      - path: Cipherline/Share/ShareCopy.swift
+      # App themes: the token mapping + wording (pure), pinned against desktop's fixtures and the phone's tokens.
+      - path: Cipherline/DesignSystem/ClThemeMap.swift
+      - path: Cipherline/DesignSystem/ClTokenKeys.swift
+      - path: Cipherline/DesignSystem/ThemeApplyPlan.swift
+      - path: Cipherline/DesignSystem/ThemePreviewSession.swift
+      # perf lane E: the old-phone GPU budget rule + its cheap shadow / pre-blur bitmaps (pure: no app symbols).
+      - path: Cipherline/DesignSystem/PerfTier.swift
+      - path: Cipherline/Core/DeviceClass.swift
+      - path: ../test-vectors/app-themes-desktop.json
+        buildPhase: resources
+      - path: ../design/tokens.json
+        buildPhase: resources
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        PRODUCT_BUNDLE_IDENTIFIER: chat.cipherline.app.logictests
+        SWIFT_VERSION: "5.0"
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+  CipherlineUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - CipherlineUITests
+    dependencies:
+      - target: Cipherline
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: YES
+        CODE_SIGNING_ALLOWED: NO
+        TEST_TARGET_NAME: Cipherline
+        PRODUCT_BUNDLE_IDENTIFIER: chat.cipherline.app.uitests
+        EXCLUDED_ARCHS[sdk=iphonesimulator*]: x86_64
+schemes:
+  Cipherline:
+    build:
+      targets:
+        Cipherline: all
+        CipherlineUITests: [test]
+        CipherlineLogicTests: [test]
+    test:
+      targets:
+        - CipherlineUITests
+        - CipherlineLogicTests

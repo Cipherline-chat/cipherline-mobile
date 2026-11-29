@@ -1,0 +1,1218 @@
+{
+  "description": "Channel-message context binding (format v2, `_cb` inside the plaintext) and the (channel, nonce) → server-id replay ledger — desktop G4. Every `expect` is what the REAL desktop engine returned or threw for that exact input; the mobile port must reproduce each. Cases mirror apps/desktop/src/utils/channelMessageBinding.test.ts.",
+  "source": {
+    "monorepo": "<desktop checkout>",
+    "commit": "afa7ee64 (merge: crypto hardening — channel replay/context binding …)",
+    "files": [
+      "apps/desktop/electron/e2ee-engine.ts",
+      "apps/desktop/electron/channel-replay.ts",
+      "apps/desktop/electron/channel-keys.ts",
+      "apps/desktop/src/utils/channelIntegrity.ts"
+    ],
+    "generator": "scripts/test-vectors/gen-channel-binding.mjs"
+  },
+  "sender": {
+    "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+    "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1",
+    "identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0="
+  },
+  "other_labels": {
+    "user_id": "mmmmmmmm-0000-4000-8000-000000000002",
+    "device_id": "mmmmmmmm-0000-4000-8000-0000000000d2"
+  },
+  "keys": [
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "key_b64": "gcWbwfX2Qn3XMNKWneKXrLex/pAUvFiN5xmHLpqLMG0="
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000002",
+      "epoch": 1,
+      "key_b64": "8sEED84yQ7FXUEAx6ENvlRNwq2L/vY59Ky4JX8rqJN4="
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000003",
+      "epoch": 1,
+      "key_b64": "8sEED84yQ7FXUEAx6ENvlRNwq2L/vY59Ky4JX8rqJN4="
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000004",
+      "epoch": 1,
+      "key_b64": "YidK0Sbsqp8Gt3s7Uu3WLbsu9dJNlbs230ojD4zxHAU="
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000004",
+      "epoch": 2,
+      "key_b64": "YidK0Sbsqp8Gt3s7Uu3WLbsu9dJNlbs230ojD4zxHAU="
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000005",
+      "epoch": 1,
+      "key_b64": "W9YLBZMr6IiHgq5NfppZV8FjBvitq82uzqxIXPjHLYg="
+    }
+  ],
+  "messages": {
+    "v2_text": {
+      "note": "Ordinary bound message: m = client_msg_id, d/u = sender.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "VyPrSCxSmH4KEs4p",
+      "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+      "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000001\",\"e\":1,\"n\":\"VyPrSCxSmH4KEs4p\",\"m\":\"cm-1\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"}}"
+    },
+    "v2_shared_key": {
+      "note": "Sent to sharedA; sharedB holds the SAME key.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000002",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000002",
+      "epoch": 1,
+      "nonce_b64": "UrCNl2ct0Z+z8sns",
+      "ciphertext_b64": "RqThifWVu/2p0bWEijbKK4ABAxkt2YUh3NtKcobQ0XNobvwzHVwjwq1L0U2GqIDR+a2uoVMlyQ/mWU2ec9pP7Oud9nZSDQRXlVRItnptVQFjnPZi8yyXkYOZAN+z3U8sQT/pd4AtufKzsPGzwIwsRopRB8mIQ2wohkRIX4zRV4N1NeEoIzakitjwRusc50Xh/0fjb1ksOMIo6eONaILRcIbzL9O1bp6Q1f/pQVqycHGpveoKe3sIqyZI0exsTb01NpnZ6xEwvHON4bSRc/0GjvXIfdNbHqokWWHqUHBwe7gmn1h4J9IqLzKPaTl8PyRPMFqBAwyP2g8rBZ9rJBhB5JEZnim707owZ7li",
+      "signature_b64": "ZAW8JbQ9Q3dDkHnqeC2KVD4s9xAq8yDxABZqbhlLpKfk+OGoNtU0aM26ryqnuU6suf1v1+TIONGiEeQq1BXKBw==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000002\",\"e\":1,\"n\":\"UrCNl2ct0Z+z8sns\",\"m\":\"cm-1\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"}}"
+    },
+    "v2_epoch2": {
+      "note": "Sealed under epoch 2; epoch 1 holds the SAME key.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000004",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000004",
+      "epoch": 2,
+      "nonce_b64": "mvdzouge3ajF/qMP",
+      "ciphertext_b64": "052B3V9Qx4+vwmRhdTeDwX/JJ0XLhkWFsU1MbRYFUW82bxpTV08J2TG6L8kU7a8dsoLzW+kC6JWJzVkOQnyBxj8j5Ti0E2ERWe/Zvhh2NZhaW0cgOlaZwEJWMMXMbHjFzez81Zl5zTD5K7y0/+t+Tb8+LUhIzqE/lqoFO32x5IpQbwQb35IplLEG5LavfGfEdxjkz++zOJJckrVz4DShXQEH4YSGyju96rv47va/bp028V6c9NAjlzpx9dD2xMf7Y+9hyECuSSlWNI7h9gd/Y7cxbnpf3RCbty3hTBZfHzunRWkHDhJfpu8/WgxjD6uTSx3CHuRFzTy/u8kDZLNGINtUeZ9ADx3wVtb7",
+      "signature_b64": "sJCUt9LaHPmUF306v1BiA/eY+D6L527/gcYnM9Vup+0ipATvs8ssX1Y6mLFqpIZsXthD6xUmJvuEEEu313/iDA==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000004\",\"e\":2,\"n\":\"mvdzouge3ajF/qMP\",\"m\":\"cm-1\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"}}"
+    },
+    "v2_no_sender": {
+      "note": "No sender given: no d/u in the binding.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": null
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "TdIaeSM7eHlMpgvS",
+      "ciphertext_b64": "9oBaasagAEwIs/kDxmQx7nAYpAfj92F0vaLBnJT0kf3zCeVyvxGsCHg/uUKFUCFD8PbglSoFQE1zz5CICa+I4hJ+k89xUgGOmxmxktZpRUmDe6ax3upoyoz9lryaacxJ/CDExYE4C8/lPyhxAlPKI0FeeST60hb+yWsb6wchwpLn2Y5/YLi+sKz51oTX2istYelhrVrN8ln0IkXvnOrzRHCdslCV2sWvO04cqjhmBIWCepxAvA==",
+      "signature_b64": "6+iyt7qvuD04YdtjU0AaXtHAHkY9Y0CfAnfgLCC4X50kbfE6cFAvCN+dKQXJyWHAQfkUTCMeqjT+EpxVjGbKBA==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000001\",\"e\":1,\"n\":\"TdIaeSM7eHlMpgvS\",\"m\":\"cm-1\"}}"
+    },
+    "v2_reaction_no_cmid": {
+      "note": "No client_msg_id: m is a random UUID.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"type\":\"reaction\",\"target_id\":\"t\",\"emoji\":\"x\",\"action\":\"add\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "OZQbtahZQRM98IRO",
+      "ciphertext_b64": "dnsj2IEQslKPRysc2k52lZ7UMV4BdLrkBoLKMK3EFR+L0kJpJamzaNahsckuKUNW5uQU9An+SZPrp4i41/dxxO4fA1nrVP8rHKgc9KNUV/Bv8OLXN80uEJEfGd+XMdLXNSCNzjUZ2XA+OHhb3XVA5bOjNTfgC/KjXQ4OkC8ie0LszAalCsvL+dBwyUCC2hgGd+JryK/SlFEvFUunwKztpVB+3ncdxnPv5WGrEKlGtimseTk7bAFoUMsEYv9tQhOyMWgDjW10xOwE6zQFm4BPAuPSMakRa1032X5IzJN+hCeMwxuC/RpCcXMhxy8rkAakjB3VjtcavrDM1L95o0OHSXMMmkbiW71NefD15X9wXk4uq9yiwq288kyZVXYcwx/VAyikels=",
+      "signature_b64": "GFxZDK8A4WSm/wQCKqff9Ni4Phct9IOQ0YlHAF63GgJc44vFze5HDlLrqDClFC/dbS21K34zPeTpx5sExhyQAw==",
+      "plaintext_json": "{\"type\":\"reaction\",\"target_id\":\"t\",\"emoji\":\"x\",\"action\":\"add\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000001\",\"e\":1,\"n\":\"OZQbtahZQRM98IRO\",\"m\":\"b8d4ed53-e65c-43ca-a14c-a4aa7f9301a7\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"}}"
+    },
+    "v2_long_cmid": {
+      "note": "client_msg_id over 128 chars: m is a random UUID.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"client_msg_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"type\":\"text\",\"text\":\"long id\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "D7rHAoVcRRodGFzx",
+      "ciphertext_b64": "5ip+9LOR6MbZflnX0B86JIWjbpDMj5g1/NaxaJd41v1Ihhd2yqlaa4GeYjBIQU/9wT6RITMd9YMMOaFV4SmI+qA/5wRnxex/GTu4zpyTIgau6K1ZwVgn2QPiAD6W5hzMp4nOordISf9PbZ30zBq+SSfWOoYyJiGZ4+83b4GTzhaedO125t+eZrxkAiJmENe5RxxdsgHUZiH48yPIV7s2M2hZP1S4pnj3zDpYFGp7dxzeSft1JczlApskbX2Vkc2tnVMW1oNnsIeJ31puuXy5USE8FK+EAcn4DCpEsuJUxVfRTVAfTDgIUrHsW65aLvJhL7R7KbXPnr1AJdPxruxpagbOhGE0xyJP3m9VtfS4VS6XU35R1yXqXCBSiHY303I1MI3UDzJDktcrupFVxK9sFZbGY8yYXsuwGfjD62oBvVDRBPZZH5uM/3S3WQUumFhj+qVYyQzyOTPjl4ogHHrteaI68SK8W0NKJBcmUDfchzbYYBNuM7Z3XcReA/8IdMjOpWNkqWIs5/ka7lrYWyYHolDmwNF12kx4LsN7",
+      "signature_b64": "caZff1FSYmgUr8+/Tfbu0wsVeVT511sQN1awyIpk/HPrvhL4pfeuc7Ra1gBqm/6VmLlfpdj6KStbT/Q+kdTnAw==",
+      "plaintext_json": "{\"client_msg_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"type\":\"text\",\"text\":\"long id\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000001\",\"e\":1,\"n\":\"D7rHAoVcRRodGFzx\",\"m\":\"32361055-a4e3-4089-8601-c82bc5d20351\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"}}"
+    },
+    "v2_existing_cb": {
+      "note": "Content already carrying `_cb`: overwritten IN PLACE (key order kept).",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"_cb\":{\"v\":9,\"junk\":true},\"client_msg_id\":\"cm-2\",\"type\":\"text\",\"text\":\"had a _cb first\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "nvNqIhNpo7QX9WL3",
+      "ciphertext_b64": "0WBLulH9rm6NYKplU4xAL7PbmOvMzPcpyqM5K8vbwbEtkamhO+1D124RHP1ocJ91PDIZX7d5F522/d6OTAzMqgjjNXzsSZSiFv627iHp42SDgY44g3LRXTI2zda0j3w04/ZgA7+mVHXH/RANdXWeJzpJkSJBMwFycK3QfoOMfJNXeygsddEbrhvX1VUJGz0P+WSb+cgtu+u7GeO+pLtpkvu/4SPIW4Q0JZUuRUnGSuhnlwj8GczTSlq+rnR6RgY1/CybWUTqf0sVHf0gmBWMiBagHCZdcvtM52/cCxvv8ovnUX4Nx0tcLoKV82YjhaIXJ9T49bQ7F0cT4DborbefhU1ex8TMVw==",
+      "signature_b64": "p/JQKf/zsMQ3YB3GfKPx6N5KZSK3+OPE0onsLFQ40GK+hvIGtGOta6b9HE1RV2L+/XaAuYze43cECSMxzez4AQ==",
+      "plaintext_json": "{\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000001\",\"e\":1,\"n\":\"nvNqIhNpo7QX9WL3\",\"m\":\"cm-2\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"},\"client_msg_id\":\"cm-2\",\"type\":\"text\",\"text\":\"had a _cb first\"}"
+    },
+    "v2_unicode": {
+      "note": "JSON.stringify escaping parity.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "{\"client_msg_id\":\"cm-3\",\"type\":\"text\",\"text\":\"héllo 👋   \\\"q\\\" \\\\ \\u0001\"}",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "EukTgrAiqXVHqZoW",
+      "ciphertext_b64": "3pleNEoqyPm+goKZia8YtTcIGn2Xbg71MnyD8vfZpAEd2CTUYZfQ42JDh2VsH4KDfxiQwBrVVvQQjcmMfPqJFO7jQVBEa3nZqc45LRqanIZwumayFeP9m5QJVil7wKgVeOF5KA4Y+aiWfz46AQ2yR6Aorxlp6A54kfnkg2eNCRNgFUeUaW0VcwYfbQDYHABQubmMu5yOP86QXpfommq8XnPFKMVeWXRSHOdB7/IEsFH22HRFydvS+H5nbRbQxi+hvBKUP7i0K9Oa3IEI0CpJKU2OSGiGnTgtv0w15mhzKS7CHm59Pc41aAccB1Sz8AVfSPhuDNPmN6wquG/VRFLJNF1DVSYuZmoNgLqVXrYuZHIt0M99WxE=",
+      "signature_b64": "Tp/YmfP4BPpOku331aaeg05pmwaKG7faXQJKORGt8eb6gAvTjfxn0F4hTEWe9Pkj2+jdzX7JCf3n3q8wc/e/DA==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-3\",\"type\":\"text\",\"text\":\"héllo 👋   \\\"q\\\" \\\\ \\u0001\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000001\",\"e\":1,\"n\":\"EukTgrAiqXVHqZoW\",\"m\":\"cm-3\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"}}"
+    },
+    "unbound_array": {
+      "note": "Not a JSON object: sealed UNBOUND.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "[1,2,3]",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "lqv6CSjc9/Kh77/7",
+      "ciphertext_b64": "FOz9TDouOF4OtKg7/e1dEV2Vr8gcMno=",
+      "signature_b64": "ejyWblsoRh2Of/Lt/NJhnphNfb2fSCsmqko4cEh3QM9HmPK5frG1A99fzksB6glY9Ool25INEZ/npSV3G9haDA==",
+      "plaintext_json": "[1,2,3]"
+    },
+    "unbound_not_json": {
+      "note": "Not JSON: sealed UNBOUND.",
+      "sealed_by": "desktop encryptChannelMessage (G4)",
+      "input": {
+        "content_json": "not json at all",
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "sender": {
+          "user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+          "device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+        }
+      },
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "x7i0BhfZOsdW64PX",
+      "ciphertext_b64": "/gShHU+qsYOMK7HBVrfrw2iRVSH1kjoZRs5JyuNb5A==",
+      "signature_b64": "LQULKKiujI72L0R/uKqfhQ/zV7NQlwXlrIql5Y+hEz71MTh16HV8oZw9hPPxPTjAZM32OREjPIAsnSt4n4/hCA==",
+      "plaintext_json": "not json at all"
+    },
+    "v1_legacy": {
+      "note": "What every pre-G4 client wrote.",
+      "sealed_by": "pre-G4 shape (no binding) — desktop test encryptLegacyV1",
+      "input": null,
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "YsCXPWYwBslmrdND",
+      "ciphertext_b64": "sgDxpH8rxNbv8e3vPKEBO8+LsYFeJFMtYrVyJhhT4BDEXeS4nk/R+5+fVlgwjhY5YmDx2xQw9vleqFDL2vHCbDtGtS4K61d7xYOsW4X7qcTn2dGy",
+      "signature_b64": "6/v9G22cXJT0h2jMSbebA71iAlR7fGtw/wxc7j7LRsGOxVqcNOaw0/ONJzl8HAvZ4KZ9mfzrigZoK0VcuT0VBw==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+    },
+    "v1_copied_cb": {
+      "note": "A `_cb` that rode along in copied content: n does not match.",
+      "sealed_by": "pre-G4 shape (no binding) — desktop test encryptLegacyV1",
+      "input": null,
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "dKXg6YNw6Ef7K7UD",
+      "ciphertext_b64": "E404SdH1oQYri/MEMS2iXZRYMWSK0SIURhXhWKC3vgXVAxMo1ZT4+F8N/aI3tuAjyuWhYxInWsrt0Fa1/KFJndHw8Xl4u82M7M/RByTnRloPn52W/Ry3mA9u9kzIKrgFEJbaYZAxVhSSTHBHfl+bmjpkZXPCCYKeavmHrXPgtr10tNIVdFy+JlemX4kfANSeTvMHRkdH3l+CPzp1Nkw67cmo",
+      "signature_b64": "SsODHzBE6yV/d5uyFUw+2OfBYN8JCHctLqQEkaRcTZ+th8OEtCNlyNl1GOgemkNXIAp7btEWpS1wjmnL+BGSCw==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\",\"_cb\":{\"v\":2,\"c\":\"some-other-channel\",\"e\":9,\"n\":\"AAAAAAAAAAAAAAAA\",\"m\":\"old\"}}"
+    },
+    "v3_future": {
+      "note": "Unknown binding version with a matching nonce: stripped, not checked.",
+      "sealed_by": "manual (key holder, signed by Alice)",
+      "input": null,
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "epoch": 1,
+      "nonce_b64": "oFf1VGbAuqtaCaCB",
+      "ciphertext_b64": "9QsvivhUIC8xCJ564MUssym5eiH31epT81AZ3wdNKHngr/x0vIEIRIr/0ibQtT/x+4bPyMBwtN5XXMpe2itJqmRbHuBYVbmrDbmO+La86xCQEFoyeP2JswFBW993AM7UOk/FmJQZFbytE7BdXXO55FI2w6n0v783TgUWY71tT2VER1HlUaTgjYaEKHjCo7OqtSzUXyYWluuFtieeow==",
+      "signature_b64": "gP248aj/8/6JKblrNVz8pUUtFBjreHcAGTNQtYQl4w2F9UVQj2QCOqHKwW6QrAos5bDn0TUbnGd4jQNzzCKHDA==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\",\"_cb\":{\"v\":3,\"c\":\"elsewhere\",\"e\":99,\"n\":\"oFf1VGbAuqtaCaCB\",\"m\":\"future\"}}"
+    },
+    "v2_rebound_forgery": {
+      "note": "Re-encrypted with a re-bound _cb, ORIGINAL signature kept.",
+      "sealed_by": "forger",
+      "input": null,
+      "channel_id": "cccccccc-0000-4000-8000-000000000003",
+      "epoch": 1,
+      "nonce_b64": "UrCNl2ct0Z+z8sns",
+      "ciphertext_b64": "RqThifWVu/2p0bWEijbKK4ABAxkt2YUh3NtKcobQ0XNobvwzHVwjwq1L0U2GqIDR+a2uoVMlyQ/mWU2ec9pP7Oud9nZSDQRXlVRItnptVQFjnPZi8yyXkYOZAN+z3U8sQT/pd4AtufKzsPGzwIwsRopRB8mIQ2wohkVIX4zRV4N1NeEoIzakitjwRusc50Xh/0fjb1ksOMIo6eONaILRcIbzL9O1bp6Q1f/pQVqycHGpveoKe3sIqyZI0exsTb01NpnZ6xEwvHON4bSRc/0GjvXIfdNbHqokWWHqUHBwe7gmn1h4J9IqLzKPaTl8PyRPMFqBAwyP2g8rBZ/KZ7S3Z+a+OvXl/j9H+ZkA",
+      "signature_b64": "ZAW8JbQ9Q3dDkHnqeC2KVD4s9xAq8yDxABZqbhlLpKfk+OGoNtU0aM26ryqnuU6suf1v1+TIONGiEeQq1BXKBw==",
+      "plaintext_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\",\"_cb\":{\"v\":2,\"c\":\"cccccccc-0000-4000-8000-000000000003\",\"e\":1,\"n\":\"UrCNl2ct0Z+z8sns\",\"m\":\"cm-1\",\"d\":\"aaaaaaaa-0000-4000-8000-0000000000d1\",\"u\":\"aaaaaaaa-0000-4000-8000-000000000001\"}}"
+    }
+  },
+  "decrypt_cases": [
+    {
+      "name": "roundtrip_v2_text",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "VyPrSCxSmH4KEs4p",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v2_shared_key",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_shared_key",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000002",
+        "epoch": 1,
+        "nonce_b64": "UrCNl2ct0Z+z8sns",
+        "ciphertext_b64": "RqThifWVu/2p0bWEijbKK4ABAxkt2YUh3NtKcobQ0XNobvwzHVwjwq1L0U2GqIDR+a2uoVMlyQ/mWU2ec9pP7Oud9nZSDQRXlVRItnptVQFjnPZi8yyXkYOZAN+z3U8sQT/pd4AtufKzsPGzwIwsRopRB8mIQ2wohkRIX4zRV4N1NeEoIzakitjwRusc50Xh/0fjb1ksOMIo6eONaILRcIbzL9O1bp6Q1f/pQVqycHGpveoKe3sIqyZI0exsTb01NpnZ6xEwvHON4bSRc/0GjvXIfdNbHqokWWHqUHBwe7gmn1h4J9IqLzKPaTl8PyRPMFqBAwyP2g8rBZ9rJBhB5JEZnim707owZ7li",
+        "signature_b64": "ZAW8JbQ9Q3dDkHnqeC2KVD4s9xAq8yDxABZqbhlLpKfk+OGoNtU0aM26ryqnuU6suf1v1+TIONGiEeQq1BXKBw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v2_epoch2",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_epoch2",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000004",
+        "epoch": 2,
+        "nonce_b64": "mvdzouge3ajF/qMP",
+        "ciphertext_b64": "052B3V9Qx4+vwmRhdTeDwX/JJ0XLhkWFsU1MbRYFUW82bxpTV08J2TG6L8kU7a8dsoLzW+kC6JWJzVkOQnyBxj8j5Ti0E2ERWe/Zvhh2NZhaW0cgOlaZwEJWMMXMbHjFzez81Zl5zTD5K7y0/+t+Tb8+LUhIzqE/lqoFO32x5IpQbwQb35IplLEG5LavfGfEdxjkz++zOJJckrVz4DShXQEH4YSGyju96rv47va/bp028V6c9NAjlzpx9dD2xMf7Y+9hyECuSSlWNI7h9gd/Y7cxbnpf3RCbty3hTBZfHzunRWkHDhJfpu8/WgxjD6uTSx3CHuRFzTy/u8kDZLNGINtUeZ9ADx3wVtb7",
+        "signature_b64": "sJCUt9LaHPmUF306v1BiA/eY+D6L527/gcYnM9Vup+0ipATvs8ssX1Y6mLFqpIZsXthD6xUmJvuEEEu313/iDA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v2_no_sender",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_no_sender",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "TdIaeSM7eHlMpgvS",
+        "ciphertext_b64": "9oBaasagAEwIs/kDxmQx7nAYpAfj92F0vaLBnJT0kf3zCeVyvxGsCHg/uUKFUCFD8PbglSoFQE1zz5CICa+I4hJ+k89xUgGOmxmxktZpRUmDe6ax3upoyoz9lryaacxJ/CDExYE4C8/lPyhxAlPKI0FeeST60hb+yWsb6wchwpLn2Y5/YLi+sKz51oTX2istYelhrVrN8ln0IkXvnOrzRHCdslCV2sWvO04cqjhmBIWCepxAvA==",
+        "signature_b64": "6+iyt7qvuD04YdtjU0AaXtHAHkY9Y0CfAnfgLCC4X50kbfE6cFAvCN+dKQXJyWHAQfkUTCMeqjT+EpxVjGbKBA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v2_reaction_no_cmid",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_reaction_no_cmid",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "OZQbtahZQRM98IRO",
+        "ciphertext_b64": "dnsj2IEQslKPRysc2k52lZ7UMV4BdLrkBoLKMK3EFR+L0kJpJamzaNahsckuKUNW5uQU9An+SZPrp4i41/dxxO4fA1nrVP8rHKgc9KNUV/Bv8OLXN80uEJEfGd+XMdLXNSCNzjUZ2XA+OHhb3XVA5bOjNTfgC/KjXQ4OkC8ie0LszAalCsvL+dBwyUCC2hgGd+JryK/SlFEvFUunwKztpVB+3ncdxnPv5WGrEKlGtimseTk7bAFoUMsEYv9tQhOyMWgDjW10xOwE6zQFm4BPAuPSMakRa1032X5IzJN+hCeMwxuC/RpCcXMhxy8rkAakjB3VjtcavrDM1L95o0OHSXMMmkbiW71NefD15X9wXk4uq9yiwq288kyZVXYcwx/VAyikels=",
+        "signature_b64": "GFxZDK8A4WSm/wQCKqff9Ni4Phct9IOQ0YlHAF63GgJc44vFze5HDlLrqDClFC/dbS21K34zPeTpx5sExhyQAw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"type\":\"reaction\",\"target_id\":\"t\",\"emoji\":\"x\",\"action\":\"add\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v2_long_cmid",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_long_cmid",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "D7rHAoVcRRodGFzx",
+        "ciphertext_b64": "5ip+9LOR6MbZflnX0B86JIWjbpDMj5g1/NaxaJd41v1Ihhd2yqlaa4GeYjBIQU/9wT6RITMd9YMMOaFV4SmI+qA/5wRnxex/GTu4zpyTIgau6K1ZwVgn2QPiAD6W5hzMp4nOordISf9PbZ30zBq+SSfWOoYyJiGZ4+83b4GTzhaedO125t+eZrxkAiJmENe5RxxdsgHUZiH48yPIV7s2M2hZP1S4pnj3zDpYFGp7dxzeSft1JczlApskbX2Vkc2tnVMW1oNnsIeJ31puuXy5USE8FK+EAcn4DCpEsuJUxVfRTVAfTDgIUrHsW65aLvJhL7R7KbXPnr1AJdPxruxpagbOhGE0xyJP3m9VtfS4VS6XU35R1yXqXCBSiHY303I1MI3UDzJDktcrupFVxK9sFZbGY8yYXsuwGfjD62oBvVDRBPZZH5uM/3S3WQUumFhj+qVYyQzyOTPjl4ogHHrteaI68SK8W0NKJBcmUDfchzbYYBNuM7Z3XcReA/8IdMjOpWNkqWIs5/ka7lrYWyYHolDmwNF12kx4LsN7",
+        "signature_b64": "caZff1FSYmgUr8+/Tfbu0wsVeVT511sQN1awyIpk/HPrvhL4pfeuc7Ra1gBqm/6VmLlfpdj6KStbT/Q+kdTnAw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\",\"type\":\"text\",\"text\":\"long id\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v2_existing_cb",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_existing_cb",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "nvNqIhNpo7QX9WL3",
+        "ciphertext_b64": "0WBLulH9rm6NYKplU4xAL7PbmOvMzPcpyqM5K8vbwbEtkamhO+1D124RHP1ocJ91PDIZX7d5F522/d6OTAzMqgjjNXzsSZSiFv627iHp42SDgY44g3LRXTI2zda0j3w04/ZgA7+mVHXH/RANdXWeJzpJkSJBMwFycK3QfoOMfJNXeygsddEbrhvX1VUJGz0P+WSb+cgtu+u7GeO+pLtpkvu/4SPIW4Q0JZUuRUnGSuhnlwj8GczTSlq+rnR6RgY1/CybWUTqf0sVHf0gmBWMiBagHCZdcvtM52/cCxvv8ovnUX4Nx0tcLoKV82YjhaIXJ9T49bQ7F0cT4DborbefhU1ex8TMVw==",
+        "signature_b64": "p/JQKf/zsMQ3YB3GfKPx6N5KZSK3+OPE0onsLFQ40GK+hvIGtGOta6b9HE1RV2L+/XaAuYze43cECSMxzez4AQ==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-2\",\"type\":\"text\",\"text\":\"had a _cb first\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v2_unicode",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v2_unicode",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "EukTgrAiqXVHqZoW",
+        "ciphertext_b64": "3pleNEoqyPm+goKZia8YtTcIGn2Xbg71MnyD8vfZpAEd2CTUYZfQ42JDh2VsH4KDfxiQwBrVVvQQjcmMfPqJFO7jQVBEa3nZqc45LRqanIZwumayFeP9m5QJVil7wKgVeOF5KA4Y+aiWfz46AQ2yR6Aorxlp6A54kfnkg2eNCRNgFUeUaW0VcwYfbQDYHABQubmMu5yOP86QXpfommq8XnPFKMVeWXRSHOdB7/IEsFH22HRFydvS+H5nbRbQxi+hvBKUP7i0K9Oa3IEI0CpJKU2OSGiGnTgtv0w15mhzKS7CHm59Pc41aAccB1Sz8AVfSPhuDNPmN6wquG/VRFLJNF1DVSYuZmoNgLqVXrYuZHIt0M99WxE=",
+        "signature_b64": "Tp/YmfP4BPpOku331aaeg05pmwaKG7faXQJKORGt8eb6gAvTjfxn0F4hTEWe9Pkj2+jdzX7JCf3n3q8wc/e/DA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-3\",\"type\":\"text\",\"text\":\"héllo 👋   \\\"q\\\" \\\\ \\u0001\"}"
+      }
+    },
+    {
+      "name": "roundtrip_unbound_array",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "unbound_array",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "lqv6CSjc9/Kh77/7",
+        "ciphertext_b64": "FOz9TDouOF4OtKg7/e1dEV2Vr8gcMno=",
+        "signature_b64": "ejyWblsoRh2Of/Lt/NJhnphNfb2fSCsmqko4cEh3QM9HmPK5frG1A99fzksB6glY9Ool25INEZ/npSV3G9haDA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "[1,2,3]"
+      }
+    },
+    {
+      "name": "roundtrip_unbound_not_json",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "unbound_not_json",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "x7i0BhfZOsdW64PX",
+        "ciphertext_b64": "/gShHU+qsYOMK7HBVrfrw2iRVSH1kjoZRs5JyuNb5A==",
+        "signature_b64": "LQULKKiujI72L0R/uKqfhQ/zV7NQlwXlrIql5Y+hEz71MTh16HV8oZw9hPPxPTjAZM32OREjPIAsnSt4n4/hCA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "not json at all"
+      }
+    },
+    {
+      "name": "roundtrip_v1_legacy",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v1_legacy",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "YsCXPWYwBslmrdND",
+        "ciphertext_b64": "sgDxpH8rxNbv8e3vPKEBO8+LsYFeJFMtYrVyJhhT4BDEXeS4nk/R+5+fVlgwjhY5YmDx2xQw9vleqFDL2vHCbDtGtS4K61d7xYOsW4X7qcTn2dGy",
+        "signature_b64": "6/v9G22cXJT0h2jMSbebA71iAlR7fGtw/wxc7j7LRsGOxVqcNOaw0/ONJzl8HAvZ4KZ9mfzrigZoK0VcuT0VBw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v1_copied_cb",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v1_copied_cb",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "dKXg6YNw6Ef7K7UD",
+        "ciphertext_b64": "E404SdH1oQYri/MEMS2iXZRYMWSK0SIURhXhWKC3vgXVAxMo1ZT4+F8N/aI3tuAjyuWhYxInWsrt0Fa1/KFJndHw8Xl4u82M7M/RByTnRloPn52W/Ry3mA9u9kzIKrgFEJbaYZAxVhSSTHBHfl+bmjpkZXPCCYKeavmHrXPgtr10tNIVdFy+JlemX4kfANSeTvMHRkdH3l+CPzp1Nkw67cmo",
+        "signature_b64": "SsODHzBE6yV/d5uyFUw+2OfBYN8JCHctLqQEkaRcTZ+th8OEtCNlyNl1GOgemkNXIAp7btEWpS1wjmnL+BGSCw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "roundtrip_v3_future",
+      "note": "Arrives where it was sent, correct labels.",
+      "message": "v3_future",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "oFf1VGbAuqtaCaCB",
+        "ciphertext_b64": "9QsvivhUIC8xCJ564MUssym5eiH31epT81AZ3wdNKHngr/x0vIEIRIr/0ibQtT/x+4bPyMBwtN5XXMpe2itJqmRbHuBYVbmrDbmO+La86xCQEFoyeP2JswFBW993AM7UOk/FmJQZFbytE7BdXXO55FI2w6n0v783TgUWY71tT2VER1HlUaTgjYaEKHjCo7OqtSzUXyYWluuFtieeow==",
+        "signature_b64": "gP248aj/8/6JKblrNVz8pUUtFBjreHcAGTNQtYQl4w2F9UVQj2QCOqHKwW6QrAos5bDn0TUbnGd4jQNzzCKHDA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "moved_to_shared_key_channel",
+      "note": "Moved into another channel that holds the same key.",
+      "message": "v2_shared_key",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000003",
+        "epoch": 1,
+        "nonce_b64": "UrCNl2ct0Z+z8sns",
+        "ciphertext_b64": "RqThifWVu/2p0bWEijbKK4ABAxkt2YUh3NtKcobQ0XNobvwzHVwjwq1L0U2GqIDR+a2uoVMlyQ/mWU2ec9pP7Oud9nZSDQRXlVRItnptVQFjnPZi8yyXkYOZAN+z3U8sQT/pd4AtufKzsPGzwIwsRopRB8mIQ2wohkRIX4zRV4N1NeEoIzakitjwRusc50Xh/0fjb1ksOMIo6eONaILRcIbzL9O1bp6Q1f/pQVqycHGpveoKe3sIqyZI0exsTb01NpnZ6xEwvHON4bSRc/0GjvXIfdNbHqokWWHqUHBwe7gmn1h4J9IqLzKPaTl8PyRPMFqBAwyP2g8rBZ9rJBhB5JEZnim707owZ7li",
+        "signature_b64": "ZAW8JbQ9Q3dDkHnqeC2KVD4s9xAq8yDxABZqbhlLpKfk+OGoNtU0aM26ryqnuU6suf1v1+TIONGiEeQq1BXKBw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": "CHANNEL_BINDING",
+        "error": "[E2EE:CHANNEL_BINDING] channel mismatch (arrived channel=cccccccc-0000-4000-8000-000000000003 epoch=1)"
+      }
+    },
+    {
+      "name": "epoch_relabelled",
+      "note": "Re-labelled to another epoch that holds the same key.",
+      "message": "v2_epoch2",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000004",
+        "epoch": 1,
+        "nonce_b64": "mvdzouge3ajF/qMP",
+        "ciphertext_b64": "052B3V9Qx4+vwmRhdTeDwX/JJ0XLhkWFsU1MbRYFUW82bxpTV08J2TG6L8kU7a8dsoLzW+kC6JWJzVkOQnyBxj8j5Ti0E2ERWe/Zvhh2NZhaW0cgOlaZwEJWMMXMbHjFzez81Zl5zTD5K7y0/+t+Tb8+LUhIzqE/lqoFO32x5IpQbwQb35IplLEG5LavfGfEdxjkz++zOJJckrVz4DShXQEH4YSGyju96rv47va/bp028V6c9NAjlzpx9dD2xMf7Y+9hyECuSSlWNI7h9gd/Y7cxbnpf3RCbty3hTBZfHzunRWkHDhJfpu8/WgxjD6uTSx3CHuRFzTy/u8kDZLNGINtUeZ9ADx3wVtb7",
+        "signature_b64": "sJCUt9LaHPmUF306v1BiA/eY+D6L527/gcYnM9Vup+0ipATvs8ssX1Y6mLFqpIZsXthD6xUmJvuEEEu313/iDA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": "CHANNEL_BINDING",
+        "error": "[E2EE:CHANNEL_BINDING] epoch mismatch (arrived channel=cccccccc-0000-4000-8000-000000000004 epoch=1)"
+      }
+    },
+    {
+      "name": "sender_device_relabelled",
+      "note": "Server changed sender_device_id.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "VyPrSCxSmH4KEs4p",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "mmmmmmmm-0000-4000-8000-0000000000d2"
+      },
+      "expect": {
+        "ok": false,
+        "tag": "CHANNEL_BINDING",
+        "error": "[E2EE:CHANNEL_BINDING] sender device mismatch (arrived channel=cccccccc-0000-4000-8000-000000000001 epoch=1)"
+      }
+    },
+    {
+      "name": "sender_user_relabelled",
+      "note": "Server changed sender_user_id.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "VyPrSCxSmH4KEs4p",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "mmmmmmmm-0000-4000-8000-000000000002",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": "CHANNEL_BINDING",
+        "error": "[E2EE:CHANNEL_BINDING] sender user mismatch (arrived channel=cccccccc-0000-4000-8000-000000000001 epoch=1)"
+      }
+    },
+    {
+      "name": "unlabelled_row",
+      "note": "No labels on the row: only present labels are compared.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "VyPrSCxSmH4KEs4p",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": null,
+        "sender_device_id": null
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "no_sender_binding_any_labels",
+      "note": "Binding has no d/u: labels are not checked.",
+      "message": "v2_no_sender",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "TdIaeSM7eHlMpgvS",
+        "ciphertext_b64": "9oBaasagAEwIs/kDxmQx7nAYpAfj92F0vaLBnJT0kf3zCeVyvxGsCHg/uUKFUCFD8PbglSoFQE1zz5CICa+I4hJ+k89xUgGOmxmxktZpRUmDe6ax3upoyoz9lryaacxJ/CDExYE4C8/lPyhxAlPKI0FeeST60hb+yWsb6wchwpLn2Y5/YLi+sKz51oTX2istYelhrVrN8ln0IkXvnOrzRHCdslCV2sWvO04cqjhmBIWCepxAvA==",
+        "signature_b64": "6+iyt7qvuD04YdtjU0AaXtHAHkY9Y0CfAnfgLCC4X50kbfE6cFAvCN+dKQXJyWHAQfkUTCMeqjT+EpxVjGbKBA==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "mmmmmmmm-0000-4000-8000-000000000002",
+        "sender_device_id": "mmmmmmmm-0000-4000-8000-0000000000d2"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "legacy_any_labels",
+      "note": "v1 carries no binding: labels cannot be checked.",
+      "message": "v1_legacy",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "YsCXPWYwBslmrdND",
+        "ciphertext_b64": "sgDxpH8rxNbv8e3vPKEBO8+LsYFeJFMtYrVyJhhT4BDEXeS4nk/R+5+fVlgwjhY5YmDx2xQw9vleqFDL2vHCbDtGtS4K61d7xYOsW4X7qcTn2dGy",
+        "signature_b64": "6/v9G22cXJT0h2jMSbebA71iAlR7fGtw/wxc7j7LRsGOxVqcNOaw0/ONJzl8HAvZ4KZ9mfzrigZoK0VcuT0VBw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "mmmmmmmm-0000-4000-8000-000000000002",
+        "sender_device_id": "mmmmmmmm-0000-4000-8000-0000000000d2"
+      },
+      "expect": {
+        "ok": true,
+        "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+      }
+    },
+    {
+      "name": "other_key_channel",
+      "note": "A channel with a DIFFERENT key cannot decrypt at all.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000005",
+        "epoch": 1,
+        "nonce_b64": "VyPrSCxSmH4KEs4p",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": null,
+        "error": "Unsupported state or unable to authenticate data"
+      }
+    },
+    {
+      "name": "flipped_ciphertext_bit",
+      "note": "Fails the signature.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "VyPrSCxSmH4KEs4p",
+        "ciphertext_b64": "WaMYzRgydSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": null,
+        "error": "[E2EE] Channel message signature verification failed (channel=cccccccc-0000-4000-8000-000000000001 epoch=1)"
+      }
+    },
+    {
+      "name": "flipped_nonce_bit",
+      "note": "A different 12-byte nonce fails GCM.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "ViPrSCxSmH4KEs4p",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": null,
+        "error": "Unsupported state or unable to authenticate data"
+      }
+    },
+    {
+      "name": "nonce_16_bytes",
+      "note": "Not 12 bytes: malformed.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "w3unGEGw9ka6RGkIuMDUtw==",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": "CHANNEL_MALFORMED",
+        "error": "[E2EE:CHANNEL_MALFORMED] nonce must be 12 bytes (channel=cccccccc-0000-4000-8000-000000000001)"
+      }
+    },
+    {
+      "name": "nonce_empty",
+      "note": "Empty nonce: malformed.",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "",
+        "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": "CHANNEL_MALFORMED",
+        "error": "[E2EE:CHANNEL_MALFORMED] nonce must be 12 bytes (channel=cccccccc-0000-4000-8000-000000000001)"
+      }
+    },
+    {
+      "name": "ciphertext_short",
+      "note": "Shorter than the GCM tag: malformed (before the signature).",
+      "message": "v2_text",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000001",
+        "epoch": 1,
+        "nonce_b64": "VyPrSCxSmH4KEs4p",
+        "ciphertext_b64": "VVRHhFv6EmcKbf8c3tUh",
+        "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": "CHANNEL_MALFORMED",
+        "error": "[E2EE:CHANNEL_MALFORMED] ciphertext shorter than the GCM tag (channel=cccccccc-0000-4000-8000-000000000001)"
+      }
+    },
+    {
+      "name": "rebound_forgery",
+      "note": "A key holder cannot re-bind: the ciphertext changed, Alice never signed it.",
+      "message": "v2_rebound_forgery",
+      "arrival": {
+        "channel_id": "cccccccc-0000-4000-8000-000000000003",
+        "epoch": 1,
+        "nonce_b64": "UrCNl2ct0Z+z8sns",
+        "ciphertext_b64": "RqThifWVu/2p0bWEijbKK4ABAxkt2YUh3NtKcobQ0XNobvwzHVwjwq1L0U2GqIDR+a2uoVMlyQ/mWU2ec9pP7Oud9nZSDQRXlVRItnptVQFjnPZi8yyXkYOZAN+z3U8sQT/pd4AtufKzsPGzwIwsRopRB8mIQ2wohkVIX4zRV4N1NeEoIzakitjwRusc50Xh/0fjb1ksOMIo6eONaILRcIbzL9O1bp6Q1f/pQVqycHGpveoKe3sIqyZI0exsTb01NpnZ6xEwvHON4bSRc/0GjvXIfdNbHqokWWHqUHBwe7gmn1h4J9IqLzKPaTl8PyRPMFqBAwyP2g8rBZ/KZ7S3Z+a+OvXl/j9H+ZkA",
+        "signature_b64": "ZAW8JbQ9Q3dDkHnqeC2KVD4s9xAq8yDxABZqbhlLpKfk+OGoNtU0aM26ryqnuU6suf1v1+TIONGiEeQq1BXKBw==",
+        "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+        "message_id": "row-1",
+        "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+        "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+      },
+      "expect": {
+        "ok": false,
+        "tag": null,
+        "error": "[E2EE] Channel message signature verification failed (channel=cccccccc-0000-4000-8000-000000000003 epoch=1)"
+      }
+    }
+  ],
+  "sequences": [
+    {
+      "name": "replay_under_new_id",
+      "note": "Re-reading the SAME row stays accepted; the same ciphertext under a new id is a replay.",
+      "restart_after_step": null,
+      "steps": [
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "orig",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        },
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "orig",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        },
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "replayed",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": false,
+            "tag": "CHANNEL_REPLAY",
+            "error": "[E2EE:CHANNEL_REPLAY] ciphertext already accepted under another message id (channel=cccccccc-0000-4000-8000-000000000001)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "replay_reencoded_nonce",
+      "note": "Re-encoding the nonce does not dodge the ledger (base64 decoding is lenient).",
+      "restart_after_step": null,
+      "steps": [
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "orig",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        },
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": " VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "replayed",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": false,
+            "tag": "CHANNEL_REPLAY",
+            "error": "[E2EE:CHANNEL_REPLAY] ciphertext already accepted under another message id (channel=cccccccc-0000-4000-8000-000000000001)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "replay_legacy_v1",
+      "note": "The ledger is version-independent: v1 rows are covered too.",
+      "restart_after_step": null,
+      "steps": [
+        {
+          "message": "v1_legacy",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "YsCXPWYwBslmrdND",
+            "ciphertext_b64": "sgDxpH8rxNbv8e3vPKEBO8+LsYFeJFMtYrVyJhhT4BDEXeS4nk/R+5+fVlgwjhY5YmDx2xQw9vleqFDL2vHCbDtGtS4K61d7xYOsW4X7qcTn2dGy",
+            "signature_b64": "6/v9G22cXJT0h2jMSbebA71iAlR7fGtw/wxc7j7LRsGOxVqcNOaw0/ONJzl8HAvZ4KZ9mfzrigZoK0VcuT0VBw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "orig",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        },
+        {
+          "message": "v1_legacy",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "YsCXPWYwBslmrdND",
+            "ciphertext_b64": "sgDxpH8rxNbv8e3vPKEBO8+LsYFeJFMtYrVyJhhT4BDEXeS4nk/R+5+fVlgwjhY5YmDx2xQw9vleqFDL2vHCbDtGtS4K61d7xYOsW4X7qcTn2dGy",
+            "signature_b64": "6/v9G22cXJT0h2jMSbebA71iAlR7fGtw/wxc7j7LRsGOxVqcNOaw0/ONJzl8HAvZ4KZ9mfzrigZoK0VcuT0VBw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "replayed",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": false,
+            "tag": "CHANNEL_REPLAY",
+            "error": "[E2EE:CHANNEL_REPLAY] ciphertext already accepted under another message id (channel=cccccccc-0000-4000-8000-000000000001)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "failed_check_claims_nothing",
+      "note": "A mis-labelled copy is refused and does not take the slot from the genuine row.",
+      "restart_after_step": null,
+      "steps": [
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "forged",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "mmmmmmmm-0000-4000-8000-0000000000d2"
+          },
+          "expect": {
+            "ok": false,
+            "tag": "CHANNEL_BINDING",
+            "error": "[E2EE:CHANNEL_BINDING] sender device mismatch (arrived channel=cccccccc-0000-4000-8000-000000000001 epoch=1)"
+          }
+        },
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "genuine",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "persists_across_restart",
+      "note": "Flushed before quit, reloaded by a fresh process.",
+      "restart_after_step": 0,
+      "steps": [
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "orig",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        },
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "orig",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        },
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "replayed",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": false,
+            "tag": "CHANNEL_REPLAY",
+            "error": "[E2EE:CHANNEL_REPLAY] ciphertext already accepted under another message id (channel=cccccccc-0000-4000-8000-000000000001)"
+          }
+        }
+      ]
+    },
+    {
+      "name": "oldest_first_keeps_original",
+      "note": "Server page [\"replay\",\"original\"]; desktop oldestFirst → [\"original\",\"replay\"].",
+      "restart_after_step": null,
+      "steps": [
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "original",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": true,
+            "content_json": "{\"client_msg_id\":\"cm-1\",\"type\":\"text\",\"text\":\"approve the transfer\"}"
+          }
+        },
+        {
+          "message": "v2_text",
+          "arrival": {
+            "channel_id": "cccccccc-0000-4000-8000-000000000001",
+            "epoch": 1,
+            "nonce_b64": "VyPrSCxSmH4KEs4p",
+            "ciphertext_b64": "WaMYzRgzdSUN66n9s4Uiw1Vp5NiSjtJhho4pKA2qnBGWvekFgFnU/CCmZbpR1RCzCjh+vAlFRHoqBKjzer5NOolVI+t+NPKKY4rtiHq5qDJdNs4hDZBHHJVXCa6UghFKmBqkUDyQk2/tjjgtwR6rZnaX4MHVLugfsBo+xjzkSaVNDbh9S8efHZdqPJYc9M/SarezehfColZVdi8VWW8d6XW5R1TbzQlLnPKPLzGXpC9fBvlXPJhKxpDr9wNbOIiEK7LQbX5I7LA7Kl4CJwqiOfAu2UVPWFv2ePsThIKQd/4IIQSkhjW5Ypna2jLG4qj7+VZe1ShfM4gTMF2sLS/U9V4qHZMzzK3IH6Yk",
+            "signature_b64": "LMUt4Q/2wJokHU5vWJ2Z3VIFbc6lC2748oDcDz49GrfGfpzH+0uF3SKxFg047IAtsdI0hSdUJuU7AKMnnPO3Aw==",
+            "sender_identity_pub_b64": "CwTagZSO6EzoTcqPCSxGqSS6ZzBYqkrooymnyvQg/t0=",
+            "message_id": "replay",
+            "sender_user_id": "aaaaaaaa-0000-4000-8000-000000000001",
+            "sender_device_id": "aaaaaaaa-0000-4000-8000-0000000000d1"
+          },
+          "expect": {
+            "ok": false,
+            "tag": "CHANNEL_REPLAY",
+            "error": "[E2EE:CHANNEL_REPLAY] ciphertext already accepted under another message id (channel=cccccccc-0000-4000-8000-000000000001)"
+          }
+        }
+      ],
+      "page": [
+        {
+          "id": "replay",
+          "created_at": "2026-09-20T00:00:00Z"
+        },
+        {
+          "id": "original",
+          "created_at": "2026-09-01T00:00:00Z"
+        }
+      ]
+    }
+  ],
+  "ledger_entries": [
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "nonce_canonical_b64": "VyPrSCxSmH4KEs4p",
+      "message_id": "orig",
+      "replay_key": "uF1NklEglyLBLE9eZZNZ9g",
+      "id_tag": "pDxcdGE4lSxCBvcS"
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "nonce_canonical_b64": "VyPrSCxSmH4KEs4p",
+      "message_id": "orig",
+      "replay_key": "uF1NklEglyLBLE9eZZNZ9g",
+      "id_tag": "pDxcdGE4lSxCBvcS"
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "nonce_canonical_b64": "YsCXPWYwBslmrdND",
+      "message_id": "orig",
+      "replay_key": "ucjRgOvXrBhK7yzBjoTdQQ",
+      "id_tag": "pDxcdGE4lSxCBvcS"
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "nonce_canonical_b64": "VyPrSCxSmH4KEs4p",
+      "message_id": "genuine",
+      "replay_key": "uF1NklEglyLBLE9eZZNZ9g",
+      "id_tag": "5ST1lYFNhGw7TmJ4"
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "nonce_canonical_b64": "VyPrSCxSmH4KEs4p",
+      "message_id": "orig",
+      "replay_key": "uF1NklEglyLBLE9eZZNZ9g",
+      "id_tag": "pDxcdGE4lSxCBvcS"
+    },
+    {
+      "channel_id": "cccccccc-0000-4000-8000-000000000001",
+      "nonce_canonical_b64": "VyPrSCxSmH4KEs4p",
+      "message_id": "original",
+      "replay_key": "uF1NklEglyLBLE9eZZNZ9g",
+      "id_tag": "Ho0QEHjSfXEGzikZ"
+    }
+  ],
+  "oldest_first": {
+    "input": [
+      {
+        "id": "new",
+        "created_at": "2026-09-02T00:00:00Z"
+      },
+      {
+        "id": "bad",
+        "created_at": "nope"
+      },
+      {
+        "id": "old",
+        "created_at": "2026-09-01T00:00:00Z"
+      },
+      {
+        "id": "tie-a",
+        "created_at": "2026-09-01T12:00:00Z"
+      },
+      {
+        "id": "tie-b",
+        "created_at": "2026-09-01T12:00:00.000Z"
+      }
+    ],
+    "expected_ids": [
+      "old",
+      "tie-a",
+      "tie-b",
+      "new",
+      "bad"
+    ]
+  }
+}

@@ -1,0 +1,1281 @@
+{
+  "schema": "cipherline.oracle.identity.v1",
+  "source": [
+    "apps/desktop/electron/signal-identity.ts:44-260 (ensureSignalIdentity, generateRotationBundle, signWithEd25519)",
+    "apps/api/src/devices/identity-proof.util.ts:87-108 (verifySignedPrekey — CRIT-7 self-signature check)",
+    "apps/api/src/keys/dto/keys.dto.ts (UploadBundleDto wire shape)"
+  ],
+  "encodings": {
+    "identity_key_pub_b64": "Ed25519 public key, 32 raw bytes, standard base64 (not base64url)",
+    "signed_prekey.pub_b64": "X25519 public key, 32 raw bytes, standard base64",
+    "signed_prekey.sig_b64": "Ed25519 signature (64 raw bytes, standard base64) over the RAW 32 SPK pub-key bytes — NOT its base64 string",
+    "one_time_prekeys": "array of {prekey_id: int, prekey_pub_b64: X25519 pub, 32 raw bytes base64}",
+    "identity_priv_encoding_note": "Client stores identity_priv as HEX and identity_pub as base64 — asymmetric encoding, confirmed in signal-identity.ts. Never sent to the server."
+  },
+  "cases": [
+    {
+      "name": "fresh-identity-generation",
+      "description": "ensureSignalIdentity() on first run: Ed25519 identity keypair, random registration_id in [1,16380), X25519 signed prekey (id 1) self-signed by the identity key over the RAW 32 SPK public-key bytes, 100 one-time prekeys.",
+      "is_new": true,
+      "bundle": {
+        "identity_key_pub_b64": "yvSDfvpQD6YxElbFwAmXhb00rjHsOc0RdA7YLgZVCAs=",
+        "registration_id": 605,
+        "signed_prekey": {
+          "id": 1,
+          "pub_b64": "5aoUigSdoCl4rdMuGc+F4r7j7rErLEfSuEtryKywQls=",
+          "sig_b64": "eGyNFuIMNXvx3hjyEOFl63/VjE4QKCsJm9atfqlXIJ2v1dArcjwBD3mkyxTGPh3XFOATRh3paxyAq+67akAAAg=="
+        },
+        "one_time_prekeys": [
+          {
+            "prekey_id": 1,
+            "prekey_pub_b64": "wmpXXROP8l4vlkcVRt5A6/VKU01JCDKi4S0B8Phq9QU="
+          },
+          {
+            "prekey_id": 2,
+            "prekey_pub_b64": "wDAjOAkICJiZ+Nyrz/lqY3+AaAwqXnKScEmGOucRTRE="
+          },
+          {
+            "prekey_id": 3,
+            "prekey_pub_b64": "JT3a2vxqgOVMfYm4XceQ8IkXU/V9xLp/ZLRo08tnXyk="
+          },
+          {
+            "prekey_id": 4,
+            "prekey_pub_b64": "CX91OI4Qq2KCEF5XLH3DrnV62gquklxvEIyN8tFH8DU="
+          },
+          {
+            "prekey_id": 5,
+            "prekey_pub_b64": "26TyTbPUMrzH/j8l9XVokbsEptHpA/CNRL4Y4RjdcT4="
+          },
+          {
+            "prekey_id": 6,
+            "prekey_pub_b64": "ZbjBi6nsXf3+gpGyXmlQtx3vxedLv4uuGlSKhCNROHg="
+          },
+          {
+            "prekey_id": 7,
+            "prekey_pub_b64": "jO9bTWL+vU3GPOq40gGBzam334seEXg/j4GKG+NlYBk="
+          },
+          {
+            "prekey_id": 8,
+            "prekey_pub_b64": "hlW5WSRJbVMhaK8Rsk6fhtyhovaH2HoBIVt9bxxe8no="
+          },
+          {
+            "prekey_id": 9,
+            "prekey_pub_b64": "PRSAop01tx5jMLT5qszJZ1AUDD+TyECoggIse6sUqWA="
+          },
+          {
+            "prekey_id": 10,
+            "prekey_pub_b64": "1iphGmhHToluubgmwCboXdRksusw9Ibub8eFq3h1GhE="
+          },
+          {
+            "prekey_id": 11,
+            "prekey_pub_b64": "tTS/j/fT2Dl6qcFJQoUPdQxbZowrVV8/Hsrm+vW60B0="
+          },
+          {
+            "prekey_id": 12,
+            "prekey_pub_b64": "YumUMHvhaH4yxakfUOp+q6CcmHAdGY8iRr/T9MyFN2k="
+          },
+          {
+            "prekey_id": 13,
+            "prekey_pub_b64": "52xqCnVEK/drC6REVK1RDhMc9JcIYV34SydwJ1kkslw="
+          },
+          {
+            "prekey_id": 14,
+            "prekey_pub_b64": "JuSEei7r8PebtCHlWKVmSc7doEOTtm4JfDjbGrVqj1A="
+          },
+          {
+            "prekey_id": 15,
+            "prekey_pub_b64": "1tOHbN4w2zwaw3DoSixz59biIPgciX952/moh/vxMh4="
+          },
+          {
+            "prekey_id": 16,
+            "prekey_pub_b64": "K98070CgPYZK9qU0vID9NLRUv3QQICs0yAFx4NMQ+Xo="
+          },
+          {
+            "prekey_id": 17,
+            "prekey_pub_b64": "ijxN60XnSQmXA0zVktkU9KKy9ARPQbnF+ZVD5igjbjU="
+          },
+          {
+            "prekey_id": 18,
+            "prekey_pub_b64": "OXL3rjx3Kz+LkK5RM4Qxzue2POYv5eb/ATTWfZbYChM="
+          },
+          {
+            "prekey_id": 19,
+            "prekey_pub_b64": "UdnV5CFCFvKsKPo+bbN6cj82q4VMmTicmx8KLItpAGo="
+          },
+          {
+            "prekey_id": 20,
+            "prekey_pub_b64": "DNiKe/UMq7VUDUHQlbqSHdMqbkydMDJEUrGxnaJmPRM="
+          },
+          {
+            "prekey_id": 21,
+            "prekey_pub_b64": "SymbeI20w+V8D7rcfAKNoPrw5vP+pI4G+snuW6MSoTc="
+          },
+          {
+            "prekey_id": 22,
+            "prekey_pub_b64": "hzIdxk7ZZ7RReC/cXl5O345iBvrEIP7EU2iMNvkYKC4="
+          },
+          {
+            "prekey_id": 23,
+            "prekey_pub_b64": "bGl+lN6VKM2oCSMYStAHBPf+gysSML5b8xATIe3PkWY="
+          },
+          {
+            "prekey_id": 24,
+            "prekey_pub_b64": "J66hJJdQjyOUvv9551iWqRcyDQvXJM5+TxfOs3YL0hk="
+          },
+          {
+            "prekey_id": 25,
+            "prekey_pub_b64": "dsdCLJMDejG28PqeV7Iu+RDeva0wZBIDFKGt0xMmbAw="
+          },
+          {
+            "prekey_id": 26,
+            "prekey_pub_b64": "nOmpeLTsrZJago6qia4fOua1Z//1Uz/qTHiQ4HiY+QU="
+          },
+          {
+            "prekey_id": 27,
+            "prekey_pub_b64": "Qy2r54mL9Cvv3RIDBR7vOGqBEYkSbRkvnr+ecHt3eyU="
+          },
+          {
+            "prekey_id": 28,
+            "prekey_pub_b64": "IabAS8shJ2TGz7va5Bwn3967Ol9cqy3pqHMiz5wFXFw="
+          },
+          {
+            "prekey_id": 29,
+            "prekey_pub_b64": "nfnsr8zi/wD5aicKA1FDmpbMSnb9EwicSUA7o7ghqgI="
+          },
+          {
+            "prekey_id": 30,
+            "prekey_pub_b64": "5AuX8sRiu0V7NYOph3KQCsx8O/sMlyTmh7iG3V82RCg="
+          },
+          {
+            "prekey_id": 31,
+            "prekey_pub_b64": "KHDIV4dccHG5nUohENUzcIi7g0yQecgFgWKFar+awkQ="
+          },
+          {
+            "prekey_id": 32,
+            "prekey_pub_b64": "w1JflN4yRJ7gmhsDtw4kbuMjYybaLmLJ4Qg+qZVYfhc="
+          },
+          {
+            "prekey_id": 33,
+            "prekey_pub_b64": "rApKs0FjxD7gPxusDF+yuSkREQXR8JaPgcnK2K+kMgE="
+          },
+          {
+            "prekey_id": 34,
+            "prekey_pub_b64": "5Bk1n+I3KvG4iMk2jwOQ3fXAgzMX9LKv4L27EMxX71s="
+          },
+          {
+            "prekey_id": 35,
+            "prekey_pub_b64": "U7HhPWws9opesgNqLrCC12Gb7p2XudwWz2ysh/te7gE="
+          },
+          {
+            "prekey_id": 36,
+            "prekey_pub_b64": "Xn/cJ43+m0lirDXCHFv3UAhziINH3TXRi0KUej55SXs="
+          },
+          {
+            "prekey_id": 37,
+            "prekey_pub_b64": "6Wdtn9B2lGV1djDhmcg8ahCT4ECY3TIAaAywn/+wCSM="
+          },
+          {
+            "prekey_id": 38,
+            "prekey_pub_b64": "pX6KjR0yZYa0C7gqOhnh1Hhe1oIvX6qqcJ+QLXbUoUE="
+          },
+          {
+            "prekey_id": 39,
+            "prekey_pub_b64": "ZSadVMhyBELIIBiKKwr96ebId/hMBPEyBV8L64A6tnQ="
+          },
+          {
+            "prekey_id": 40,
+            "prekey_pub_b64": "AOO04gGGKdmoziYFknqHlrQz81/Q/nzalGEDAASVYHg="
+          },
+          {
+            "prekey_id": 41,
+            "prekey_pub_b64": "LmOYrBZl2H6peRzMjDPe6jvT331AvKIJfdUxOhiJV20="
+          },
+          {
+            "prekey_id": 42,
+            "prekey_pub_b64": "H6UkgJQszi7k1+k3iZm7EU1p6ZDx7slwsuvKC4xRz2w="
+          },
+          {
+            "prekey_id": 43,
+            "prekey_pub_b64": "Edu+PJT/6s8rKYDuwJMEGB1ftstG82L4f/br3DJA5V0="
+          },
+          {
+            "prekey_id": 44,
+            "prekey_pub_b64": "vUb9UXZfxe+UqGs7m18tZfuiGTnVbYh16ZS9WCWUQwE="
+          },
+          {
+            "prekey_id": 45,
+            "prekey_pub_b64": "yArpU1d/tDCJphMOTEM8T4ZifhTkQdIX3nvWGSOLiX4="
+          },
+          {
+            "prekey_id": 46,
+            "prekey_pub_b64": "2zt/vuRcGOXGC668u/9R7QwWTCiMq0TpTlm+/2tLED8="
+          },
+          {
+            "prekey_id": 47,
+            "prekey_pub_b64": "hkte7Gp1vFhqLDHsZJmkNXzv3+x05SUcRqp3IgeIfHQ="
+          },
+          {
+            "prekey_id": 48,
+            "prekey_pub_b64": "u7Y0CW69f9yTtinlpP/1gtq1NHIAMzzGJY20gzWUIQA="
+          },
+          {
+            "prekey_id": 49,
+            "prekey_pub_b64": "oSnIWs/l5DPcGXKY2u4zjtTmoYGHMyEPJgk+vQjGAxw="
+          },
+          {
+            "prekey_id": 50,
+            "prekey_pub_b64": "My3zew8CN2xAddtlQ2nJAw1a6JSn1tiq95NygVs3B08="
+          },
+          {
+            "prekey_id": 51,
+            "prekey_pub_b64": "4oPEFhu+x+HUAavLSaMHj1VVbyQcExXBu6DQEx+6OQk="
+          },
+          {
+            "prekey_id": 52,
+            "prekey_pub_b64": "avq7vKLBQeL/Ulucex+FTVRkUndPIYWpp2oczqXYp3c="
+          },
+          {
+            "prekey_id": 53,
+            "prekey_pub_b64": "rxL9W69CUsEbifoKJp94FZzaKjZ0ty//xN1YYzRssTM="
+          },
+          {
+            "prekey_id": 54,
+            "prekey_pub_b64": "qu4r9AfCqsow7eTN3PdWvk4gPkjsAzIVADBrIBDumhQ="
+          },
+          {
+            "prekey_id": 55,
+            "prekey_pub_b64": "qF7ICP+ZKzVlbatlscwRxg0f71xl1Mn4SYarP4IuXSE="
+          },
+          {
+            "prekey_id": 56,
+            "prekey_pub_b64": "2PXiTiVk86ZaJFw8v34JGJF4Q8ZCwn22Vgv7vzUish0="
+          },
+          {
+            "prekey_id": 57,
+            "prekey_pub_b64": "h5TMFt0Ia486O/vJRSL0Fl69gE/OECILSgPWeLCtPko="
+          },
+          {
+            "prekey_id": 58,
+            "prekey_pub_b64": "QyYLIVh+uAePkb8lj5agWsd54ReV+zB76t8slJxBSn8="
+          },
+          {
+            "prekey_id": 59,
+            "prekey_pub_b64": "gQUgeV9z0UcovupERe78V0VGtx3fcvdzQ54q45zkWlE="
+          },
+          {
+            "prekey_id": 60,
+            "prekey_pub_b64": "CEa4GlfAHkaYY60/44G5kms9j63qmbLwa2D6VIBpoU4="
+          },
+          {
+            "prekey_id": 61,
+            "prekey_pub_b64": "052g4uOgudEmsd9QbNKxXwnLjmzlQ0d8lkGSAQ5G7jg="
+          },
+          {
+            "prekey_id": 62,
+            "prekey_pub_b64": "Q2+f/WV6IpBzGz6d9KlcfbU3N+PUZ7SP2JyW/iFrtg0="
+          },
+          {
+            "prekey_id": 63,
+            "prekey_pub_b64": "FRMCKaA3+boykI59INYnLdVlsCGG3Cwbbse6M8Qw5V4="
+          },
+          {
+            "prekey_id": 64,
+            "prekey_pub_b64": "trwYs1U+G5MmKZ0CxJpe9cpsDCfHPZvsdY54ESr4lQ8="
+          },
+          {
+            "prekey_id": 65,
+            "prekey_pub_b64": "jDGCt2dBXozsN1crtVfamKXFpkbvmJEtSjoFFc3wIlU="
+          },
+          {
+            "prekey_id": 66,
+            "prekey_pub_b64": "h1OBuqFZFcN60kRmTMc63oSdh2tbATxq5jDMxar14RY="
+          },
+          {
+            "prekey_id": 67,
+            "prekey_pub_b64": "ExtKiVT4WJ8oIx2ZuNGLYpBCQEV7BQkZP2gjlevh3hM="
+          },
+          {
+            "prekey_id": 68,
+            "prekey_pub_b64": "a1KSf+IWDKybrWnQpfnBpfviMDJhs0YMHqnmzFg9KVg="
+          },
+          {
+            "prekey_id": 69,
+            "prekey_pub_b64": "EiEpA0bIX7RGKMCH8LpQn5wq3IqiZ4MXvN7L2OLkYSg="
+          },
+          {
+            "prekey_id": 70,
+            "prekey_pub_b64": "RsyxLIvsHYbaeQxRS0nE3m6c+8oc20piTIxzyP+OX30="
+          },
+          {
+            "prekey_id": 71,
+            "prekey_pub_b64": "TO2ipkhfyVjRc7g23uGp1JKynIkTY5EH75DlOguMFkA="
+          },
+          {
+            "prekey_id": 72,
+            "prekey_pub_b64": "XXoh0sq185fzWJeLdDDDFM/l9K5WD19PcBPYlFb6OBU="
+          },
+          {
+            "prekey_id": 73,
+            "prekey_pub_b64": "PfMxZQ8qBjHwF+fdkPmFNcCVrVM8rIN1MxMgNeIaAUk="
+          },
+          {
+            "prekey_id": 74,
+            "prekey_pub_b64": "E1QKVFNCeN/MesIbVUdQPU3a43CVQicS+ksmpJFwhCs="
+          },
+          {
+            "prekey_id": 75,
+            "prekey_pub_b64": "sIgMV4/L3EHJUFLileMorwxtcsK3sFC/LriHM6ZkgW8="
+          },
+          {
+            "prekey_id": 76,
+            "prekey_pub_b64": "hyUoScpLZUjAGISIfVfrAso482sFZLr/ftqMdzEkJyw="
+          },
+          {
+            "prekey_id": 77,
+            "prekey_pub_b64": "gcpx+29NfwyW+wWme0haZgO+Bvy8r3OcGOR6tDWEQ14="
+          },
+          {
+            "prekey_id": 78,
+            "prekey_pub_b64": "mh+sYIFKclMGfpSBFNb456CJMkl6FybuAzAjEYPxnWk="
+          },
+          {
+            "prekey_id": 79,
+            "prekey_pub_b64": "L1ASHjgbBydibirYPL7kok4e3bzzcfSn1p7MtORK7Bk="
+          },
+          {
+            "prekey_id": 80,
+            "prekey_pub_b64": "VI0l/obMjwDhjfVlV/yWo526VkIlakZnUFHcOWPJinA="
+          },
+          {
+            "prekey_id": 81,
+            "prekey_pub_b64": "ymtEomWv1Fv+ExyTKSKPY8g72SuRQg6lgs/GO7+RG2E="
+          },
+          {
+            "prekey_id": 82,
+            "prekey_pub_b64": "s0ZOTArOkmvGJYVk4FACg1yWFVh9oDZ3o0O2W5K6xFo="
+          },
+          {
+            "prekey_id": 83,
+            "prekey_pub_b64": "SlJEmdBOAhTWT2moM4f5erD2HwEMzIgl7QpjTHBGmVk="
+          },
+          {
+            "prekey_id": 84,
+            "prekey_pub_b64": "t2I9FyyKKyvGQYiFk6+9Z3Zym+5XCYAbQ/aSnzcPGGs="
+          },
+          {
+            "prekey_id": 85,
+            "prekey_pub_b64": "AXqENqt9JBLXwmlNt7ZwWknotyxT5TOFrT0jFVI7I1g="
+          },
+          {
+            "prekey_id": 86,
+            "prekey_pub_b64": "ttIEMRoY2iqB6e/qjNbm5jXS52r4YlYMLsn9h5NOaAA="
+          },
+          {
+            "prekey_id": 87,
+            "prekey_pub_b64": "5pprOrFy0WbvN8fHJbYkREi02RYt7nEuFzjJVR0cw2o="
+          },
+          {
+            "prekey_id": 88,
+            "prekey_pub_b64": "puzvd091UuA/8CSYDSEumCW+39hO8sgjF/M98g1KKAs="
+          },
+          {
+            "prekey_id": 89,
+            "prekey_pub_b64": "KYGwXELaYTrBfZ9obYW1z8G7q5N9B4e4S6ZqWcLivQo="
+          },
+          {
+            "prekey_id": 90,
+            "prekey_pub_b64": "etCRTHBGBMY3MOJZAO9rif0eblXZdQ5m5DOxhdG96EY="
+          },
+          {
+            "prekey_id": 91,
+            "prekey_pub_b64": "siM1raM8zIRweHkSTfoBpMXQmODgk/3KJ2xXQ8La6WQ="
+          },
+          {
+            "prekey_id": 92,
+            "prekey_pub_b64": "puwIRvAo2RiR3cVYNCQhIIAzzoVUHrbdhB6qf9ukPyw="
+          },
+          {
+            "prekey_id": 93,
+            "prekey_pub_b64": "1SN4EmPDfJExK1VdOQiqI2Q8ZzQxL47dDtDCfEY+SnE="
+          },
+          {
+            "prekey_id": 94,
+            "prekey_pub_b64": "Sgg6/T04ITgJgkbuwcF7UZ/YN4RIGwbYWmhRc34ZckE="
+          },
+          {
+            "prekey_id": 95,
+            "prekey_pub_b64": "4eBpQNjM65nuR1GUm7zIu6oMtdCdAp70sgaukGQ3f0k="
+          },
+          {
+            "prekey_id": 96,
+            "prekey_pub_b64": "OJl793d2WWuCilfQs7+yPBy+cNO3MoGXnwQPeReSCD8="
+          },
+          {
+            "prekey_id": 97,
+            "prekey_pub_b64": "SXAystn1BFbfZWeeeMrXDmh/ufDtkVQwNxTsp7OTA3k="
+          },
+          {
+            "prekey_id": 98,
+            "prekey_pub_b64": "55+H1OnRWGqexV3V6IWvjb/PcsFV0yFH7IMpCB+b8yA="
+          },
+          {
+            "prekey_id": 99,
+            "prekey_pub_b64": "3KtwVEtB1ZYuCs7fhMwiMqKpGu8GCXuAvCMkYgvY6BI="
+          },
+          {
+            "prekey_id": 100,
+            "prekey_pub_b64": "L3Ep6fUvXBLW5VeTpcO24efN9OuEQVylrGUPo5BzekE="
+          }
+        ]
+      },
+      "upload_bundle_dto": {
+        "device_id": "11111111-1111-4111-8111-111111111112",
+        "identity_key_pub_b64": "yvSDfvpQD6YxElbFwAmXhb00rjHsOc0RdA7YLgZVCAs=",
+        "signed_prekey_id": 1,
+        "signed_prekey_pub_b64": "5aoUigSdoCl4rdMuGc+F4r7j7rErLEfSuEtryKywQls=",
+        "signed_prekey_sig_b64": "eGyNFuIMNXvx3hjyEOFl63/VjE4QKCsJm9atfqlXIJ2v1dArcjwBD3mkyxTGPh3XFOATRh3paxyAq+67akAAAg==",
+        "registration_id": 605,
+        "one_time_prekeys": [
+          {
+            "prekey_id": 1,
+            "prekey_pub_b64": "wmpXXROP8l4vlkcVRt5A6/VKU01JCDKi4S0B8Phq9QU="
+          },
+          {
+            "prekey_id": 2,
+            "prekey_pub_b64": "wDAjOAkICJiZ+Nyrz/lqY3+AaAwqXnKScEmGOucRTRE="
+          },
+          {
+            "prekey_id": 3,
+            "prekey_pub_b64": "JT3a2vxqgOVMfYm4XceQ8IkXU/V9xLp/ZLRo08tnXyk="
+          },
+          {
+            "prekey_id": 4,
+            "prekey_pub_b64": "CX91OI4Qq2KCEF5XLH3DrnV62gquklxvEIyN8tFH8DU="
+          },
+          {
+            "prekey_id": 5,
+            "prekey_pub_b64": "26TyTbPUMrzH/j8l9XVokbsEptHpA/CNRL4Y4RjdcT4="
+          },
+          {
+            "prekey_id": 6,
+            "prekey_pub_b64": "ZbjBi6nsXf3+gpGyXmlQtx3vxedLv4uuGlSKhCNROHg="
+          },
+          {
+            "prekey_id": 7,
+            "prekey_pub_b64": "jO9bTWL+vU3GPOq40gGBzam334seEXg/j4GKG+NlYBk="
+          },
+          {
+            "prekey_id": 8,
+            "prekey_pub_b64": "hlW5WSRJbVMhaK8Rsk6fhtyhovaH2HoBIVt9bxxe8no="
+          },
+          {
+            "prekey_id": 9,
+            "prekey_pub_b64": "PRSAop01tx5jMLT5qszJZ1AUDD+TyECoggIse6sUqWA="
+          },
+          {
+            "prekey_id": 10,
+            "prekey_pub_b64": "1iphGmhHToluubgmwCboXdRksusw9Ibub8eFq3h1GhE="
+          },
+          {
+            "prekey_id": 11,
+            "prekey_pub_b64": "tTS/j/fT2Dl6qcFJQoUPdQxbZowrVV8/Hsrm+vW60B0="
+          },
+          {
+            "prekey_id": 12,
+            "prekey_pub_b64": "YumUMHvhaH4yxakfUOp+q6CcmHAdGY8iRr/T9MyFN2k="
+          },
+          {
+            "prekey_id": 13,
+            "prekey_pub_b64": "52xqCnVEK/drC6REVK1RDhMc9JcIYV34SydwJ1kkslw="
+          },
+          {
+            "prekey_id": 14,
+            "prekey_pub_b64": "JuSEei7r8PebtCHlWKVmSc7doEOTtm4JfDjbGrVqj1A="
+          },
+          {
+            "prekey_id": 15,
+            "prekey_pub_b64": "1tOHbN4w2zwaw3DoSixz59biIPgciX952/moh/vxMh4="
+          },
+          {
+            "prekey_id": 16,
+            "prekey_pub_b64": "K98070CgPYZK9qU0vID9NLRUv3QQICs0yAFx4NMQ+Xo="
+          },
+          {
+            "prekey_id": 17,
+            "prekey_pub_b64": "ijxN60XnSQmXA0zVktkU9KKy9ARPQbnF+ZVD5igjbjU="
+          },
+          {
+            "prekey_id": 18,
+            "prekey_pub_b64": "OXL3rjx3Kz+LkK5RM4Qxzue2POYv5eb/ATTWfZbYChM="
+          },
+          {
+            "prekey_id": 19,
+            "prekey_pub_b64": "UdnV5CFCFvKsKPo+bbN6cj82q4VMmTicmx8KLItpAGo="
+          },
+          {
+            "prekey_id": 20,
+            "prekey_pub_b64": "DNiKe/UMq7VUDUHQlbqSHdMqbkydMDJEUrGxnaJmPRM="
+          },
+          {
+            "prekey_id": 21,
+            "prekey_pub_b64": "SymbeI20w+V8D7rcfAKNoPrw5vP+pI4G+snuW6MSoTc="
+          },
+          {
+            "prekey_id": 22,
+            "prekey_pub_b64": "hzIdxk7ZZ7RReC/cXl5O345iBvrEIP7EU2iMNvkYKC4="
+          },
+          {
+            "prekey_id": 23,
+            "prekey_pub_b64": "bGl+lN6VKM2oCSMYStAHBPf+gysSML5b8xATIe3PkWY="
+          },
+          {
+            "prekey_id": 24,
+            "prekey_pub_b64": "J66hJJdQjyOUvv9551iWqRcyDQvXJM5+TxfOs3YL0hk="
+          },
+          {
+            "prekey_id": 25,
+            "prekey_pub_b64": "dsdCLJMDejG28PqeV7Iu+RDeva0wZBIDFKGt0xMmbAw="
+          },
+          {
+            "prekey_id": 26,
+            "prekey_pub_b64": "nOmpeLTsrZJago6qia4fOua1Z//1Uz/qTHiQ4HiY+QU="
+          },
+          {
+            "prekey_id": 27,
+            "prekey_pub_b64": "Qy2r54mL9Cvv3RIDBR7vOGqBEYkSbRkvnr+ecHt3eyU="
+          },
+          {
+            "prekey_id": 28,
+            "prekey_pub_b64": "IabAS8shJ2TGz7va5Bwn3967Ol9cqy3pqHMiz5wFXFw="
+          },
+          {
+            "prekey_id": 29,
+            "prekey_pub_b64": "nfnsr8zi/wD5aicKA1FDmpbMSnb9EwicSUA7o7ghqgI="
+          },
+          {
+            "prekey_id": 30,
+            "prekey_pub_b64": "5AuX8sRiu0V7NYOph3KQCsx8O/sMlyTmh7iG3V82RCg="
+          },
+          {
+            "prekey_id": 31,
+            "prekey_pub_b64": "KHDIV4dccHG5nUohENUzcIi7g0yQecgFgWKFar+awkQ="
+          },
+          {
+            "prekey_id": 32,
+            "prekey_pub_b64": "w1JflN4yRJ7gmhsDtw4kbuMjYybaLmLJ4Qg+qZVYfhc="
+          },
+          {
+            "prekey_id": 33,
+            "prekey_pub_b64": "rApKs0FjxD7gPxusDF+yuSkREQXR8JaPgcnK2K+kMgE="
+          },
+          {
+            "prekey_id": 34,
+            "prekey_pub_b64": "5Bk1n+I3KvG4iMk2jwOQ3fXAgzMX9LKv4L27EMxX71s="
+          },
+          {
+            "prekey_id": 35,
+            "prekey_pub_b64": "U7HhPWws9opesgNqLrCC12Gb7p2XudwWz2ysh/te7gE="
+          },
+          {
+            "prekey_id": 36,
+            "prekey_pub_b64": "Xn/cJ43+m0lirDXCHFv3UAhziINH3TXRi0KUej55SXs="
+          },
+          {
+            "prekey_id": 37,
+            "prekey_pub_b64": "6Wdtn9B2lGV1djDhmcg8ahCT4ECY3TIAaAywn/+wCSM="
+          },
+          {
+            "prekey_id": 38,
+            "prekey_pub_b64": "pX6KjR0yZYa0C7gqOhnh1Hhe1oIvX6qqcJ+QLXbUoUE="
+          },
+          {
+            "prekey_id": 39,
+            "prekey_pub_b64": "ZSadVMhyBELIIBiKKwr96ebId/hMBPEyBV8L64A6tnQ="
+          },
+          {
+            "prekey_id": 40,
+            "prekey_pub_b64": "AOO04gGGKdmoziYFknqHlrQz81/Q/nzalGEDAASVYHg="
+          },
+          {
+            "prekey_id": 41,
+            "prekey_pub_b64": "LmOYrBZl2H6peRzMjDPe6jvT331AvKIJfdUxOhiJV20="
+          },
+          {
+            "prekey_id": 42,
+            "prekey_pub_b64": "H6UkgJQszi7k1+k3iZm7EU1p6ZDx7slwsuvKC4xRz2w="
+          },
+          {
+            "prekey_id": 43,
+            "prekey_pub_b64": "Edu+PJT/6s8rKYDuwJMEGB1ftstG82L4f/br3DJA5V0="
+          },
+          {
+            "prekey_id": 44,
+            "prekey_pub_b64": "vUb9UXZfxe+UqGs7m18tZfuiGTnVbYh16ZS9WCWUQwE="
+          },
+          {
+            "prekey_id": 45,
+            "prekey_pub_b64": "yArpU1d/tDCJphMOTEM8T4ZifhTkQdIX3nvWGSOLiX4="
+          },
+          {
+            "prekey_id": 46,
+            "prekey_pub_b64": "2zt/vuRcGOXGC668u/9R7QwWTCiMq0TpTlm+/2tLED8="
+          },
+          {
+            "prekey_id": 47,
+            "prekey_pub_b64": "hkte7Gp1vFhqLDHsZJmkNXzv3+x05SUcRqp3IgeIfHQ="
+          },
+          {
+            "prekey_id": 48,
+            "prekey_pub_b64": "u7Y0CW69f9yTtinlpP/1gtq1NHIAMzzGJY20gzWUIQA="
+          },
+          {
+            "prekey_id": 49,
+            "prekey_pub_b64": "oSnIWs/l5DPcGXKY2u4zjtTmoYGHMyEPJgk+vQjGAxw="
+          },
+          {
+            "prekey_id": 50,
+            "prekey_pub_b64": "My3zew8CN2xAddtlQ2nJAw1a6JSn1tiq95NygVs3B08="
+          },
+          {
+            "prekey_id": 51,
+            "prekey_pub_b64": "4oPEFhu+x+HUAavLSaMHj1VVbyQcExXBu6DQEx+6OQk="
+          },
+          {
+            "prekey_id": 52,
+            "prekey_pub_b64": "avq7vKLBQeL/Ulucex+FTVRkUndPIYWpp2oczqXYp3c="
+          },
+          {
+            "prekey_id": 53,
+            "prekey_pub_b64": "rxL9W69CUsEbifoKJp94FZzaKjZ0ty//xN1YYzRssTM="
+          },
+          {
+            "prekey_id": 54,
+            "prekey_pub_b64": "qu4r9AfCqsow7eTN3PdWvk4gPkjsAzIVADBrIBDumhQ="
+          },
+          {
+            "prekey_id": 55,
+            "prekey_pub_b64": "qF7ICP+ZKzVlbatlscwRxg0f71xl1Mn4SYarP4IuXSE="
+          },
+          {
+            "prekey_id": 56,
+            "prekey_pub_b64": "2PXiTiVk86ZaJFw8v34JGJF4Q8ZCwn22Vgv7vzUish0="
+          },
+          {
+            "prekey_id": 57,
+            "prekey_pub_b64": "h5TMFt0Ia486O/vJRSL0Fl69gE/OECILSgPWeLCtPko="
+          },
+          {
+            "prekey_id": 58,
+            "prekey_pub_b64": "QyYLIVh+uAePkb8lj5agWsd54ReV+zB76t8slJxBSn8="
+          },
+          {
+            "prekey_id": 59,
+            "prekey_pub_b64": "gQUgeV9z0UcovupERe78V0VGtx3fcvdzQ54q45zkWlE="
+          },
+          {
+            "prekey_id": 60,
+            "prekey_pub_b64": "CEa4GlfAHkaYY60/44G5kms9j63qmbLwa2D6VIBpoU4="
+          },
+          {
+            "prekey_id": 61,
+            "prekey_pub_b64": "052g4uOgudEmsd9QbNKxXwnLjmzlQ0d8lkGSAQ5G7jg="
+          },
+          {
+            "prekey_id": 62,
+            "prekey_pub_b64": "Q2+f/WV6IpBzGz6d9KlcfbU3N+PUZ7SP2JyW/iFrtg0="
+          },
+          {
+            "prekey_id": 63,
+            "prekey_pub_b64": "FRMCKaA3+boykI59INYnLdVlsCGG3Cwbbse6M8Qw5V4="
+          },
+          {
+            "prekey_id": 64,
+            "prekey_pub_b64": "trwYs1U+G5MmKZ0CxJpe9cpsDCfHPZvsdY54ESr4lQ8="
+          },
+          {
+            "prekey_id": 65,
+            "prekey_pub_b64": "jDGCt2dBXozsN1crtVfamKXFpkbvmJEtSjoFFc3wIlU="
+          },
+          {
+            "prekey_id": 66,
+            "prekey_pub_b64": "h1OBuqFZFcN60kRmTMc63oSdh2tbATxq5jDMxar14RY="
+          },
+          {
+            "prekey_id": 67,
+            "prekey_pub_b64": "ExtKiVT4WJ8oIx2ZuNGLYpBCQEV7BQkZP2gjlevh3hM="
+          },
+          {
+            "prekey_id": 68,
+            "prekey_pub_b64": "a1KSf+IWDKybrWnQpfnBpfviMDJhs0YMHqnmzFg9KVg="
+          },
+          {
+            "prekey_id": 69,
+            "prekey_pub_b64": "EiEpA0bIX7RGKMCH8LpQn5wq3IqiZ4MXvN7L2OLkYSg="
+          },
+          {
+            "prekey_id": 70,
+            "prekey_pub_b64": "RsyxLIvsHYbaeQxRS0nE3m6c+8oc20piTIxzyP+OX30="
+          },
+          {
+            "prekey_id": 71,
+            "prekey_pub_b64": "TO2ipkhfyVjRc7g23uGp1JKynIkTY5EH75DlOguMFkA="
+          },
+          {
+            "prekey_id": 72,
+            "prekey_pub_b64": "XXoh0sq185fzWJeLdDDDFM/l9K5WD19PcBPYlFb6OBU="
+          },
+          {
+            "prekey_id": 73,
+            "prekey_pub_b64": "PfMxZQ8qBjHwF+fdkPmFNcCVrVM8rIN1MxMgNeIaAUk="
+          },
+          {
+            "prekey_id": 74,
+            "prekey_pub_b64": "E1QKVFNCeN/MesIbVUdQPU3a43CVQicS+ksmpJFwhCs="
+          },
+          {
+            "prekey_id": 75,
+            "prekey_pub_b64": "sIgMV4/L3EHJUFLileMorwxtcsK3sFC/LriHM6ZkgW8="
+          },
+          {
+            "prekey_id": 76,
+            "prekey_pub_b64": "hyUoScpLZUjAGISIfVfrAso482sFZLr/ftqMdzEkJyw="
+          },
+          {
+            "prekey_id": 77,
+            "prekey_pub_b64": "gcpx+29NfwyW+wWme0haZgO+Bvy8r3OcGOR6tDWEQ14="
+          },
+          {
+            "prekey_id": 78,
+            "prekey_pub_b64": "mh+sYIFKclMGfpSBFNb456CJMkl6FybuAzAjEYPxnWk="
+          },
+          {
+            "prekey_id": 79,
+            "prekey_pub_b64": "L1ASHjgbBydibirYPL7kok4e3bzzcfSn1p7MtORK7Bk="
+          },
+          {
+            "prekey_id": 80,
+            "prekey_pub_b64": "VI0l/obMjwDhjfVlV/yWo526VkIlakZnUFHcOWPJinA="
+          },
+          {
+            "prekey_id": 81,
+            "prekey_pub_b64": "ymtEomWv1Fv+ExyTKSKPY8g72SuRQg6lgs/GO7+RG2E="
+          },
+          {
+            "prekey_id": 82,
+            "prekey_pub_b64": "s0ZOTArOkmvGJYVk4FACg1yWFVh9oDZ3o0O2W5K6xFo="
+          },
+          {
+            "prekey_id": 83,
+            "prekey_pub_b64": "SlJEmdBOAhTWT2moM4f5erD2HwEMzIgl7QpjTHBGmVk="
+          },
+          {
+            "prekey_id": 84,
+            "prekey_pub_b64": "t2I9FyyKKyvGQYiFk6+9Z3Zym+5XCYAbQ/aSnzcPGGs="
+          },
+          {
+            "prekey_id": 85,
+            "prekey_pub_b64": "AXqENqt9JBLXwmlNt7ZwWknotyxT5TOFrT0jFVI7I1g="
+          },
+          {
+            "prekey_id": 86,
+            "prekey_pub_b64": "ttIEMRoY2iqB6e/qjNbm5jXS52r4YlYMLsn9h5NOaAA="
+          },
+          {
+            "prekey_id": 87,
+            "prekey_pub_b64": "5pprOrFy0WbvN8fHJbYkREi02RYt7nEuFzjJVR0cw2o="
+          },
+          {
+            "prekey_id": 88,
+            "prekey_pub_b64": "puzvd091UuA/8CSYDSEumCW+39hO8sgjF/M98g1KKAs="
+          },
+          {
+            "prekey_id": 89,
+            "prekey_pub_b64": "KYGwXELaYTrBfZ9obYW1z8G7q5N9B4e4S6ZqWcLivQo="
+          },
+          {
+            "prekey_id": 90,
+            "prekey_pub_b64": "etCRTHBGBMY3MOJZAO9rif0eblXZdQ5m5DOxhdG96EY="
+          },
+          {
+            "prekey_id": 91,
+            "prekey_pub_b64": "siM1raM8zIRweHkSTfoBpMXQmODgk/3KJ2xXQ8La6WQ="
+          },
+          {
+            "prekey_id": 92,
+            "prekey_pub_b64": "puwIRvAo2RiR3cVYNCQhIIAzzoVUHrbdhB6qf9ukPyw="
+          },
+          {
+            "prekey_id": 93,
+            "prekey_pub_b64": "1SN4EmPDfJExK1VdOQiqI2Q8ZzQxL47dDtDCfEY+SnE="
+          },
+          {
+            "prekey_id": 94,
+            "prekey_pub_b64": "Sgg6/T04ITgJgkbuwcF7UZ/YN4RIGwbYWmhRc34ZckE="
+          },
+          {
+            "prekey_id": 95,
+            "prekey_pub_b64": "4eBpQNjM65nuR1GUm7zIu6oMtdCdAp70sgaukGQ3f0k="
+          },
+          {
+            "prekey_id": 96,
+            "prekey_pub_b64": "OJl793d2WWuCilfQs7+yPBy+cNO3MoGXnwQPeReSCD8="
+          },
+          {
+            "prekey_id": 97,
+            "prekey_pub_b64": "SXAystn1BFbfZWeeeMrXDmh/ufDtkVQwNxTsp7OTA3k="
+          },
+          {
+            "prekey_id": 98,
+            "prekey_pub_b64": "55+H1OnRWGqexV3V6IWvjb/PcsFV0yFH7IMpCB+b8yA="
+          },
+          {
+            "prekey_id": 99,
+            "prekey_pub_b64": "3KtwVEtB1ZYuCs7fhMwiMqKpGu8GCXuAvCMkYgvY6BI="
+          },
+          {
+            "prekey_id": 100,
+            "prekey_pub_b64": "L3Ep6fUvXBLW5VeTpcO24efN9OuEQVylrGUPo5BzekE="
+          }
+        ]
+      },
+      "upload_bundle_dto_note": "Exact shape of the POST /v1/keys/upload_bundle body (apps/api/src/keys/dto/keys.dto.ts UploadBundleDto).",
+      "one_time_prekey_count": 100,
+      "verification": {
+        "function": "verifySignedPrekey (apps/api/src/devices/identity-proof.util.ts:87-108)",
+        "spk_self_signature_valid": true,
+        "inputs": {
+          "identityKeyB64": "yvSDfvpQD6YxElbFwAmXhb00rjHsOc0RdA7YLgZVCAs=",
+          "signedPrekeyPubB64": "5aoUigSdoCl4rdMuGc+F4r7j7rErLEfSuEtryKywQls=",
+          "signedPrekeySigB64": "eGyNFuIMNXvx3hjyEOFl63/VjE4QKCsJm9atfqlXIJ2v1dArcjwBD3mkyxTGPh3XFOATRh3paxyAq+67akAAAg=="
+        }
+      }
+    },
+    {
+      "name": "idempotent-reload",
+      "description": "Calling ensureSignalIdentity() again returns isNew:false and the SAME bundle (reconstructed from the store, not regenerated).",
+      "is_new": false,
+      "identity_key_pub_b64_matches": true,
+      "signed_prekey_matches": true,
+      "one_time_prekey_count_matches": true
+    },
+    {
+      "name": "rotation-bundle",
+      "description": "generateRotationBundle(): new signed prekey with id = previous_id + 1, 100 new one-time prekeys with ids continuing from previous max + 1. The OLD signed-prekey PRIVATE key is deliberately retained locally (see RC-6 in e2ee-engine.ts) so in-flight messages wrapped against it still decrypt.",
+      "previous_signed_prekey_id": 1,
+      "new_bundle": {
+        "identity_key_pub_b64": "yvSDfvpQD6YxElbFwAmXhb00rjHsOc0RdA7YLgZVCAs=",
+        "registration_id": 605,
+        "signed_prekey": {
+          "id": 2,
+          "pub_b64": "7Ec6D19UdZGjW69dSVU94IxWGNPDU6napTBjbHf4B3k=",
+          "sig_b64": "p/ILjyY4PajWyVty1FWaKg1SiAJDxeZNIPC951onSCBG50bNvN6P6gDKgfvmfIhrGdKJvI5Pw70T+P6dxqHtBg=="
+        },
+        "one_time_prekeys": [
+          {
+            "prekey_id": 101,
+            "prekey_pub_b64": "PDQJczAQNmggNX7gCnBtCWFHs/hy4OHEj71FtZBVSzY="
+          },
+          {
+            "prekey_id": 102,
+            "prekey_pub_b64": "Q9lQqTTRrNJQqgObhvwD1UN62SlqQ7pCStL+a5N/1jQ="
+          },
+          {
+            "prekey_id": 103,
+            "prekey_pub_b64": "cx5/GFO0XlnoUGBs22tx+MLgK1vH2mRrulHyf62wxWo="
+          },
+          {
+            "prekey_id": 104,
+            "prekey_pub_b64": "4NozhGmtwYlFBsqzfmCl90KKDJxUcH2O1GqCvY07oSE="
+          },
+          {
+            "prekey_id": 105,
+            "prekey_pub_b64": "HfD8OOPi5TApiig2zP4VsJAbawJWMta5A7RSCyU30GE="
+          },
+          {
+            "prekey_id": 106,
+            "prekey_pub_b64": "e4A1Fph/igHRwMcVtqCkaORzJPmCZBvEy4qkMTspFxk="
+          },
+          {
+            "prekey_id": 107,
+            "prekey_pub_b64": "B9FjjE7bOAUr4Ap6RBzW0vQIRAQNtLoIRgJ1lczi/hE="
+          },
+          {
+            "prekey_id": 108,
+            "prekey_pub_b64": "tPHWh8UlNnBlstslZxzGxMLRNLyHb4pIIGcuaZLaYTU="
+          },
+          {
+            "prekey_id": 109,
+            "prekey_pub_b64": "rUkZl/hqa5DKp4m8imk4TAGjmdOnwhW5VFRf+Lzd7j0="
+          },
+          {
+            "prekey_id": 110,
+            "prekey_pub_b64": "xT+jBAQZFaw9k1R8Wq9W2TWNTop902V/V36ae0TxmGs="
+          },
+          {
+            "prekey_id": 111,
+            "prekey_pub_b64": "aDb3fgUJSZHHuxSttwiFRnUL03VnckUdYLcVDWPMQAE="
+          },
+          {
+            "prekey_id": 112,
+            "prekey_pub_b64": "WxUm+7ns9LbZKBT2jnI6XVLXqYBd09qvC4Bb4Cd8FjY="
+          },
+          {
+            "prekey_id": 113,
+            "prekey_pub_b64": "JFqCltH8ktPjqZ8Ddf7XAE8UYmbn87eUwtlZ6dp7JE8="
+          },
+          {
+            "prekey_id": 114,
+            "prekey_pub_b64": "/+ka6ZrGP1P++OHjniySYMNwnzDcIlkvt0zB1MttGFA="
+          },
+          {
+            "prekey_id": 115,
+            "prekey_pub_b64": "fesRslYAg4ZJCX0GL43iY/0OjsqUWkq+6HxBBbxpSD0="
+          },
+          {
+            "prekey_id": 116,
+            "prekey_pub_b64": "OjdHO4QKSIqel85p77ctjZHpa8a9HMteeDGjwlakNDw="
+          },
+          {
+            "prekey_id": 117,
+            "prekey_pub_b64": "3BYoec+TL1Em0aIOekG3C0ayjA80txoSQFxdA1N3/AQ="
+          },
+          {
+            "prekey_id": 118,
+            "prekey_pub_b64": "gLd79YBNsdNPA3L1Xn7aHYwPIaOW2Xl7607hwh26cy8="
+          },
+          {
+            "prekey_id": 119,
+            "prekey_pub_b64": "ZH5tIMf/wcjICIFvYYMc7cprC4wAvw/ILr6l5D0wVQ8="
+          },
+          {
+            "prekey_id": 120,
+            "prekey_pub_b64": "oLlOTjg+rnmFbqlikMJHKx8RPzKq5EO8+xGWyhjwcxc="
+          },
+          {
+            "prekey_id": 121,
+            "prekey_pub_b64": "vs9W8Nvx9lx++umhgK+XAT1214agaJK5gVIb/+TJcks="
+          },
+          {
+            "prekey_id": 122,
+            "prekey_pub_b64": "oag5gt/9SBLW8dYxGyAhZk4sHGNSgnO22uPfSOQVp1A="
+          },
+          {
+            "prekey_id": 123,
+            "prekey_pub_b64": "Bb3yv3TQoPrvbZLTVL1UuD0spQ/P21qy24ERyBhD8nQ="
+          },
+          {
+            "prekey_id": 124,
+            "prekey_pub_b64": "VRTFFMQG594tEDt644N/OYDPxCp6lsBqT/XB/386BlA="
+          },
+          {
+            "prekey_id": 125,
+            "prekey_pub_b64": "z7j7Sn5oawKU1j3ZakPgdEQN8jefUVjEkSqPrXocwyc="
+          },
+          {
+            "prekey_id": 126,
+            "prekey_pub_b64": "c7YwLxY/5uYxEDd2SQ4z/jNgvzWX/K/LTEvGP65FRjo="
+          },
+          {
+            "prekey_id": 127,
+            "prekey_pub_b64": "nK5WilUQq8rRP/jF/M07NUKOoEYxiLfdPgMam5pDGn4="
+          },
+          {
+            "prekey_id": 128,
+            "prekey_pub_b64": "aonY9O9IgQgCGDLpJ84FscRcOjrVlmpCRxoLl0AOxkM="
+          },
+          {
+            "prekey_id": 129,
+            "prekey_pub_b64": "fiZCYTKMyZyrwGkKHFQdc1PsgxBEfnQDObDPDyPQ+Gs="
+          },
+          {
+            "prekey_id": 130,
+            "prekey_pub_b64": "vyI+jn7y8l0N1HRwRqTHDq5+H9hSn5wyRzahXQMthXc="
+          },
+          {
+            "prekey_id": 131,
+            "prekey_pub_b64": "EJj5z9YaeOzeamZgha43nbW8eSVxN4eJ4qwzEq0Z9lM="
+          },
+          {
+            "prekey_id": 132,
+            "prekey_pub_b64": "v+5Ar6CS3ICNljx9BF7GfDEo55pwfETPlN5Ebj/4KVs="
+          },
+          {
+            "prekey_id": 133,
+            "prekey_pub_b64": "/bTvY28/nQpkLg3NlqDaqv1vVLyIGNOrBkPK7w1RJz0="
+          },
+          {
+            "prekey_id": 134,
+            "prekey_pub_b64": "qTtp7JAHpM5mDCsPZzGjCk22+GtM4z3GjLOxtThbBCQ="
+          },
+          {
+            "prekey_id": 135,
+            "prekey_pub_b64": "Juimi32aY2bFpjrWRTBn2qbejIVixqd3ZmrSTqkgsSQ="
+          },
+          {
+            "prekey_id": 136,
+            "prekey_pub_b64": "B4STcmKx5ascrwJfG/ouvIpBJCkCxExvqxPAH6Mqh3w="
+          },
+          {
+            "prekey_id": 137,
+            "prekey_pub_b64": "Mg/D5hsQKdmV2bAuE0C2tXzv5Yd0s2LdHap6UOEvhkg="
+          },
+          {
+            "prekey_id": 138,
+            "prekey_pub_b64": "rihXVY8DMANxFmrm/fQaAOOhmcL3LlHPdfFiDyNjWmg="
+          },
+          {
+            "prekey_id": 139,
+            "prekey_pub_b64": "8GO7KbFkyDcOvJ/dE4MOBQg4/Lc6jsHGh2YBO6MUQhk="
+          },
+          {
+            "prekey_id": 140,
+            "prekey_pub_b64": "1AVOmZDpPjyNHvC5UXocvFh6CgZbTlzToeJh0vRTokE="
+          },
+          {
+            "prekey_id": 141,
+            "prekey_pub_b64": "ziVWV0oVOP/HQGnSeeovNf4dowDYi4njhvxQrgWh+T4="
+          },
+          {
+            "prekey_id": 142,
+            "prekey_pub_b64": "IqN81nDO+0BswJ2xi0egBHVCsBTDfCYVkNwRMQX4sFQ="
+          },
+          {
+            "prekey_id": 143,
+            "prekey_pub_b64": "pROEvXb+Oaq8AFHsbtOjKYAzNqXI71CFGC+qqRrZxCY="
+          },
+          {
+            "prekey_id": 144,
+            "prekey_pub_b64": "VRxWeqgvWOcUULXleSQl2L/FFnsz7W69ZPfategO/w4="
+          },
+          {
+            "prekey_id": 145,
+            "prekey_pub_b64": "ZE/bc/155wGF1n51g846XF72XPTqD81FuGubTLQIWT4="
+          },
+          {
+            "prekey_id": 146,
+            "prekey_pub_b64": "l9vPRqntfCrNUdoiWoGWPPeqFeOMqEJLhlG95OmoWRs="
+          },
+          {
+            "prekey_id": 147,
+            "prekey_pub_b64": "lFbwTr5WxEpVs36S2It7xTCPXvuX+Lrr7rcs64n0E0A="
+          },
+          {
+            "prekey_id": 148,
+            "prekey_pub_b64": "khqEi2Brja8NyjD8KOhxy6cJlLK9kwX2TQ7XU27snGs="
+          },
+          {
+            "prekey_id": 149,
+            "prekey_pub_b64": "t7Gwlb2zTqR5dhOCtSAM8iGb7um3kOG9/x9CzVmF/Qk="
+          },
+          {
+            "prekey_id": 150,
+            "prekey_pub_b64": "mQ1KsiVvcU0RH39MGSHnhpDCiCTu7FUItXwGw2S/QXg="
+          },
+          {
+            "prekey_id": 151,
+            "prekey_pub_b64": "Z8yiqsPcLnIzthXPxpMhv9nwwqJz1vrY2yqCoEgBz3w="
+          },
+          {
+            "prekey_id": 152,
+            "prekey_pub_b64": "CNz0NTzUS76hw2LAOYEw/an4oY0yZLtUzGVxpsWBIGc="
+          },
+          {
+            "prekey_id": 153,
+            "prekey_pub_b64": "SRG6ju9tvJWmbP2KSA+NFf4LihszcQ8w3YV1hOouyls="
+          },
+          {
+            "prekey_id": 154,
+            "prekey_pub_b64": "DlWttkdeB562y9ccSsx2Qxlcik2pIIbl5wgXNMkfK2Q="
+          },
+          {
+            "prekey_id": 155,
+            "prekey_pub_b64": "oE62Tb2XKLLRs96yug7dSRS0vBZA5DfXB/BTzl6JZSQ="
+          },
+          {
+            "prekey_id": 156,
+            "prekey_pub_b64": "n1IfmIUOxZJXa0kY8SRylxnKB7GS9bsEMYWH/vQFgwc="
+          },
+          {
+            "prekey_id": 157,
+            "prekey_pub_b64": "Pm4rMt+B4GcrIyQ8FEDvZakjllX5l+Mzu2djR/UOXxs="
+          },
+          {
+            "prekey_id": 158,
+            "prekey_pub_b64": "qhEx03H0Ql+CXjp3FX+YxigWNOlD+lXktFC7U6CCBHQ="
+          },
+          {
+            "prekey_id": 159,
+            "prekey_pub_b64": "8tUy3y7qq9IZgHusUgD6HWbROTO0Q5zjM/L96Y3Qbko="
+          },
+          {
+            "prekey_id": 160,
+            "prekey_pub_b64": "OCYcHDrCue4wbFPj/ibn7YUHhq/PbCni3KZikmDQ6Bs="
+          },
+          {
+            "prekey_id": 161,
+            "prekey_pub_b64": "LiCT5jJ7yhe+IW5LFe4nPFs1/OLVI7NrjiWmA/PMp1c="
+          },
+          {
+            "prekey_id": 162,
+            "prekey_pub_b64": "tJiMC9mA69+g2+3xgDZ0pM6W2YrlD9W0Jqi++dpr9AM="
+          },
+          {
+            "prekey_id": 163,
+            "prekey_pub_b64": "Rny3CfIXZA8JIXF+plC++ejCSlMNENrtz9CMCpJTVSc="
+          },
+          {
+            "prekey_id": 164,
+            "prekey_pub_b64": "lLWXBGDiBRmsLUR8d5A8BFV4kVpIzkOBgE6RHKaiV0U="
+          },
+          {
+            "prekey_id": 165,
+            "prekey_pub_b64": "auIiIq1yMXDcineScCc2wXP5kaE1GzN4LTzUPVRZQjw="
+          },
+          {
+            "prekey_id": 166,
+            "prekey_pub_b64": "cEtqJobtKLH/A7L9orznn1vOG5wIlBYNjrXdacUmSAs="
+          },
+          {
+            "prekey_id": 167,
+            "prekey_pub_b64": "6Iq57LLyyl+J3/F6wsDER/7X3/zuQjY9asXLYyWjO1c="
+          },
+          {
+            "prekey_id": 168,
+            "prekey_pub_b64": "qP/m6CC29QdhKY/SCfeFZMLhZewIg+V7q+i86UJBiWo="
+          },
+          {
+            "prekey_id": 169,
+            "prekey_pub_b64": "90qQH0A7nwyO8Ju18Ls3nXo2Lwrr5vN2L/pJdIYd8Co="
+          },
+          {
+            "prekey_id": 170,
+            "prekey_pub_b64": "e450JEgmJTCQPmmApdeiNLNaa2n/FRUwyGBX7hgakBE="
+          },
+          {
+            "prekey_id": 171,
+            "prekey_pub_b64": "jEvErICzvTrCZJAvtJRkiYWsIXgsEBM3PIxeRIG9LGs="
+          },
+          {
+            "prekey_id": 172,
+            "prekey_pub_b64": "1wv50u+ToSChXMmT9tM2/PloalxsJW6aiKJvPaVXL1U="
+          },
+          {
+            "prekey_id": 173,
+            "prekey_pub_b64": "VbweAXUoAVmoP9TOhmS0EAMppeKR78r2FrVe7sfgKTY="
+          },
+          {
+            "prekey_id": 174,
+            "prekey_pub_b64": "bnFOgDl/kXHpHxP6kaN5m8YoV5Tj1KczVxLstrwuTR0="
+          },
+          {
+            "prekey_id": 175,
+            "prekey_pub_b64": "XFMYcxsgFVwjLkXllDMFZnPt3beIkXH0U3diDU495mw="
+          },
+          {
+            "prekey_id": 176,
+            "prekey_pub_b64": "99MxiW2uWdpMVYTQraf+Xah2uWXi4yUUZ5y+J2tVhHQ="
+          },
+          {
+            "prekey_id": 177,
+            "prekey_pub_b64": "DWSIGjPg/HRX5v2cY7pjEU2kLXsWD2UKbwQ7lXOY5Bs="
+          },
+          {
+            "prekey_id": 178,
+            "prekey_pub_b64": "7C+3hAsLLq3fMaZuxyGz7I7tX2mwYVLg+CC4f/O/XF4="
+          },
+          {
+            "prekey_id": 179,
+            "prekey_pub_b64": "dXObSr57fl0O/fByMYqUUeaDBXqLj7KWbJ2CDZ94sCc="
+          },
+          {
+            "prekey_id": 180,
+            "prekey_pub_b64": "8eJRlk0jevqG8xH5bKv35QXAM/4JhR4OHJDYh/llOzs="
+          },
+          {
+            "prekey_id": 181,
+            "prekey_pub_b64": "1/wclffgG0hNOYie2d8Tcv0u6iEdf7IiwbXK0TS4ADU="
+          },
+          {
+            "prekey_id": 182,
+            "prekey_pub_b64": "yTf1eoE0iV0WzAzA2N1e5JGCH1b5i0/zrOQwN7FqzAo="
+          },
+          {
+            "prekey_id": 183,
+            "prekey_pub_b64": "5apQRIiVgq/TmayLfOEg3A+vjWUomVUxCe2/isbJEBc="
+          },
+          {
+            "prekey_id": 184,
+            "prekey_pub_b64": "ZGxtAUH+ovqtpsQ+RW4imL4019+MKahcLoehYn/yKm8="
+          },
+          {
+            "prekey_id": 185,
+            "prekey_pub_b64": "RLJM5NVNJsKAmHUoIpwdgHel4TVWZxcqADyYDGncjCU="
+          },
+          {
+            "prekey_id": 186,
+            "prekey_pub_b64": "ikYFLuVOceg+VwsoR4iQyOuYeV2Wjr6M4PXrHB+gaxE="
+          },
+          {
+            "prekey_id": 187,
+            "prekey_pub_b64": "IRvYziO5x5rB4uWGXYiR/TA6vusGLdavVmr291j1ZjQ="
+          },
+          {
+            "prekey_id": 188,
+            "prekey_pub_b64": "0ZfNomNWJw6ZxrelrKs3KAOy5vRmeLvi9EIoZpb6YSg="
+          },
+          {
+            "prekey_id": 189,
+            "prekey_pub_b64": "v6cK5lSWBsMknybOp8EvaX7kc8FWcKwokZ0DO/u4a1o="
+          },
+          {
+            "prekey_id": 190,
+            "prekey_pub_b64": "ioRW1uVwyOtqM2W9XDI94r7i2NaEjXCWT1jm7R+fLVk="
+          },
+          {
+            "prekey_id": 191,
+            "prekey_pub_b64": "Vx5aNoAY/Y8/XPxM7AjP7O9GHH516iILbAbZRK+FnSs="
+          },
+          {
+            "prekey_id": 192,
+            "prekey_pub_b64": "pjGhYUFoV7gxWpEvSX670AthjVKlorTdoaI8GLJP82I="
+          },
+          {
+            "prekey_id": 193,
+            "prekey_pub_b64": "Hc0hbe9rLjlRkMej7M2nDel1E6EkeN6eE05zue0e5g8="
+          },
+          {
+            "prekey_id": 194,
+            "prekey_pub_b64": "C9uBbAErMpfrR73KNlKgccVgO5euOxdBR5sGfRcs30Y="
+          },
+          {
+            "prekey_id": 195,
+            "prekey_pub_b64": "qsO/hfvdN1wP1usDLHHxo4Dj29YyvxPIsdYO3fuVYE8="
+          },
+          {
+            "prekey_id": 196,
+            "prekey_pub_b64": "NLIQfOFRmVy35qQaJrC45vG1PKSa6kpo9oHTNzJKxyI="
+          },
+          {
+            "prekey_id": 197,
+            "prekey_pub_b64": "JSey7Kf0axA+MbBqC3SO3KbXd6C0NxDlz1JVU01RziQ="
+          },
+          {
+            "prekey_id": 198,
+            "prekey_pub_b64": "W6RLcWJuTBFLQNdr+lfFO75pUUACIoK0R4/ytxuGajU="
+          },
+          {
+            "prekey_id": 199,
+            "prekey_pub_b64": "HU2aCfgx6RZq0j6pL0iR4ZzeeokTYaptwbqFqLKdrR8="
+          },
+          {
+            "prekey_id": 200,
+            "prekey_pub_b64": "wDZkTDRrTvpPzHnXXLvV1blKEHGgjyUZ34UMzhk12Xc="
+          }
+        ]
+      },
+      "new_signed_prekey_id_is_increment": true,
+      "new_otp_ids_continue_from_previous_max": true,
+      "old_spk_private_key_still_in_store": true
+    }
+  ]
+}

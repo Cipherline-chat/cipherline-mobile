@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The account database and the share outbox live in the App Group container (SharedStore.swift, ShareStore.swift). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.chat.cipherline.app</string>
+	</array>
+	<!-- The database key stays in the APP's own Keychain access group; the extension reads it there (like the NSE). -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)chat.cipherline.app</string>
+	</array>
+</dict>
+</plist>

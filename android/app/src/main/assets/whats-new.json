@@ -1,0 +1,13 @@
+{
+  "releases": {
+    "0.1.0": {
+      "date": "2026-11-14",
+      "items": [
+        "**Cipherline 0.1.0 is the first public release.** Your account, keys and settings carry over from earlier test builds.",
+        "**Animated pictures stay animated.** Animated server icons, banners and avatars play everywhere, and the cropper keeps the animation.",
+        "**A calmer server list.** Reorder servers, group them into folders, and open a server with its channels grouped in categories.",
+        "**Clearer channel notifications.** A channel message shows who sent it, with the server's icon on the picture, and you can reply or mark it read from the notification."
+      ]
+    }
+  }
+}
