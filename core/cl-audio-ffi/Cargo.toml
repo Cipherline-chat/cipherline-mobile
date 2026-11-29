@@ -14,6 +14,6 @@ name = "cl_audio_ffi"
 
 [dependencies]
 cl-audio = { path = "../cl-audio" }
-rubato = "0.14" # MIT; the same resampler cl-audio uses (hooks that run at 16 / 32 kHz)
+rubato = "5.1" # MIT; the same resampler cl-audio uses (hooks that run at 16 / 32 kHz)
 
 [dev-dependencies]
