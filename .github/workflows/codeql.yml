@@ -1,8 +1,10 @@
 name: CodeQL
 
-# Static analysis (SAST) with GitHub CodeQL: the workflow files (actions), the Rust core (rust), the Android app (java-kotlin)
-# and the iOS app (swift). All use `build-mode: none` (no compile on the runner, so no signing, no Firebase file needed).
-# Note: swift with build-mode none is analysed on a macOS runner; see the `runs-on` expression below.
+# Static analysis (SAST) with GitHub CodeQL: the workflow files (actions) and the Rust core (rust), which holds the
+# encryption, sync and storage code shared by both apps. Both use `build-mode: none` (no compile on the runner, so no
+# signing and no Firebase file needed). The Kotlin (Android) and Swift (iOS) apps are not scanned here: CodeQL can only
+# analyse them from a full build (Kotlin and Swift do not support `build-mode: none`), which needs the Rust core built
+# for each target first.
 #
 # Triggers: every push to main, every pull request into main (so "Analyze (actions)" can be a required status check in
 # the "Protect main" ruleset: do not add path filters here, or a PR that skips the workflow could never merge), and a
@@ -24,7 +26,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ${{ matrix.language == 'swift' && 'macos-15' || 'ubuntu-24.04' }}
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
     permissions:
       contents: read
@@ -32,7 +34,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [actions, rust, java-kotlin, swift]
+        language: [actions, rust]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
