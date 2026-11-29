@@ -1,0 +1,123 @@
+{
+  "schema": "cipherline.oracle.pow.v1",
+  "source": [
+    "apps/api/src/auth/pow.util.ts (issueChallengeToken, verifyChallengeToken, meetsDifficulty, leadingZeroBits, parsePowDifficulty)",
+    "apps/api/src/auth/pow.service.ts:47-82 (issue, verifyAndConsume — server orchestration + Redis single-use guard, not driven here since it needs Redis; the pure crypto half in pow.util.ts is what this file exercises)",
+    "apps/desktop/src/components/AuthScreen.tsx:800-812 + apps/desktop/electron/main.ts:1519-1540 (live client challenge-fetch + solve — see the format-surprise case)"
+  ],
+  "challenge_token_format": "<unixSeconds>.<randomHex>.<hmacHex> — issueChallengeToken builds it, verifyChallengeToken re-derives the HMAC over just the first two segments and returns those two segments (the \"inner challenge\") on success.",
+  "max_difficulty": 22,
+  "challenge_window_s": 600,
+  "parse_pow_difficulty_examples": [
+    {
+      "raw": null,
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "raw": "15",
+      "expected": 15,
+      "actual": 15
+    },
+    {
+      "raw": "999",
+      "expected": 22,
+      "actual": 22,
+      "note": "clamped to POW_MAX_DIFFICULTY"
+    },
+    {
+      "raw": "-5",
+      "expected": 0,
+      "actual": 0
+    }
+  ],
+  "cases": [
+    {
+      "name": "difficulty-0",
+      "description": "Difficulty 0 = registration PoW disabled server-side; ANY nonce (even garbage) passes meetsDifficulty, since leadingZeroBits(hash) >= 0 is always true.",
+      "inputs": {
+        "secret_NOTE": "server-only secret (JWT_SECRET reused) — never sent to any client; shown here only so the oracle is self-contained",
+        "nowMs": 1780000000000,
+        "randomHex": "aabbccddeeff00112233445566778899",
+        "difficulty": 0
+      },
+      "challenge_token": "1780000000.aabbccddeeff00112233445566778899.a890463f171e2cd71512df7ed60a3c7834420e540029908b1fd5fa67a173561e",
+      "challenge_token_parts": {
+        "ts": "1780000000",
+        "rand": "aabbccddeeff00112233445566778899",
+        "hmac_sig": "a890463f171e2cd71512df7ed60a3c7834420e540029908b1fd5fa67a173561e"
+      },
+      "inner_challenge_hashed_by_client": "1780000000.aabbccddeeff00112233445566778899",
+      "solved_nonce": "0",
+      "hash_hex": "9c69bf409380c3e0343568bed39763f95987fcc92273bbed695c195e0b865bd3",
+      "leading_zero_bits": 0,
+      "verify": {
+        "function": "verifyChallengeToken + meetsDifficulty (apps/api/src/auth/pow.util.ts:45-82)",
+        "token_signature_valid": true,
+        "solution_meets_difficulty": true
+      }
+    },
+    {
+      "name": "difficulty-8",
+      "description": "Real proof-of-work solve: brute-forced the smallest nonce whose sha256(\"<challenge>:<nonce>\") has >= 8 leading zero BITS.",
+      "inputs": {
+        "secret_NOTE": "server-only secret (JWT_SECRET reused) — never sent to any client; shown here only so the oracle is self-contained",
+        "nowMs": 1780000000000,
+        "randomHex": "deadbeefcafef00dfeedfacebeefdead0",
+        "difficulty": 8
+      },
+      "challenge_token": "1780000000.deadbeefcafef00dfeedfacebeefdead0.39a30ef05b5e926647ddc0747243c6dc68688b82d1a0360bbd53400d48c1e36d",
+      "challenge_token_parts": {
+        "ts": "1780000000",
+        "rand": "deadbeefcafef00dfeedfacebeefdead0",
+        "hmac_sig": "39a30ef05b5e926647ddc0747243c6dc68688b82d1a0360bbd53400d48c1e36d"
+      },
+      "inner_challenge_hashed_by_client": "1780000000.deadbeefcafef00dfeedfacebeefdead0",
+      "solved_nonce": "495",
+      "hash_hex": "009ebba3ed1e926be04993afcddb3466ff433e691db1935cf26da711b761a6fe",
+      "leading_zero_bits": 8,
+      "verify": {
+        "function": "verifyChallengeToken + meetsDifficulty (apps/api/src/auth/pow.util.ts:45-82)",
+        "token_signature_valid": true,
+        "solution_meets_difficulty": true
+      }
+    },
+    {
+      "name": "difficulty-12",
+      "description": "Real proof-of-work solve: brute-forced the smallest nonce whose sha256(\"<challenge>:<nonce>\") has >= 12 leading zero BITS.",
+      "inputs": {
+        "secret_NOTE": "server-only secret (JWT_SECRET reused) — never sent to any client; shown here only so the oracle is self-contained",
+        "nowMs": 1780000000000,
+        "randomHex": "0123456789abcdef0123456789abcdef0",
+        "difficulty": 12
+      },
+      "challenge_token": "1780000000.0123456789abcdef0123456789abcdef0.5569ae97761b70eb81f245b1ac52aaf9c1c8007786320b508f992971ec8fdf09",
+      "challenge_token_parts": {
+        "ts": "1780000000",
+        "rand": "0123456789abcdef0123456789abcdef0",
+        "hmac_sig": "5569ae97761b70eb81f245b1ac52aaf9c1c8007786320b508f992971ec8fdf09"
+      },
+      "inner_challenge_hashed_by_client": "1780000000.0123456789abcdef0123456789abcdef0",
+      "solved_nonce": "25799",
+      "hash_hex": "0007f5a17ccc51d094db63dbf9cd69a66f0cd7316f9eafda1b659b99ab914b07",
+      "leading_zero_bits": 13,
+      "verify": {
+        "function": "verifyChallengeToken + meetsDifficulty (apps/api/src/auth/pow.util.ts:45-82)",
+        "token_signature_valid": true,
+        "solution_meets_difficulty": true
+      }
+    },
+    {
+      "name": "DESKTOP-CLIENT-BUG-pow-input-mismatch",
+      "severity": "high — dormant only because REGISTER_POW_DIFFICULTY defaults to 0 (off)",
+      "description": "The live Electron client (apps/desktop/src/components/AuthScreen.tsx:807-810 passing the full challenge_token into window.electronAPI.solvePow, resolved by apps/desktop/electron/main.ts:1519-1540's `pow:solve` IPC handler) hashes sha256(`${fullThreePartToken}:${nonce}`) — but the server's PowService.verifyAndConsume() (apps/api/src/auth/pow.service.ts:59-82) calls verifyChallengeToken() first, which strips the trailing `.{hmac}` segment and only ever difficulty-checks sha256(`${ts}.${rand}:${nonce}`) — a DIFFERENT string. A nonce solved by the real client-side solver is being checked against an unrelated hash and will essentially NEVER satisfy the server's real difficulty requirement (verified below by executing BOTH real functions against the SAME token/nonce). This is presently dormant because REGISTER_POW_DIFFICULTY defaults to 0 (PoW disabled) per the server defaults — the moment an operator sets it > 0, EVERY registration attempt from the official desktop client would fail PoW and get rejected. A MOBILE PORT MUST NOT COPY THIS BEHAVIOR: implement the CORRECT protocol — hash over the 2-part `<ts>.<rand>` prefix (i.e., the token with its trailing `.{hmac}` segment stripped), matching what verifyChallengeToken() actually checks, NOT what the live desktop client currently sends.",
+      "challenge_token": "1780000000.formatsurprisecase00112233445566778899.8b9f7d5a743559355d913b783c5a40eb8e10b4ea11798ccd3e3abd8a1f4775c9",
+      "correct_inner_challenge_per_server": "1780000000.formatsurprisecase00112233445566778899",
+      "what_live_desktop_client_hashes_over": "1780000000.formatsurprisecase00112233445566778899.8b9f7d5a743559355d913b783c5a40eb8e10b4ea11798ccd3e3abd8a1f4775c9",
+      "nonce_solved_against_live_clients_wrong_input": "707",
+      "does_that_nonce_pass_the_real_server_check": false,
+      "expected": "does_that_nonce_pass_the_real_server_check should be false (or true only by ~1-in-2^12 chance) — proving the mismatch is real, not a misreading of the source.",
+      "mobile_port_guidance": "Solve against correct_inner_challenge_per_server (the 2-part `ts.rand` string), submit {challenge_token: <original 3-part token as received>, pow_solution: <nonce>} to POST /v1/auth/register exactly like the desktop client does today — only the STRING YOU HASH must differ from what desktop currently hashes."
+    }
+  ]
+}

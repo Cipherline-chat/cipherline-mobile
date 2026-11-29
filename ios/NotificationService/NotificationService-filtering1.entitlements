@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- The account database lives in the App Group container (SharedStore.swift). -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.chat.cipherline.app</string>
+	</array>
+	<!-- The database key stays in the APP's own Keychain access group (its application identifier); the extension reads it there.
+	     Never moved, never re-minted. -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)chat.cipherline.app</string>
+	</array>
+	<!-- Communication notifications (sender picture), like the app. -->
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
+	<!-- Apple-granted (request it first): lets the extension DROP a push with nothing to show. Only in CL_NSE_FILTERING=1 builds. -->
+	<key>com.apple.developer.usernotifications.filtering</key>
+	<true/>
+</dict>
+</plist>

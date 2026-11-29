@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Copy image: decrypted copies handed to the clipboard. Cleared every start (Core.open). -->
+<paths>
+    <cache-path name="shared" path="shared/" />
+    <!-- Take photo: the camera app writes the shot here (ui/CameraCapture.kt). -->
+    <cache-path name="camera" path="camera/" />
+</paths>

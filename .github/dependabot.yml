@@ -1,7 +1,22 @@
-# Dependabot for the public mobile repo. There is no app source (and so no npm manifest) here yet; this keeps the
-# pinned GitHub Actions current. Add an npm entry when the source is published.
+# Dependabot for the native mobile apps: the Rust core (cargo), the Android app (gradle) and the pinned GitHub Actions.
+# The iOS app's only package dependency is the vendored, patched LiveKit copy in ios/Vendor, which is updated by hand
+# (see ios/Vendor/LiveKit/CIPHERLINE-PATCHES.md), so there is no swift entry.
 version: 2
 updates:
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      cargo:
+        patterns: ['*']
+  - package-ecosystem: gradle
+    directory: /android
+    schedule:
+      interval: weekly
+    groups:
+      gradle:
+        patterns: ['*']
   - package-ecosystem: github-actions
     directory: /
     schedule:

@@ -1,0 +1,2545 @@
+{
+ "singles": [
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+    "kind": "image",
+    "site": "cdn.discordapp.com",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+     "mime": "image/gif",
+     "width": 128,
+     "height": 128,
+     "animated": true,
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 95920
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+    "kind": "image",
+    "site": "cdn.discordapp.com",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+     "mime": "image/gif",
+     "width": 128,
+     "height": 128,
+     "animated": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 95920
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.png",
+    "kind": "image",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.png",
+     "mime": "image/png",
+     "animated": true,
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 8388608
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.png",
+    "kind": "image",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.png",
+     "mime": "image/png",
+     "animated": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 8388608
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.png",
+    "kind": "image",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.png",
+     "mime": "image/png",
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 8388609
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.png",
+    "kind": "image",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.png",
+     "mime": "image/png"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "animated": true,
+     "loop": true,
+     "no_audio": true,
+     "duration_s": 2,
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 26214400
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "duration_s": 2,
+     "loop": true,
+     "no_audio": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 26214400
+     }
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 26214401
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "file": {
+      "attachment_id": "nope",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 10
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "x",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 10
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "x",
+      "byte_size": 10
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 0
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 1.5
+     }
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "file": "x"
+    }
+   },
+   "output": {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://klipy.com/gifs/x",
+    "kind": "image",
+    "site": "KLIPY",
+    "title": "x",
+    "media": {
+     "url": "https://static2.klipy.com/ii/a/b.gif",
+     "mime": "image/gif",
+     "width": 281,
+     "height": 374,
+     "animated": true
+    }
+   },
+   "output": {
+    "url": "https://klipy.com/gifs/x",
+    "kind": "image",
+    "site": "KLIPY",
+    "title": "x",
+    "media": {
+     "url": "https://static2.klipy.com/ii/a/b.gif",
+     "mime": "image/gif",
+     "width": 281,
+     "height": 374,
+     "animated": true
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://a.example/p",
+    "kind": "image",
+    "media": {
+     "url": "https://a.example/p",
+     "mime": "image/webp",
+     "animated": "yes"
+    }
+   },
+   "output": {
+    "url": "https://a.example/p",
+    "kind": "image",
+    "media": {
+     "url": "https://a.example/p",
+     "mime": "image/webp"
+    }
+   }
+  },
+  {
+   "input": {
+    "url": "https://a.example/p",
+    "kind": "card",
+    "title": "t",
+    "media": {
+     "url": "https://a.example/p.mp4",
+     "mime": "video/mp4",
+     "file": {
+      "attachment_id": "0B3C7A9E-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 10
+     }
+    }
+   },
+   "output": {
+    "url": "https://a.example/p",
+    "kind": "card",
+    "title": "t"
+   }
+  }
+ ],
+ "attachment_ids": {
+  "embeds": [
+   {
+    "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+    "kind": "image",
+    "site": "cdn.discordapp.com",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+     "mime": "image/gif",
+     "width": 128,
+     "height": 128,
+     "animated": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 95920
+     }
+    }
+   },
+   {
+    "url": "https://cdn.discordapp.com/a.png",
+    "kind": "image",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.png",
+     "mime": "image/png",
+     "animated": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 8388608
+     }
+    }
+   },
+   {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "duration_s": 2,
+     "loop": true,
+     "no_audio": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 26214400
+     }
+    }
+   }
+  ],
+  "output": [
+   "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c"
+  ]
+ },
+ "report": {
+  "embeds": [
+   {
+    "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+    "kind": "image",
+    "site": "cdn.discordapp.com",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.gif?ex=1&hm=2",
+     "mime": "image/gif",
+     "width": 128,
+     "height": 128,
+     "animated": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 95920
+     }
+    }
+   },
+   {
+    "url": "https://cdn.discordapp.com/a.png",
+    "kind": "image",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.png",
+     "mime": "image/png",
+     "animated": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 8388608
+     }
+    }
+   },
+   {
+    "url": "https://cdn.discordapp.com/a.mp4",
+    "kind": "video",
+    "media": {
+     "url": "https://cdn.discordapp.com/a.mp4",
+     "mime": "video/mp4",
+     "duration_s": 2,
+     "loop": true,
+     "no_audio": true,
+     "file": {
+      "attachment_id": "0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c",
+      "file_key_b64": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+      "file_nonce_b64": "BBBBBBBBBBBBBBBB",
+      "byte_size": 26214400
+     }
+    }
+   }
+  ],
+  "output": "[Link preview: https://cdn.discordapp.com/a.gif?ex=1&hm=2]\nSite: cdn.discordapp.com\nVideo: https://cdn.discordapp.com/a.gif?ex=1&hm=2\nMedia copy: attachment 0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c\n\n[Link preview: https://cdn.discordapp.com/a.png]\nVideo: https://cdn.discordapp.com/a.png\nMedia copy: attachment 0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c\n\n[Link preview: https://cdn.discordapp.com/a.mp4]\nVideo: https://cdn.discordapp.com/a.mp4\nMedia copy: attachment 0b3c7a9e-1f2d-4c5b-8a6e-9d0f1e2a3b4c"
+ },
+ "copy_caps": [
+  {
+   "mime": "image/gif",
+   "cap": 8388608
+  },
+  {
+   "mime": "image/webp",
+   "cap": 8388608
+  },
+  {
+   "mime": "video/mp4",
+   "cap": 26214400
+  },
+  {
+   "mime": "video/quicktime",
+   "cap": 26214400
+  },
+  {
+   "mime": "",
+   "cap": 26214400
+  }
+ ],
+ "sniff": [
+  {
+   "file": "animated-webp.bin",
+   "len": 37342,
+   "output": {
+    "mime": "image/webp",
+    "animated": true,
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "animated-webp.bin",
+   "len": 4096,
+   "output": {
+    "mime": "image/webp",
+    "animated": true,
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "animated-webp.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/webp",
+    "animated": true,
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "animated-webp.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/webp",
+    "animated": true,
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "animated-webp.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/webp",
+    "animated": true,
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "animated-webp.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/webp"
+   },
+   "short_loop": false
+  },
+  {
+   "file": "animated-webp.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/webp"
+   },
+   "short_loop": false
+  },
+  {
+   "file": "animated-webp.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-expired.bin",
+   "len": 36,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-expired.bin",
+   "len": 30,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-expired.bin",
+   "len": 13,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-expired.bin",
+   "len": 12,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-expired.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 95920,
+   "output": {
+    "mime": "image/gif",
+    "width": 128,
+    "height": 128,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 4096,
+   "output": {
+    "mime": "image/gif",
+    "width": 128,
+    "height": 128,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/gif",
+    "width": 128,
+    "height": 128,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/gif",
+    "width": 128,
+    "height": 128
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/gif",
+    "width": 128,
+    "height": 128
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/gif",
+    "width": 128,
+    "height": 128
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/gif",
+    "width": 128,
+    "height": 128
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-gif.bin",
+   "len": 7,
+   "output": {
+    "mime": "image/gif",
+    "width": 128
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 112893,
+   "output": {
+    "mime": "video/mp4",
+    "complete": true,
+    "durationS": 20,
+    "width": 192,
+    "height": 108,
+    "hasAudio": true,
+    "hasVideo": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 4096,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 512,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 64,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 30,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 13,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 12,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-audio.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 11509,
+   "output": {
+    "mime": "video/mp4",
+    "complete": true,
+    "durationS": 2,
+    "width": 320,
+    "height": 240,
+    "hasAudio": false,
+    "hasVideo": true
+   },
+   "short_loop": true
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 4096,
+   "output": {
+    "mime": "video/mp4",
+    "complete": true,
+    "durationS": 2,
+    "width": 320,
+    "height": 240,
+    "hasAudio": false,
+    "hasVideo": true
+   },
+   "short_loop": true
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 512,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 64,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 30,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 13,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 12,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-loop.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 15258,
+   "output": {
+    "mime": "video/mp4",
+    "complete": true,
+    "durationS": 3,
+    "width": 320,
+    "height": 240,
+    "hasAudio": false,
+    "hasVideo": true
+   },
+   "short_loop": true
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 4096,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 512,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 64,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 30,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 13,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 12,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-mp4-tailmoov.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-png.bin",
+   "len": 1268,
+   "output": {
+    "mime": "image/png",
+    "width": 256,
+    "height": 256,
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-png.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/png",
+    "width": 256,
+    "height": 256,
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-png.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/png",
+    "width": 256,
+    "height": 256
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-png.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/png",
+    "width": 256,
+    "height": 256
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-png.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/png"
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-png.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/png"
+   },
+   "short_loop": false
+  },
+  {
+   "file": "discord-cdn-png.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-media-expired.bin",
+   "len": 36,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-media-expired.bin",
+   "len": 30,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-media-expired.bin",
+   "len": 13,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-media-expired.bin",
+   "len": 12,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "discord-media-expired.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 16384,
+   "output": {
+    "mime": "image/gif",
+    "width": 480,
+    "height": 480,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 4096,
+   "output": {
+    "mime": "image/gif",
+    "width": 480,
+    "height": 480,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/gif",
+    "width": 480,
+    "height": 480
+   },
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/gif",
+    "width": 480,
+    "height": 480
+   },
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/gif",
+    "width": 480,
+    "height": 480
+   },
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/gif",
+    "width": 480,
+    "height": 480
+   },
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/gif",
+    "width": 480,
+    "height": 480
+   },
+   "short_loop": false
+  },
+  {
+   "file": "giphy-media.bin",
+   "len": 7,
+   "output": {
+    "mime": "image/gif",
+    "width": 224
+   },
+   "short_loop": false
+  },
+  {
+   "file": "gravatar-extensionless.bin",
+   "len": 3032,
+   "output": {
+    "mime": "image/png",
+    "width": 128,
+    "height": 128,
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "gravatar-extensionless.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/png",
+    "width": 128,
+    "height": 128,
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "gravatar-extensionless.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/png",
+    "width": 128,
+    "height": 128,
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "gravatar-extensionless.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/png",
+    "width": 128,
+    "height": 128
+   },
+   "short_loop": false
+  },
+  {
+   "file": "gravatar-extensionless.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/png"
+   },
+   "short_loop": false
+  },
+  {
+   "file": "gravatar-extensionless.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/png"
+   },
+   "short_loop": false
+  },
+  {
+   "file": "gravatar-extensionless.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 8438,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 4096,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 512,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 64,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 30,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 13,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 12,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "imgur-direct-extensionless-hop1.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-gif.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/gif",
+    "width": 281,
+    "height": 374
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-gif.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/gif",
+    "width": 281,
+    "height": 374
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-gif.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/gif",
+    "width": 281,
+    "height": 374
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-gif.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/gif",
+    "width": 281,
+    "height": 374
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-gif.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/gif",
+    "width": 281,
+    "height": 374
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-gif.bin",
+   "len": 7,
+   "output": {
+    "mime": "image/gif",
+    "width": 25
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-mp4.bin",
+   "len": 64,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-mp4.bin",
+   "len": 64,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-mp4.bin",
+   "len": 30,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-mp4.bin",
+   "len": 13,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-mp4.bin",
+   "len": 12,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "klipy-mp4.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 10264,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 4096,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 512,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 64,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 30,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 13,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 12,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "klipy-page.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 65536,
+   "output": {
+    "mime": "video/mp4",
+    "complete": true,
+    "durationS": 5.06,
+    "width": 960,
+    "height": 540,
+    "hasAudio": true,
+    "hasVideo": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 4096,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 512,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 64,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 30,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 13,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 12,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "mdn-mp4.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 16384,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false,
+    "height": 300,
+    "width": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 4096,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false,
+    "height": 300,
+    "width": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false,
+    "height": 300,
+    "width": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "picsum-extensionless-hop1.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 16384,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false,
+    "height": 4000,
+    "width": 3000
+   },
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 4096,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false,
+    "height": 4000,
+    "width": 3000
+   },
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false,
+    "height": 4000,
+    "width": 3000
+   },
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "reddit-i.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 16384,
+   "output": {
+    "mime": "image/gif",
+    "width": 298,
+    "height": 498,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 4096,
+   "output": {
+    "mime": "image/gif",
+    "width": 298,
+    "height": 498,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/gif",
+    "width": 298,
+    "height": 498
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/gif",
+    "width": 298,
+    "height": 498
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/gif",
+    "width": 298,
+    "height": 498
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/gif",
+    "width": 298,
+    "height": 498
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/gif",
+    "width": 298,
+    "height": 498
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-gif.bin",
+   "len": 7,
+   "output": {
+    "mime": "image/gif",
+    "width": 42
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 65536,
+   "output": {
+    "mime": "video/mp4",
+    "complete": true,
+    "durationS": 4.43,
+    "width": 298,
+    "height": 498,
+    "hasAudio": false,
+    "hasVideo": true
+   },
+   "short_loop": true
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 4096,
+   "output": {
+    "mime": "video/mp4",
+    "complete": true,
+    "durationS": 4.43,
+    "width": 298,
+    "height": 498,
+    "hasAudio": false,
+    "hasVideo": true
+   },
+   "short_loop": true
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 512,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 64,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 30,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 13,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 12,
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "file": "tenor-media-mp4.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-404.bin",
+   "len": 1614,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-404.bin",
+   "len": 512,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-404.bin",
+   "len": 64,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-404.bin",
+   "len": 30,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-404.bin",
+   "len": 13,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-404.bin",
+   "len": 12,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-404.bin",
+   "len": 7,
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 16384,
+   "output": {
+    "mime": "image/gif",
+    "width": 400,
+    "height": 400,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 4096,
+   "output": {
+    "mime": "image/gif",
+    "width": 400,
+    "height": 400,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 512,
+   "output": {
+    "mime": "image/gif",
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 64,
+   "output": {
+    "mime": "image/gif",
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 30,
+   "output": {
+    "mime": "image/gif",
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 13,
+   "output": {
+    "mime": "image/gif",
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 12,
+   "output": {
+    "mime": "image/gif",
+    "width": 400,
+    "height": 400
+   },
+   "short_loop": false
+  },
+  {
+   "file": "wikimedia-gif.bin",
+   "len": 7,
+   "output": {
+    "mime": "image/gif",
+    "width": 144
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "000000186674797069736f6d000000000000000000000000ffffffff6d6f6f760000000000000000000000000000000000000000000000000000000000000000",
+   "name": "evil-moov",
+   "output": {
+    "mime": "video/mp4",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "00000010667479707174202000000000000000016d6f6f76000000000000002000000000000000000000000000000000",
+   "name": "qt-64bit-moov",
+   "output": {
+    "mime": "video/quicktime",
+    "complete": true,
+    "hasAudio": false,
+    "hasVideo": false
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "00000010667479706176697300000000",
+   "name": "avis",
+   "output": {
+    "mime": "image/avif",
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "5249464600000000574542505650384c000000002f3f800f000000000000",
+   "name": "vp8l",
+   "output": {
+    "mime": "image/webp",
+    "animated": false,
+    "width": 64,
+    "height": 63
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "ffd8ffe000040000ffda0002000000",
+   "name": "jpeg-no-sof",
+   "output": {
+    "mime": "image/jpeg",
+    "animated": false
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "89504e470d0a1a0a0000000d494844520000010000000080000000000000000000000000086163544c0000000000000000000000000000000000000000000000",
+   "name": "apng-head",
+   "output": {
+    "mime": "image/png",
+    "width": 256,
+    "height": 128,
+    "animated": true
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "4749463839610200",
+   "name": "gif-8-bytes",
+   "output": {
+    "mime": "image/gif",
+    "width": 2
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "1a45dfa30102030405060708",
+   "name": "webm",
+   "output": {
+    "mime": "video/webm",
+    "complete": false
+   },
+   "short_loop": false
+  },
+  {
+   "hex": "7b226d657373616765223a22343034204e6f7420466f756e64227d",
+   "name": "json",
+   "output": null,
+   "short_loop": false
+  },
+  {
+   "hex": "",
+   "name": "empty",
+   "output": null,
+   "short_loop": false
+  }
+ ],
+ "short_loop": [
+  {
+   "facts": {
+    "mime": "video/mp4",
+    "hasAudio": false,
+    "durationS": 15
+   },
+   "output": true
+  },
+  {
+   "facts": {
+    "mime": "video/mp4",
+    "hasAudio": false,
+    "durationS": 15.01
+   },
+   "output": false
+  },
+  {
+   "facts": {
+    "mime": "video/mp4",
+    "hasAudio": true,
+    "durationS": 2
+   },
+   "output": false
+  },
+  {
+   "facts": {
+    "mime": "video/mp4",
+    "durationS": 2
+   },
+   "output": false
+  },
+  {
+   "facts": {
+    "mime": "image/gif",
+    "hasAudio": false,
+    "durationS": 2
+   },
+   "output": false
+  },
+  {
+   "facts": {
+    "mime": "video/webm",
+    "hasAudio": false,
+    "durationS": 0
+   },
+   "output": false
+  }
+ ],
+ "expiring": [
+  {
+   "url": "https://cdn.discordapp.com/attachments/1/2/a.gif?ex=656a5c4b&is=6557e74b&hm=2b0ef6",
+   "output": true
+  },
+  {
+   "url": "https://media.discordapp.net/attachments/1/2/a.mp4?ex=656a5c4b&is=6557e74b&hm=2b&=&width=400",
+   "output": true
+  },
+  {
+   "url": "https://cdn.discordapp.com/attachments/1/2/a.png",
+   "output": true
+  },
+  {
+   "url": "https://cdn.discordapp.com/ephemeral-attachments/1/2/a.png",
+   "output": true
+  },
+  {
+   "url": "https://cdn.discordapp.com/emojis/1113579886439833690.gif?size=128",
+   "output": false
+  },
+  {
+   "url": "https://cdn.discordapp.com/emojis/1113579886439833690.gif?size=128&ex=6745d2a1&is=67448121&hm=9f3c",
+   "output": true
+  },
+  {
+   "url": "https://CDN.Discord.com/attachments/1/2/x.webp",
+   "output": true
+  },
+  {
+   "url": "https://other.example/a.gif?ex=6745d2a1&hm=9f3c",
+   "output": true
+  },
+  {
+   "url": "https://other.example/a.gif?ex=67zz&hm=9f3c",
+   "output": false
+  },
+  {
+   "url": "https://other.example/a.gif?EX=6745d2a1&HM=9f3c",
+   "output": true
+  },
+  {
+   "url": "https://bucket.s3.amazonaws.com/a.mp4?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Date=20261124T000000Z&X-Amz-Expires=3600&X-Amz-Signature=abc",
+   "output": true
+  },
+  {
+   "url": "https://bucket.s3.amazonaws.com/a.mp4?X-Amz-Signature=abc",
+   "output": false
+  },
+  {
+   "url": "https://storage.googleapis.com/b/a.gif?X-Goog-Algorithm=GOOG4&X-Goog-Expires=900&X-Goog-Signature=abc",
+   "output": true
+  },
+  {
+   "url": "https://storage.googleapis.com/b/a.gif?GoogleAccessId=x&Expires=1&Signature=y",
+   "output": true
+  },
+  {
+   "url": "https://d111.cloudfront.net/a.mp4?Expires=1732400000&Signature=abcdefgh&Key-Pair-Id=K2",
+   "output": true
+  },
+  {
+   "url": "https://d111.cloudfront.net/a.mp4?Policy=x&Signature=abcdefgh&Key-Pair-Id=K2",
+   "output": true
+  },
+  {
+   "url": "https://acct.blob.core.windows.net/c/a.png?sv=2022-11-02&se=2026-11-25T00%3A00%3A00Z&sig=abc",
+   "output": true
+  },
+  {
+   "url": "https://acct.blob.core.windows.net/c/a.png?se=x&sig=abc",
+   "output": false
+  },
+  {
+   "url": "https://scontent.xx.fbcdn.net/v/a.jpg?oh=00_AbC&oe=6745D2A1",
+   "output": true
+  },
+  {
+   "url": "https://cdn.example/a.mp4?expires=1732400000&signature=0123456789abcdef",
+   "output": true
+  },
+  {
+   "url": "https://cdn.example/a.mp4?exp=6745d2a1&token=0123456789",
+   "output": true
+  },
+  {
+   "url": "https://cdn.example/a.mp4?e=1732400000&s=0123456789abcdef",
+   "output": true
+  },
+  {
+   "url": "https://cdn.example/a.mp4?e=1732400000&s=short",
+   "output": false
+  },
+  {
+   "url": "https://cdn.example/a.mp4?valid_until=1732400000000&hdnts=0123456789",
+   "output": true
+  },
+  {
+   "url": "https://fastly.picsum.photos/id/237/400/300.jpg?hmac=32RuLp2fb9I2fzPP3U",
+   "output": false
+  },
+  {
+   "url": "https://preview.redd.it/abc.gif?width=640&format=mp4&s=0123456789abcdef",
+   "output": false
+  },
+  {
+   "url": "https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif",
+   "output": false
+  },
+  {
+   "url": "https://example.com/a.gif?e=hello&s=0123456789abcdef",
+   "output": false
+  },
+  {
+   "url": "not a url",
+   "output": false
+  },
+  {
+   "url": "",
+   "output": false
+  }
+ ],
+ "page_media": [
+  {
+   "fixture": "media/klipy-page.bin",
+   "url": "https://klipy.com/gifs/livvy-dunne",
+   "output": {
+    "video": {
+     "url": "https://static2.klipy.com/ii/4493325008d34b7bf8cd6813cd5c1619/1d/1b/lDw3Gx0fT8Uf51timeC.mp4",
+     "mime": "video/mp4",
+     "width": 374,
+     "height": 498
+    },
+    "gif": {
+     "url": "https://static2.klipy.com/ii/4493325008d34b7bf8cd6813cd5c1619/1d/1b/H3If9Bb35lxCdqQAOo.gif",
+     "mime": "image/gif",
+     "width": 281,
+     "height": 374
+    }
+   }
+  },
+  {
+   "fixture": "live/tenor-gif.html",
+   "url": "https://tenor.com/view/x-3162456205570563299",
+   "output": {
+    "video": {
+     "url": "https://media.tenor.com/K-NNKd7DXOMAAAPo/morning-morning-coffee.mp4",
+     "mime": "video/mp4",
+     "width": 298,
+     "height": 498
+    },
+    "gif": {
+     "url": "https://media1.tenor.com/m/K-NNKd7DXOMAAAAC/morning-morning-coffee.gif",
+     "mime": "image/gif"
+    }
+   }
+  },
+  {
+   "fixture": "tenor-view.html",
+   "url": "https://tenor.com/view/x-1",
+   "output": {
+    "video": {
+     "url": "https://media.tenor.com/gs59zxSVz8AAAAPo/aww-yeah.mp4",
+     "mime": "video/mp4",
+     "width": 640,
+     "height": 616
+    },
+    "gif": {
+     "url": "https://media1.tenor.com/m/gs59zxSVz8AAAAAC/aww-yeah.gif",
+     "mime": "image/gif"
+    }
+   }
+  },
+  {
+   "fixture": "medal-clip.html",
+   "url": "https://medal.tv/clips/x",
+   "output": {
+    "video": {
+     "url": "https://medal.tv/api/content/nYiYMMGqugp5N9XWt/socialVideoUrl?v=24.15&i=b704a5ac-a9ed-4dba-99f2-084db4a8ef2c",
+     "mime": "video/mp4",
+     "width": 1280,
+     "height": 720
+    }
+   }
+  },
+  {
+   "fixture": "streamable-moo.html",
+   "url": "https://streamable.com/moo",
+   "output": {
+    "video": {
+     "url": "https://api-f.streamable.com/api/v1/videos/moo/mp4",
+     "mime": "video/mp4",
+     "width": 852,
+     "height": 480
+    }
+   }
+  },
+  {
+   "fixture": "imgur-page.html",
+   "url": "https://imgur.com/x",
+   "output": {
+    "video": {
+     "url": "https://i.imgur.com/A61SaA1.gif",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "fixture": "live/wikipedia-cat.html",
+   "url": "https://en.wikipedia.org/wiki/Cat",
+   "output": {}
+  },
+  {
+   "fixture": "bbc-article.html",
+   "url": "https://www.bbc.com/news/x",
+   "output": {}
+  },
+  {
+   "fixture": "live/reddit-post-page.html",
+   "url": "https://www.reddit.com/r/aww/comments/1y332n4/x/",
+   "output": {}
+  }
+ ],
+ "page_media_hand": [
+  {
+   "html": "<meta property=\"og:video\" content=\"https://www.youtube.com/embed/abc\"><meta property=\"og:video:type\" content=\"text/html\">",
+   "url": "https://a.example/page",
+   "output": {}
+  },
+  {
+   "html": "<meta name=\"twitter:player:stream\" content=\"https://cdn.a.example/v.mp4\">",
+   "url": "https://a.example/page",
+   "output": {
+    "video": {
+     "url": "https://cdn.a.example/v.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "html": "<meta name=\"twitter:player:stream\" content=\"https://cdn.a.example/v\"><meta name=\"twitter:player:stream:content_type\" content=\"video/mp4; codecs=avc1\">",
+   "url": "https://a.example/page",
+   "output": {
+    "video": {
+     "url": "https://cdn.a.example/v",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "html": "<script type=\"application/ld+json\">{\"@type\":\"VideoObject\",\"contentUrl\":\"https://cdn.a.example/c.webm\"}</script>",
+   "url": "https://a.example/page",
+   "output": {
+    "video": {
+     "url": "https://cdn.a.example/c.webm",
+     "mime": "video/webm"
+    }
+   }
+  },
+  {
+   "html": "<script type=\"application/ld+json\">[{\"@graph\":[{\"@type\":[\"ImageObject\"],\"contentUrl\":\"https://a.example/x.gif\"}]}]</script>",
+   "url": "https://a.example/page",
+   "output": {
+    "gif": {
+     "url": "https://a.example/x.gif",
+     "mime": "image/gif"
+    }
+   }
+  },
+  {
+   "html": "<meta property=\"og:video\" content=\"http://cdn.a.example/v.mp4\">",
+   "url": "https://a.example/page",
+   "output": {}
+  },
+  {
+   "html": "<meta property=\"og:video\" content=\"/rel/v.mov\"><meta property=\"og:video:width\" content=\"640\"><meta property=\"og:video:height\" content=\"0360\">",
+   "url": "https://a.example/page",
+   "output": {
+    "video": {
+     "url": "https://a.example/rel/v.mov",
+     "mime": "video/quicktime",
+     "width": 640,
+     "height": 360
+    }
+   }
+  },
+  {
+   "html": "<meta property=\"og:video\" content=\"https://a.example/v.mp4\"><meta property=\"og:video:secure_url\" content=\"https://a.example/v.mp4\"><meta property=\"og:video:type\" content=\"video/x-m4v\"><meta property=\"og:video:width\" content=\"1280\"><meta property=\"og:video:height\" content=\"720\">",
+   "url": "https://a.example/page",
+   "output": {
+    "video": {
+     "url": "https://a.example/v.mp4",
+     "mime": "video/mp4",
+     "width": 1280,
+     "height": 720
+    }
+   }
+  },
+  {
+   "html": "<meta property=\"og:video\" content=\"https://a.example/v1.swf\"><meta property=\"og:video:type\" content=\"application/x-shockwave-flash\"><meta property=\"og:video\" content=\"https://a.example/v2.mp4\">",
+   "url": "https://a.example/page",
+   "output": {
+    "video": {
+     "url": "https://a.example/v2.mp4",
+     "mime": "video/mp4"
+    }
+   }
+  },
+  {
+   "html": "<meta property=\"og:image\" content=\"https://a.example/p.jpg\">",
+   "url": "https://a.example/page",
+   "output": {}
+  },
+  {
+   "html": "<meta property=\"og:image\" content=\"https://a.example/p.gif\">",
+   "url": "https://a.example/page",
+   "output": {
+    "gif": {
+     "url": "https://a.example/p.gif",
+     "mime": "image/gif"
+    }
+   }
+  },
+  {
+   "html": "<meta property=\"og:image\" content=\"https://a.example/p.webp\"><meta property=\"og:image:type\" content=\"image/webp\"><meta property=\"og:image\" content=\"https://a.example/p2\"><meta property=\"og:image:type\" content=\"image/gif\"><meta property=\"og:image:width\" content=\"10\"><meta property=\"og:image:height\" content=\"20\">",
+   "url": "https://a.example/page",
+   "output": {
+    "gif": {
+     "url": "https://a.example/p2",
+     "mime": "image/gif",
+     "width": 10,
+     "height": 20
+    }
+   }
+  },
+  {
+   "html": "<meta name=\"twitter:image\" content=\"https://a.example/t.GIF\"><meta name=\"twitter:image:width\" content=\"99999\">",
+   "url": "https://a.example/page",
+   "output": {
+    "gif": {
+     "url": "https://a.example/t.GIF",
+     "mime": "image/gif"
+    }
+   }
+  },
+  {
+   "html": "<meta property=\"og:image:secure_url\" content=\"https://a.example/s.gif\">",
+   "url": "https://a.example/page",
+   "output": {
+    "gif": {
+     "url": "https://a.example/s.gif",
+     "mime": "image/gif"
+    }
+   }
+  }
+ ],
+ "gif_page_hosts": [
+  {
+   "host": "www.tenor.com",
+   "output": true
+  },
+  {
+   "host": "klipy.com",
+   "output": true
+  },
+  {
+   "host": "media.klipy.com",
+   "output": true
+  },
+  {
+   "host": "example.com",
+   "output": false
+  },
+  {
+   "host": "notklipy.com",
+   "output": false
+  },
+  {
+   "host": "gyazo.com",
+   "output": true
+  },
+  {
+   "host": "i.imgur.com",
+   "output": true
+  },
+  {
+   "host": "WWW.GIPHY.COM",
+   "output": true
+  },
+  {
+   "host": "giphy.com.evil.example",
+   "output": false
+  }
+ ],
+ "klipy_pages": [
+  {
+   "url": "https://klipy.com/gifs/livvy-dunne",
+   "output": true
+  },
+  {
+   "url": "https://www.klipy.com/stickers/x",
+   "output": true
+  },
+  {
+   "url": "https://klipy.com/clips/y",
+   "output": true
+  },
+  {
+   "url": "https://klipy.com/memes/z",
+   "output": true
+  },
+  {
+   "url": "https://klipy.com/",
+   "output": false
+  },
+  {
+   "url": "https://static2.klipy.com/a.gif",
+   "output": false
+  },
+  {
+   "url": "http://klipy.com/gifs/x",
+   "output": false
+  },
+  {
+   "url": "https://notklipy.com/gifs/x",
+   "output": false
+  },
+  {
+   "url": "https://klipy.com/gifs",
+   "output": false
+  },
+  {
+   "url": "https://KLIPY.com/Gifs/X",
+   "output": true
+  },
+  {
+   "url": "https://klipy.com/9gifs/x",
+   "output": false
+  }
+ ],
+ "same_site": [
+  {
+   "a": "https://example.com/page",
+   "b": "https://cdn.example.com/a.mp4",
+   "output": true
+  },
+  {
+   "a": "https://www.bbc.co.uk/x",
+   "b": "https://ichef.bbci.co.uk/a.jpg",
+   "output": false
+  },
+  {
+   "a": "https://www.bbc.co.uk/x",
+   "b": "https://media.bbc.co.uk/a.jpg",
+   "output": true
+  },
+  {
+   "a": "https://a.example/",
+   "b": "https://b.example/",
+   "output": false
+  },
+  {
+   "a": "https://a.github.io/",
+   "b": "https://b.github.io/",
+   "output": true
+  },
+  {
+   "a": "https://x.com.au/a",
+   "b": "https://cdn.x.com.au/b",
+   "output": true
+  },
+  {
+   "a": "https://localhost/a",
+   "b": "https://localhost/b",
+   "output": true
+  },
+  {
+   "a": "https://example.com./a",
+   "b": "https://EXAMPLE.com/b",
+   "output": true
+  },
+  {
+   "a": "not a url",
+   "b": "https://a.example/",
+   "output": false
+  },
+  {
+   "a": "https://a.example/",
+   "b": "",
+   "output": false
+  }
+ ],
+ "site_of": [
+  {
+   "host": "www.bbc.co.uk",
+   "output": "bbc.co.uk"
+  },
+  {
+   "host": "a.b.example.com",
+   "output": "example.com"
+  },
+  {
+   "host": "example.com",
+   "output": "example.com"
+  },
+  {
+   "host": "x.com.au",
+   "output": "x.com.au"
+  },
+  {
+   "host": "x.co",
+   "output": "x.co"
+  },
+  {
+   "host": "a.ne.jp",
+   "output": "a.ne.jp"
+  },
+  {
+   "host": "a.b.or.kr",
+   "output": "b.or.kr"
+  },
+  {
+   "host": "localhost",
+   "output": "localhost"
+  },
+  {
+   "host": "A.EXAMPLE.COM.",
+   "output": "example.com"
+  },
+  {
+   "host": "",
+   "output": ""
+  }
+ ]
+}

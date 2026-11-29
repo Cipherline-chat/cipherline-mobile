@@ -1,0 +1,41 @@
+{
+  "ns": {
+    "kind": "dfn3",
+    "guard_margin_db": 8,
+    "guard_min_cut_db": 6,
+    "post_filter": false,
+    "atten_lim_db": 30,
+    "pause_min_prob": 0.0
+  },
+  "apm": {
+    "engine": "sonora",
+    "hpf": true,
+    "agc2": {
+      "enabled": true,
+      "headroom_db": 11.5,
+      "initial_gain_db": 10,
+      "max_gain_db": 45,
+      "max_gain_change_db_per_second": 6,
+      "max_output_noise_level_dbfs": -50,
+      "adaptive": false
+    }
+  },
+  "trim": {
+    "enabled": true,
+    "target_dbfs": -22.0,
+    "min_gain_db": -12,
+    "max_gain_db": 10,
+    "lift_ratio": 0.5,
+    "makeup_db": 0,
+    "initial_db": 0,
+    "rate_up_db_per_s": 30,
+    "rate_down_db_per_s": 150,
+    "min_speech_prob": 0.5,
+    "pre": true,
+    "level_window_s": 0.4,
+    "level_percentile": 0.75,
+    "level_tc_s": 1.2,
+    "step_db": 6.0,
+    "noise_ceiling_dbfs": -60
+  }
+}

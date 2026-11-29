@@ -1,0 +1,75 @@
+[package]
+name = "cl-sync"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "The message engine: sign-in, device keys, pull/decrypt/persist/ack, outbox, realtime"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+cl-crypto = { path = "../cl-crypto" }
+cl-store = { path = "../cl-store" }
+cl-net = { path = "../cl-net" }
+rand_core = { version = "0.6", features = ["getrandom"] }
+cl-near = { path = "../cl-near", default-features = false }
+cl-unfurl = { path = "../cl-unfurl" }
+tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+thiserror = "2"
+zeroize = "1"
+ed25519-dalek = "2"
+aes = "0.8"
+x25519-dalek = "2"
+hkdf = "0.12"
+crc32fast = "1"
+sha2 = "0.10"
+zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
+flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
+quick-xml = "0.42"
+# Desktop EMOJI_RE (utils/emojiText.ts) needs Unicode binary properties.
+regex = { version = "1", default-features = false, features = ["std", "unicode-bool", "unicode-gencat", "unicode-script", "unicode-case", "perf"] }
+# Grapheme clusters for the display-name rule (divider labels; desktop Intl.Segmenter).
+unicode-segmentation = "1"
+# Masked-link safety: hosts compared as the browser parses them (IDNA → punycode), desktop linkSafety.ts.
+url = "2"
+# "You're leaving Cipherline": the registrable domain from the Public Suffix List (ICANN + private sections, compiled in;
+# MIT / Apache-2.0), and punycode decoding of a label for display (idna is already in the tree through `url`).
+psl = "2"
+idna = "1"
+# App themes: forgiving base64url like the browser's atob (share codes).
+base64 = "0.22"
+# Desktop foldForMatch = NFD + strip combining marks.
+unicode-normalization = { version = "0.1", default-features = false, features = ["std"] }
+# Registration + reset password-strength gate (server uses zxcvbn score >= 3).
+# Backup passphrase strength (desktop backupPassphrasePolicy: zxcvbn score >= 3, same as registration).
+zxcvbn = "3"
+
+# Animated avatar / banner / icon crop (desktop animatedCrop): GIF decode + libwebp anim decode/encode.
+gif = { version = "0.14", default-features = false, features = ["std", "color_quant"] }
+webp-animation = { version = "0.10", features = ["static"] }
+# First-frame still of an animated profile picture (notifications): PNG encoder only (already in the lockfile via `image`).
+png = { version = "0.18", default-features = false }
+# Photo send prep (photo_prep.rs): baked EXIF rotation + metadata strip. zune-jpeg decodes (the decoder `image` uses), jpeg-encoder writes 4:2:0 (MIT / Apache-2.0).
+zune-jpeg = { version = "0.5", default-features = false, features = ["std"] }
+jpeg-encoder = { version = "0.6", default-features = false, features = ["std"] }
+
+[features]
+default = []
+# TEST / DEV TOOL ONLY (cl-cli, cargo test): lets the proximity LAN leg accept loopback so two processes on one machine can
+# run a session, and compiles the in-process fake of the server's near routes. Never enabled for android / ios (cl-near
+# refuses at compile time) and by no shipped build.
+near-loopback = ["cl-near/dangerous-loopback", "cl-near/system-interfaces"]
+# TEST BUILDS ONLY: adds a 20-second mute duration so an expiry can be watched live. Off in every shipped build (CL_CARGO_FEATURES is unset).
+short-mute = []
+# DEV ONLY: lets a debug hook feed `take_missed_calls` the route's JSON (docs/handoff/call-ring-routing.md). Never in a shipped build.
+dev-missed-feed = []
+
+[dev-dependencies]
+cl-near = { path = "../cl-near", features = ["dangerous-loopback", "system-interfaces"] }
+tempfile = "3"
+proptest = { version = "1", default-features = false, features = ["std"] }
+# presence-wake tests: a local WebSocket server that records what the engine's gateway sends (same versions as cl-net).
+tokio-tungstenite = { version = "0.30", default-features = false, features = ["connect", "handshake"] }
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "io-util", "test-util"] }

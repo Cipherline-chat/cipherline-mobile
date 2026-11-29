@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Lume (ClTokens.lume): the notification accent. -->
+    <color name="notification">#FF25E0C8</color>
+</resources>

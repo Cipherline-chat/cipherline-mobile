@@ -1,0 +1,60 @@
+{
+  "schema": "cipherline.oracle.kdf.v1",
+  "source": [
+    "apps/desktop/src/utils/localMasterKey.ts:95-112 (deriveUserSubkey — secureLocalStore per-account HKDF)",
+    "apps/desktop/src/utils/crypto.ts:707-723 (deriveBackupKey — PBKDF2, used by both the v1/v2 recovery-backup format AND the v3 container format)",
+    "apps/desktop/electron/e2ee-engine.ts:139-150 (deriveWrapKeyV2 — per-device DM wrap key HKDF; INTERNAL, not exported)"
+  ],
+  "derivations": {
+    "secure_local_store_per_account_subkey": {
+      "status": "FULLY DRIVEN — see cases below.",
+      "recipe": "HKDF-SHA256(ikm=32-byte master key, salt=empty, info=utf8(\"cl-user-vault:\"+userId), length=32) -> non-extractable AES-256-GCM CryptoKey. Memoized per userId (subkeyCache)."
+    },
+    "backup_key_pbkdf2": {
+      "status": "FULLY DRIVEN — see file-crypto.json (local_recovery_backup_v1_legacy, local_recovery_backup_v2_current, reusable_key_chunks cases) for real deriveBackupKey() executions with all 3 parameter sets in production use.",
+      "recipe_v1": "PBKDF2-SHA256(password, salt 16B, 100_000 iterations) -> AES-256-GCM key — LEGACY, read-only in the current codebase",
+      "recipe_v2_and_v3_container": "PBKDF2-SHA512(password, salt 16B, 600_000 iterations) -> AES-256-GCM key — v2 recovery-backup AND the v3 backupContainer.ts use the IDENTICAL recipe, but each with its OWN independently-chosen salt stored in its own header",
+      "note": "deriveBackupKey() also returns a NON-extractable key (extractable:false in the deriveKey call) — file-crypto.json's cases prove correctness via real encrypt/decrypt round-trips (including a wrong-password MUST-FAIL), the same cross-check strategy used above."
+    },
+    "dm_envelope_wrap_key": {
+      "status": "INTERNAL FUNCTION, NOT EXPORTED — deriveWrapKeyV2 is a private function inside e2ee-engine.ts (no `export` keyword), so it cannot be imported and called directly. It is exercised for real on every encryptForDevices()/decryptEnvelope() call (see dm-envelope-v3.json), and dm-envelope-v3.json's \"encrypt-replay-worked-example\" case additionally captures the raw ECDH inputs (ephemeral private key, recipient SPK/OTP private keys) via monkey-patched node:crypto, letting a port recompute this EXACT HKDF call (same Node crypto.hkdfSync stdlib primitive the source uses) against a known answer.",
+      "recipe": "HKDF-SHA256(ikm = ECDH(eph_priv,recipient_spk_pub) [‖ ECDH(eph_priv,recipient_otp_pub) if an OTP was mixed in], salt=\"\", info = eph_pub_bytes(32) ‖ utf8(device_id) ‖ utf8(\"v2\") [‖ BE32(otp_id)], length=32) -> AES-256-GCM wrap key",
+      "salt_is_empty_string_not_omitted": true
+    },
+    "call_keys_are_NOT_derived": {
+      "status": "NOT A KDF — call keys (ClientContent{type:\"call_key\"}) are freshly RANDOM AES-256-GCM keys (generateCallKey() = exportKeyToBase64(generateAesGcmKey())), never derived from any other key material. Distributed once per call via the normal E2EE envelope (see dm-envelope-v3.json's call_key case), not re-derivable from anything else a port would have."
+    }
+  },
+  "cases": [
+    {
+      "name": "secure-local-store-subkey-11111111-1111-4111-8111-111111111111",
+      "function": "deriveUserSubkey (apps/desktop/src/utils/localMasterKey.ts:95-112)",
+      "algorithm": "HKDF-SHA256(ikm=master_key_32B, salt=empty Uint8Array(0), info=utf8(\"cl-user-vault:\"+userId), length=32) -> AES-256-GCM key",
+      "master_key_b64": "BApwITU4JLKPr/9uyw3+p3kwc93W0xjf8f5wITdYpvI=",
+      "user_id": "11111111-1111-4111-8111-111111111111",
+      "info_utf8": "cl-user-vault:11111111-1111-4111-8111-111111111111",
+      "derived_subkey_raw_hex": "26387ab577de6aba56b31108de48f0c10e7d96bf3b062b40b238078bc46dea15",
+      "cross_check_real_vs_independently_derived": {
+        "description": "Encrypted with the REAL non-extractable deriveUserSubkey() output; decrypted with the independently re-derived extractable key above. Only matches if both are byte-identical.",
+        "iv_hex": "816a4fce1f1b6aac54887883",
+        "ciphertext_hex": "b844141d725f65a99ab021b5b237a4624b4c1a34fe8993afc631251f74fabc8e72e247be1e2cdfa14a0b739f25ea352641db58c031b8e3d2ec00be4db540b5ff212e0035",
+        "decrypted_matches_plaintext": true
+      }
+    },
+    {
+      "name": "secure-local-store-subkey-22222222-2222-4222-8222-222222222221",
+      "function": "deriveUserSubkey (apps/desktop/src/utils/localMasterKey.ts:95-112)",
+      "algorithm": "HKDF-SHA256(ikm=master_key_32B, salt=empty Uint8Array(0), info=utf8(\"cl-user-vault:\"+userId), length=32) -> AES-256-GCM key",
+      "master_key_b64": "BApwITU4JLKPr/9uyw3+p3kwc93W0xjf8f5wITdYpvI=",
+      "user_id": "22222222-2222-4222-8222-222222222221",
+      "info_utf8": "cl-user-vault:22222222-2222-4222-8222-222222222221",
+      "derived_subkey_raw_hex": "f142880c7dc304f93c7f5454bde1518a6efefa5e84f7fe3dd010260e971b54d5",
+      "cross_check_real_vs_independently_derived": {
+        "description": "Encrypted with the REAL non-extractable deriveUserSubkey() output; decrypted with the independently re-derived extractable key above. Only matches if both are byte-identical.",
+        "iv_hex": "6f32a94761e73fab4567cf94",
+        "ciphertext_hex": "71d2be382dbc9628708d5776c804525435ed7f2e6824e6cb393c3d6bfad98ef3763202bc1a74cdac6fe5bd3a7b1e56be4268f3702504a04e2162a6ad1d941ffd1f7f00d7",
+        "decrypted_matches_plaintext": true
+      }
+    }
+  ]
+}

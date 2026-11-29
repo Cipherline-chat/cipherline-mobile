@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- Calls (LiveKit). -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_CAMERA" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
+    <!-- The own-device history transfer keeps running while the app is in the background (near/TransferService.kt). -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Lets the approve-device / send-history sheets hide other apps' overlay windows while they are open (Android 12+, L-11). -->
+    <uses-permission android:name="android.permission.HIDE_OVERLAY_WINDOWS" />
+    <!-- lane annotation: show viewers' laser strokes over your own screen while you share it (desktop: the sharer overlay). Optional. -->
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+    <application android:networkSecurityConfig="@xml/${nscName}"
+        android:label="${appLabel}"
+        android:icon="@mipmap/ic_launcher"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:allowBackup="false"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:taskAffinity=""
+        android:theme="@style/Theme.Cipherline">
+        <!-- adjustResize: Compose's imePadding() places the composer above the keyboard; the default
+             (pan) ALSO slid the whole window up, leaving a keyboard-high gap under the composer. -->
+        <!-- configChanges (usability U8; fontScale|uiMode usability2: a font-size change reset every page and sheet): rotating, folding/resizing or attaching a keyboard used to
+             recreate the activity, and every page, sheet and half-typed state held in `remember`
+             (the open chat, its info page, the message sheet) was dropped back to Home. Compose
+             relayouts for these changes by itself. -->
+        <!-- taskAffinity="" (L-11): no other app's activity can be slipped into this app's task (StrandHogg-style task hijack). -->
+        <activity android:name=".MainActivity" android:exported="true" android:launchMode="singleTop" android:taskAffinity="" android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|fontScale|uiMode"
+            android:supportsPictureInPicture="true" android:resizeableActivity="true"
+            android:enableOnBackInvokedCallback="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Invite + referral deep links: https://cipherline.chat/invite/<code> and /ref/<code> (App Links; verified once the website
+                 serves /.well-known/assetlinks.json — until then Android offers it in the chooser) and
+                 cipherline://invite/<code> (desktop's scheme). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="cipherline.chat" android:pathPrefix="/invite/" />
+                <!-- Referral links (desktop signupAttribution): carried to the sign-up form. -->
+                <data android:scheme="https" android:host="cipherline.chat" android:pathPrefix="/ref/" />
+                <!-- App themes: https://cipherline.chat/theme#clth1.… (the theme is the fragment, never sent to a server). -->
+                <data android:scheme="https" android:host="cipherline.chat" android:path="/theme" />
+                <data android:scheme="https" android:host="cipherline.chat" android:path="/theme/" />
+            </intent-filter>
+            <!-- www.cipherline.chat serves the same pages (same website backend); its own filter, so a www verification problem can never
+                 take the apex host's verification down with it (before Android 12 a filter verifies all-or-nothing). -->
+            <intent-filter android:autoVerify="true">
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="https" android:host="www.cipherline.chat" android:pathPrefix="/invite/" />
+                <data android:scheme="https" android:host="www.cipherline.chat" android:pathPrefix="/ref/" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="cipherline" android:host="invite" />
+                <data android:scheme="cipherline" android:host="ref" />
+                <!-- App themes: cipherline://theme#clth1.… (desktop's deep link). -->
+                <data android:scheme="cipherline" android:host="theme" />
+                <!-- The website's landing pages' fallback button ("Open Cipherline" = cipherline://open): just brings the app up. -->
+                <data android:scheme="cipherline" android:host="open" />
+            </intent-filter>
+            <!-- share-redo: Sharing Shortcuts (Direct Share) are declared on the launcher activity. -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+        <!-- share-redo: share INTO Cipherline (files, photos, videos, text, links) from any app. Its own activity and task over the app you
+             share from (translucent), so sending never takes over the app's navigation and finishing returns to that app.
+             taskAffinity="" (L-11) like MainActivity; excluded from Recents (it is a moment, not a place). -->
+        <activity android:name=".share.ShareActivity" android:exported="true" android:taskAffinity="" android:excludeFromRecents="true"
+            android:theme="@style/Theme.Cipherline.Share" android:windowSoftInputMode="adjustResize" android:launchMode="standard"
+            android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|density|fontScale|uiMode"
+            android:enableOnBackInvokedCallback="true" android:label="Cipherline">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+        <!-- Notification / shortcut / Answer taps land here (NOT exported, L-2): it turns their extras into in-process state and opens the
+             exported MainActivity with a plain intent, so MainActivity honours no privileged extras from outside. -->
+        <activity android:name=".core.NotificationTrampoline" android:exported="false" android:taskAffinity="" android:excludeFromRecents="true"
+            android:noHistory="true" android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+        <!-- FCM wake-ups (data-only; see core/Push.kt). -->
+        <service android:name=".core.PushService" android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
+        <service android:name=".near.TransferService" android:exported="false" android:foregroundServiceType="dataSync|shortService" />
+        <service android:name=".calls.CallService" android:exported="false" android:foregroundServiceType="microphone|camera|shortService" android:stopWithTask="false" />
+        <receiver android:name=".calls.CallActionReceiver" android:exported="false" />
+        <receiver android:name=".calls.ScreenShareReceiver" android:exported="false" />
+        <receiver android:name=".calls.PipActionReceiver" android:exported="false">
+            <intent-filter><action android:name="chat.cipherline.nativeapp.PIP_ACTION" /></intent-filter>
+        </receiver>
+        <receiver android:name=".core.MarkReadReceiver" android:exported="false" />
+        <receiver android:name=".core.MuteReceiver" android:exported="false" />
+        <receiver android:name=".core.ReplyReceiver" android:exported="false" />
+        <!-- The one push Android draws itself (the fixed-text sign-in approval). -->
+        <meta-data android:name="com.google.firebase.messaging.default_notification_icon" android:resource="@drawable/ic_notification" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_color" android:resource="@color/notification" />
+        <meta-data android:name="com.google.firebase.messaging.default_notification_channel_id" android:value="system" />
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/file_paths" />
+        </provider>
+    </application>
+</manifest>

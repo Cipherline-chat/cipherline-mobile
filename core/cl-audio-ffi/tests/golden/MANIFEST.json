@@ -1,0 +1,49 @@
+{
+  "wasm_sha256": "9e679cbd9a8bf21b557a27220808c81356ae811a90ac21bd370762998206977a",
+  "wasm_bytes": 3915183,
+  "block": 480,
+  "input_samples": 192000,
+  "configs": {
+    "light_auto_assume": {
+      "noise": 1,
+      "auto": 1,
+      "gain": 0,
+      "assume": 1,
+      "delay_samples": 480,
+      "sha256": "c79630d68344300250e0138feb5ae73f001e9f92d362da64a7f519b571e675cd"
+    },
+    "light_auto_real_detector": {
+      "noise": 1,
+      "auto": 1,
+      "gain": 0,
+      "assume": 0,
+      "delay_samples": 480,
+      "sha256": "3da3976a4ec47d4860a6879bbced03ac133f902b9f21215d11577ae0bff88fd1"
+    },
+    "off_manual_plus6": {
+      "noise": 0,
+      "auto": 0,
+      "gain": 6,
+      "assume": 1,
+      "delay_samples": 0,
+      "sha256": "29d4db3b298a2710abe7e8e7bd05aba43b1086b6781d982d4e7e1c7e566922dc"
+    },
+    "light_auto_gate_m50": {
+      "noise": 1,
+      "auto": 1,
+      "gain": 0,
+      "assume": 1,
+      "gate": -50,
+      "delay_samples": 480,
+      "sha256": "aba2f41f8a7aead1ad322c8144eb01bc9663fbf601747a42df4fb6ce2aff43f6"
+    },
+    "strong_auto_assume": {
+      "noise": 2,
+      "auto": 1,
+      "gain": 0,
+      "assume": 1,
+      "delay_samples": 3072,
+      "sha256": "9e5195a80b2699f094f06a854b8876801fb16b6da7cb325eee4f83acd9434f40"
+    }
+  }
+}

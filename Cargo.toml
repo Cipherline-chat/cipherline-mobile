@@ -1,0 +1,78 @@
+[workspace]
+resolver = "2"
+members = ["core/cl-crypto", "core/cl-audio", "core/cl-audio-ffi", "core/cl-ffi", "core/cl-store", "core/cl-net", "core/cl-sync", "core/cl-near", "core/cl-unfurl", "tools/cl-cli"]
+
+[workspace.package]
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+opt-level = 3
+# Integer overflow is a hard error in shipped builds, not a silent wrap (audit A18 / I-07 / L-11): a wrapped size or offset taken from
+# a peer's file must stop the operation, never become a short read or a loop that does not end. See docs/security/overflow-checks.md
+# for the measured cost on the hot crypto paths.
+overflow-checks = true
+
+# ...except inside the vetted RustCrypto / dalek primitives, which use explicit wrapping arithmetic where they mean it and are the hot loops of
+# every send, receive and backup. Measured (docs/security/overflow-checks.md): checks ON everywhere made AES-GCM 4 MiB seal +75 %, X25519 +38 %,
+# Ed25519 sign +21 %; this opt-out brings them back to the baseline. OUR code (parsers, framing, sizes taken from peers) keeps the checks.
+[profile.release.package.aes]
+overflow-checks = false
+[profile.release.package.aes-gcm]
+overflow-checks = false
+[profile.release.package.ghash]
+overflow-checks = false
+[profile.release.package.polyval]
+overflow-checks = false
+[profile.release.package.ctr]
+overflow-checks = false
+[profile.release.package.cipher]
+overflow-checks = false
+[profile.release.package.sha2]
+overflow-checks = false
+[profile.release.package.hmac]
+overflow-checks = false
+[profile.release.package.pbkdf2]
+overflow-checks = false
+[profile.release.package.curve25519-dalek]
+overflow-checks = false
+[profile.release.package.x25519-dalek]
+overflow-checks = false
+[profile.release.package.ed25519-dalek]
+overflow-checks = false
+[profile.release.package.aead]
+overflow-checks = false
+[profile.release.package.universal-hash]
+overflow-checks = false
+[profile.release.package.generic-array]
+overflow-checks = false
+[profile.release.package.inout]
+overflow-checks = false
+[profile.release.package.crypto-common]
+overflow-checks = false
+[profile.release.package.block-buffer]
+overflow-checks = false
+[profile.release.package.digest]
+overflow-checks = false
+[profile.release.package.cpufeatures]
+overflow-checks = false
+[profile.release.package.opaque-debug]
+overflow-checks = false
+[profile.release.package.hkdf]
+overflow-checks = false
+
+# Dependencies (PBKDF2 600k rounds, AES, SHA) are optimised even in test/dev builds: the backup
+# container derives a key per open, and an unoptimised pbkdf2 takes tens of seconds per call.
+[profile.dev.package."*"]
+opt-level = 2
+
+# The call-audio engine (vendored desktop crate) runs neural noise suppression in its tests; unoptimised it takes
+# hours under `cargo test --workspace`. Optimise it in dev/test builds like the dependencies above.
+[profile.dev.package.cl-audio]
+opt-level = 3
+
+[profile.dev.package.cl-audio-ffi]
+opt-level = 3

@@ -1,0 +1,59 @@
+{
+ "generated_by": "tools/qr-rig (desktop apps/desktop/src/utils/linkQr.ts, staging 105af76b == main 76dbcc7)",
+ "links": [
+  {
+   "link_id": "tckFKl2LUqNBWSPHHv-xyQ",
+   "ek_pub_b64": "XfIk15R+vSGeQSLMIEWpCs6RFxk80oHGHHdysFTwx0g=",
+   "text": "cipherline://link/1?i=tckFKl2LUqNBWSPHHv-xyQ&k=XfIk15R-vSGeQSLMIEWpCs6RFxk80oHGHHdysFTwx0g"
+  },
+  {
+   "link_id": "S4Q5eXcPVvMQGji923-ogw",
+   "ek_pub_b64": "2ZInzaSm5+d3PaDG5y5qoII2u1BYGzNgzRXIgO1oq1g=",
+   "text": "cipherline://link/1?i=S4Q5eXcPVvMQGji923-ogw&k=2ZInzaSm5-d3PaDG5y5qoII2u1BYGzNgzRXIgO1oq1g"
+  },
+  {
+   "link_id": "OHoNrKvFtCsV_thdZeK-Bw",
+   "ek_pub_b64": "pH3IzGmLeoZ0HXFLhWo+bDTDDCbXRaLBfdGjEtRa4VE=",
+   "text": "cipherline://link/1?i=OHoNrKvFtCsV_thdZeK-Bw&k=pH3IzGmLeoZ0HXFLhWo-bDTDDCbXRaLBfdGjEtRa4VE"
+  },
+  {
+   "link_id": "nsMhUvFxuMAWRXYytZvtbQ",
+   "ek_pub_b64": "eMtR45XhmsCh2PZ499/sAALVVZ1kD8F7n7NaKbMXHW0=",
+   "text": "cipherline://link/1?i=nsMhUvFxuMAWRXYytZvtbQ&k=eMtR45XhmsCh2PZ499_sAALVVZ1kD8F7n7NaKbMXHW0"
+  },
+  {
+   "link_id": "p7S4NQHpNqFjkzmrYN5pPg",
+   "ek_pub_b64": "g8xdlK2BL1jiR1I1bQ2kM0Xw4+PR9q65idOZk/MNrSY=",
+   "text": "cipherline://link/1?i=p7S4NQHpNqFjkzmrYN5pPg&k=g8xdlK2BL1jiR1I1bQ2kM0Xw4-PR9q65idOZk_MNrSY"
+  },
+  {
+   "link_id": "7TKWz7zads4SFV83TyOF1g",
+   "ek_pub_b64": "iT58FxNRYlYL+Ns8bTfj4rG32fyCBEiPelsJjdmiySc=",
+   "text": "cipherline://link/1?i=7TKWz7zads4SFV83TyOF1g&k=iT58FxNRYlYL-Ns8bTfj4rG32fyCBEiPelsJjdmiySc"
+  }
+ ],
+ "invites": [
+  {
+   "invite_id": "x_3qukZbL97KEGrUL8WwoQ",
+   "text": "cipherline://invite/1?i=x_3qukZbL97KEGrUL8WwoQ"
+  },
+  {
+   "invite_id": "RGGHWUBVYxKSkLtKR2_q2w",
+   "text": "cipherline://invite/1?i=RGGHWUBVYxKSkLtKR2_q2w"
+  },
+  {
+   "invite_id": "gjbhfilAOSJWf6kgNKgAmw",
+   "text": "cipherline://invite/1?i=gjbhfilAOSJWf6kgNKgAmw"
+  }
+ ],
+ "hostile": [
+  {
+   "why": "server-injected second k= (QR-4): desktop builder percent-encodes it, so the id is not a valid 22-char id",
+   "text": "cipherline://link/1?i=AAAAAAAAAAAAAAAAAAAAAA%26k%3DAS53BA9oJ3MkbYVagkhdg5ZhVlEw1nT3Qgzy0dRQlVo%3D&k=hliZxSVYC_YRdO61IQLB_96WW_eGRrb3d5hVh6ZieAM"
+  },
+  {
+   "why": "short id",
+   "text": "cipherline://link/1?i=short&k=rHFw2Rq1Oz1MTnQU5KfLlHUItx_dR4IGQh9c9zkFvno"
+  }
+ ]
+}

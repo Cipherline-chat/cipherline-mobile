@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DEV-STACK BUILDS ONLY (not compiled into CL_ENV=prod): cleartext to the emulator's host alias,
+     for LiveKit signalling to the dev box (CallRoom.connect). -->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">10.0.2.2</domain>
+    </domain-config>
+</network-security-config>

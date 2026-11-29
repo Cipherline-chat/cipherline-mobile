@@ -1,0 +1,40 @@
+# Startup baseline profile (speed-pass), hand-written with wildcards: AGP merges this into assets/dexopt/baseline.prof and ART
+# AOT-compiles these methods at install / first idle, so the first frames do not run in the interpreter.
+# Generated profiles (macrobenchmark) would be tighter; there is no macrobenchmark module here, so this covers the launch path broadly.
+HSPLchat/cipherline/nativeapp/MainActivity;->**(**)**
+HSPLchat/cipherline/nativeapp/design/**;->**(**)**
+HSPLchat/cipherline/nativeapp/core/**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/HomeScreenKt;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/ConversationsKt;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/ThreadScreenKt;->**(**)**
+# scroll-perf: the chat list's own row code (these were not covered, so the first scroll through a chat ran them in the interpreter / JIT on a phone):
+HSPLchat/cipherline/nativeapp/ui/ThreadScreenKt**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/AttachmentsKt**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/EmbedsKt**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/FormattedTextKt**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/FeedKt**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/FeedItem**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/RowFacts**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/RowWarm**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/RowReuse**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/MessagePage**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/ChatSegmentCache**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/MediaMemory**;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/ChatRowsKt;->**(**)**
+HSPLchat/cipherline/nativeapp/ui/ScreenLock**;->**(**)**
+HSPLuniffi/cl_ffi/**;->**(**)**
+Lchat/cipherline/nativeapp/MainActivity;
+Lchat/cipherline/nativeapp/design/**;
+Lchat/cipherline/nativeapp/core/**;
+Luniffi/cl_ffi/**;
+Lchat/cipherline/nativeapp/ui/ThreadScreenKt**;
+Lchat/cipherline/nativeapp/ui/AttachmentsKt**;
+Lchat/cipherline/nativeapp/ui/FeedKt**;
+Lchat/cipherline/nativeapp/ui/FormattedTextKt**;
+Lchat/cipherline/nativeapp/ui/RowFacts**;
+# nav-android: every screen a person navigates to (Settings and its panes, Servers / channel panels, profiles, pickers, sheets,
+# viewers, search), not just Home and the thread. Without these the first open of each screen after a cold start runs its
+# composition in the interpreter / JIT (the first open of Settings, the emoji picker, a channel, Servers did measurably more UI-thread
+# work on the farm emulator: docs/handoff/nav-android.md). Covers ui/ and its auth / onboarding subpackages.
+HSPLchat/cipherline/nativeapp/ui/**;->**(**)**
+Lchat/cipherline/nativeapp/ui/**;

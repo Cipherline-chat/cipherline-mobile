@@ -1,0 +1,16 @@
+# Hardware AES + carry-less multiply on 64-bit ARM (every iPhone and modern Android phone).
+# aes 0.8 and polyval 0.6 only compile their ARMv8 backends behind these cfgs; without them
+# AES-GCM runs in software (measured 2026-11-10: ~11 ms per MiB on the iOS simulator).
+# Both crates still detect the CPU feature at runtime before using it.
+[target.aarch64-apple-ios]
+rustflags = ["--cfg", "aes_armv8", "--cfg", "polyval_armv8"]
+[target.aarch64-apple-ios-sim]
+rustflags = ["--cfg", "aes_armv8", "--cfg", "polyval_armv8"]
+[target.aarch64-apple-darwin]
+rustflags = ["--cfg", "aes_armv8", "--cfg", "polyval_armv8"]
+# Google Play requires every native library in an app targeting Android 15+ to support 16 KB memory pages (mandatory since 2025-11-01).
+# NDK r27 (the one scripts/build-android.sh uses) links with 4 KB segment alignment by default, so ask the linker for 16 KB explicitly.
+[target.aarch64-linux-android]
+rustflags = ["--cfg", "aes_armv8", "--cfg", "polyval_armv8", "-C", "link-arg=-Wl,-z,max-page-size=16384"]
+[target.x86_64-linux-android]
+rustflags = ["-C", "link-arg=-Wl,-z,max-page-size=16384"]

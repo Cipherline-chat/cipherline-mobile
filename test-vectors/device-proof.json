@@ -1,0 +1,99 @@
+{
+  "schema": "cipherline.oracle.device-proof.v1",
+  "source": [
+    "apps/api/src/devices/identity-proof.util.ts:19-108 (registerProofMessage, verifyRegisterProof, REGISTER_PROOF_WINDOW_S=300)",
+    "apps/desktop/electron/signal-identity.ts:255-260 (signIdentityMessage — client-side signer)",
+    "apps/desktop/electron/main.ts:1493-1511 (ipcMain crypto:device-register-proof — builds the message + calls signIdentityMessage; this exact 1-line message-format is inlined there, not re-exported, so this oracle calls registerProofMessage() from identity-proof.util.ts instead, which IS exported and is a byte-for-byte match — confirmed by eye: both are the literal template `cipherline-device-register:v1:${userId}:${identityPub}:${proofTs}`)"
+  ],
+  "message_format": "cipherline-device-register:v1:<userId>:<identity_key_pub_b64>:<proofTs>  (colon-joined UTF-8, proofTs = decimal integer seconds, no padding)",
+  "signing": "Ed25519 PureEdDSA: crypto.sign(null, Buffer.from(msg,\"utf8\"), identityPrivateKey) — the `null` means no separate pre-hash (Ed25519 hashes internally).",
+  "all_cases_are": "encrypt-replay AND decrypt-only: the message/signature can be reproduced exactly by any Ed25519-signing implementation given the same inputs, and verifyRegisterProof() is executed for real against every one so a port can also just decrypt-replay (feed the same message_hex + signature_b64 to their own Ed25519 verify).",
+  "cases": [
+    {
+      "name": "normal",
+      "description": "Straightforward valid proof: UUID userId, real identity key, current timestamp.",
+      "inputs": {
+        "userId": "11111111-1111-4111-8111-111111111111",
+        "identityKeyB64": "jKEYdNiW01uniG931/BonhCd17tgwTQvOUjssHhCv48=",
+        "proofTs": 1780000000
+      },
+      "message_utf8": "cipherline-device-register:v1:11111111-1111-4111-8111-111111111111:jKEYdNiW01uniG931/BonhCd17tgwTQvOUjssHhCv48=:1780000000",
+      "message_hex": "6369706865726c696e652d6465766963652d72656769737465723a76313a31313131313131312d313131312d343131312d383131312d3131313131313131313131313a6a4b4559644e69573031756e69473933312f426f6e68436431377467775451764f556a73734868437634383d3a31373830303030303030",
+      "message_byte_length": 122,
+      "signature_b64": "CYqTAgbLZB6AvpOMnueExNXeeMtCzGX2I5giYlVHmvFboE5sPNeLptdjtODgRNPTUEQNXB+xnnFLZ0YmCmZbAQ==",
+      "signature_byte_length": 64,
+      "verify": {
+        "function": "verifyRegisterProof (apps/api/src/devices/identity-proof.util.ts:51-80)",
+        "nowSec": 1780000000,
+        "expected_valid": true,
+        "actual_valid": true
+      }
+    },
+    {
+      "name": "unicode-fields",
+      "description": "userId containing multi-byte UTF-8 characters (accented Latin, combining marks, CJK, emoji). Never happens in production (userId is always a UUID) but proves the message MUST be UTF-8-byte-encoded before signing/hashing — a port using e.g. UTF-16 or Latin-1 string bytes would sign/verify the WRONG bytes and silently diverge from the server on any non-ASCII input.",
+      "inputs": {
+        "userId": "usér-üñíçødé-测试-🎉-id",
+        "identityKeyB64": "jKEYdNiW01uniG931/BonhCd17tgwTQvOUjssHhCv48=",
+        "proofTs": 1780000100
+      },
+      "message_utf8": "cipherline-device-register:v1:usér-üñíçødé-测试-🎉-id:jKEYdNiW01uniG931/BonhCd17tgwTQvOUjssHhCv48=:1780000100",
+      "message_hex": "6369706865726c696e652d6465766963652d72656769737465723a76313a7573c3a9722dc3bcc3b1c3adc3a7c3b864c3a92de6b58be8af952df09f8e892d69643a6a4b4559644e69573031756e69473933312f426f6e68436431377467775451764f556a73734868437634383d3a31373830303030313030",
+      "message_byte_length": 120,
+      "message_char_length": 107,
+      "note": "message_byte_length > message_char_length proves multi-byte chars are present and byte-encoding is load-bearing.",
+      "signature_b64": "E6F7lWQqoNmr41UIB+7/SNGap++q/irJGOyfKrXibodXh53uHiiJqxMPMkptXH95ZTASb/GLLkr7uHXfeWmEBA==",
+      "verify": {
+        "function": "verifyRegisterProof",
+        "nowSec": 1780000100,
+        "expected_valid": true,
+        "actual_valid": true
+      }
+    },
+    {
+      "name": "boundary-lengths",
+      "description": "Edge conditions verifyRegisterProof explicitly guards: the ±300s freshness window, the exact-64-byte signature length, and the exact-32-byte identity key length.",
+      "inputs": {
+        "userId": "11111111-1111-4111-8111-111111111111",
+        "identityKeyB64": "jKEYdNiW01uniG931/BonhCd17tgwTQvOUjssHhCv48=",
+        "proofTs": 1780000200
+      },
+      "message_utf8": "cipherline-device-register:v1:11111111-1111-4111-8111-111111111111:jKEYdNiW01uniG931/BonhCd17tgwTQvOUjssHhCv48=:1780000200",
+      "message_hex": "6369706865726c696e652d6465766963652d72656769737465723a76313a31313131313131312d313131312d343131312d383131312d3131313131313131313131313a6a4b4559644e69573031756e69473933312f426f6e68436431377467775451764f556a73734868437634383d3a31373830303030323030",
+      "signature_b64": "xdneV0QUrANmC0zpT8sCMRGq0CoIpwO2vvaAJMz1KEnohWsyFuch110nAFCCa64TLcH9skGbkzOt8vw44wZPBA==",
+      "subcases": [
+        {
+          "name": "timestamp-exactly-at-window-boundary",
+          "nowSec": 1780000500,
+          "window_s": 300,
+          "expected_valid": true,
+          "actual_valid": true
+        },
+        {
+          "name": "timestamp-one-second-past-window",
+          "nowSec": 1780000501,
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "name": "signature-63-bytes-truncated",
+          "signature_byte_length": 63,
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "name": "signature-65-bytes-padded",
+          "signature_byte_length": 65,
+          "expected_valid": false,
+          "actual_valid": false
+        },
+        {
+          "name": "identity-key-31-bytes-short",
+          "identity_key_byte_length": 31,
+          "expected_valid": false,
+          "actual_valid": false
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "schema": "cipherline.oracle.channel-sender-key.v1",
+  "source": [
+    "apps/desktop/electron/channel-keys.ts:103-222 (setChannelKey, rotateChannelKey, getChannelKey, getLatestEpoch)",
+    "apps/desktop/electron/e2ee-engine.ts:606-677 (encryptChannelMessage, decryptChannelMessage)",
+    "apps/api/src/servers/dto/channel-key-handshake.dto.ts (SubmitKeyHandshakeDto, KeyHandshakeEnvelopeDto)",
+    "apps/api/src/servers/dto/server.dto.ts:468-488 (PostChannelMessageDto)"
+  ],
+  "parties": {
+    "creator_device_id": "99999999-9999-4999-8999-999999999991",
+    "creator_identity_pub_b64": "FWB1frOHNmExvLeZK5pEIbTYOLF43zkMZN+koX0GJ1k=",
+    "member_a_device_id": "99999999-9999-4999-8999-999999999992",
+    "member_a_identity_pub_b64": "MxuX4nbnUxFge7YlNFLf2avyM4PQXX0thMGmYr8C2Uc=",
+    "member_b_device_id": "99999999-9999-4999-8999-999999999993",
+    "member_b_identity_pub_b64": "Zci+tc6jRfHCK4BDUkCrxsWTBKhh4iKu+CYr/Z+Vjds="
+  },
+  "key_handshake_note": "The channel_key ClientContent object (channel_id, epoch, key_b64, rotates_at, rotation_reason) is encrypted with the EXACT SAME encryptForDevices()/decryptEnvelope() primitive as a DM (see dm-envelope-v3.json for that format) — it is NOT a separate wire format.",
+  "channel_message_note": "Sender-Key messages use NO per-recipient wrapping: one shared AES-256-GCM key per (channel_id, epoch), Ed25519-signed by the DEVICE identity key over the raw ciphertext bytes (not a transcript hash). Verify-then-decrypt order (opposite of the DM envelope, which decrypts then verifies).",
+  "cases": [
+    {
+      "name": "epoch-1-create-and-message",
+      "description": "Channel creation: rotateChannelKey() mints epoch 1, the key is distributed to 2 members via per-device ECIES handshake envelopes (same primitive as a DM), then one Sender-Key message is encrypted and decrypted by both members.",
+      "key_generation": {
+        "function": "rotateChannelKey (apps/desktop/electron/channel-keys.ts:199-222)",
+        "epoch": 1,
+        "key_b64": "KjydH/peI7bOUsSxGJG45tT+2KjlDmWkTsFkUO9y0zI=",
+        "rotates_at": "2026-09-14T16:39:58.692Z"
+      },
+      "key_handshake": {
+        "channelKeyContent": {
+          "type": "channel_key",
+          "channel_id": "55555555-5555-4555-8555-555555555555",
+          "epoch": 1,
+          "key_b64": "KjydH/peI7bOUsSxGJG45tT+2KjlDmWkTsFkUO9y0zI=",
+          "rotates_at": "2026-09-14T16:39:58.692Z",
+          "rotation_reason": "create"
+        },
+        "wrapResult": {
+          "envelope_b64": "eyJ2IjozLCJlcGgiOiJzVlZjV2JYVll5Rmk2M2I1N04wQXBkcTV3T1oxb2xnMWJ6emcrRElNeG5RPSIsInJlY2lwaWVudHMiOnsiOTk5OTk5OTktOTk5OS00OTk5LTg5OTktOTk5OTk5OTk5OTkyIjp7IndyYXAiOiJJenNiQWFGV3VWZ1dERHN4Z1JQRWlCT0RIbGtWM2MyOGZrM3hzd01sUzRMYTZkVithSlh0bGxKckdtdlZvMjljMDJJQ3NQV05qMVJvMUxreCIsIm90cF9pZCI6MX0sIjk5OTk5OTk5LTk5OTktNDk5OS04OTk5LTk5OTk5OTk5OTk5MyI6eyJ3cmFwIjoieTZyekh0UmVaZ3pjYVhmeVJCZHUzUzJQVElxT0NST3BoMEpCRWZic1dtZ2UwUHF4VjBWNDZaZTA4eUFwbnJWbGlWUmxBWmZBWkxMeWx2QkUiLCJvdHBfaWQiOjJ9fSwiaXYiOiIyMFNqbU5xYk5VMGVGMDViIiwiY3QiOiJ1OFQ1TEdkOU9lTko4NHM4NmkxWitSQlRpUHQ2ZUw1SHl4U3FaQ1FYR1JGaEtMajZWTmJiajJlK0FsaUszd0J5RDJUVEM3SVk3ZTg5K3pCRlNFb0JBckdsZVFzb3FzNy85RTRpbk54aWcrbklLWXNtM3ZRdHhDY2d5MW1sK1k1em9aSWJaY0R3cEszdFk0MUQvQUh3OEdGYjhEb0kwdVcvZmhOR05GM1hjWUtXNVlLalk5YjdDTnVsMk1DOTMralFPUU9BVGV4bE5Lc1RNMlgvVXVTV1llMzFRbWVpQWttY3BOQWdPa25wUFpYZHQ5YVNoWmVUcW4vOVN1aU1Vdjc2ekE3dXZSL1pTUW0waDhnbnZxZFB2MnFTazJJWVBlUUZMUHhoaTd1VjhOTzJ0cUcydlZlWTVhd29KY2NPTjBEa2RSQW1kMUU3Z2hWOEJ5NFR1ZXlEOEV1RXd6Y2pKak1lY052dE5xOUVDVlhEczJxZG1XQWV5dW1JcldxczZFRjIrOUlpWTNuSTBTbExtUkowRmhiY1R3Y3B2OWxMN3hDOUwwSzU5TEMzMk1zbUZ4MkxqQWFKYk9oU2JHSDVGQnJjMXhjWm4rYTQ0aFdUcUVKRHdPaHJOeFc2U1BQRzR3Ry9iUUp3OXdXVUoyVUh0QT09Iiwic2lnIjoiOWY5SzZqaVFWT2xjaWFqN08wRUhVTUZOazlYTUh0bjlPaU5jMnhRL1NlbDBoYjhZbE1uVWdLRDNwWVBHSkk3SFJTVzYzODhUY3V4YjVXL3JGUTErQkE9PSJ9",
+          "wrapped_device_ids": [
+            "99999999-9999-4999-8999-999999999992",
+            "99999999-9999-4999-8999-999999999993"
+          ]
+        },
+        "submitKeyHandshakeDto": {
+          "recipient_user_id": "22222222-2222-4222-8222-222222222221",
+          "channel_id": "55555555-5555-4555-8555-555555555555",
+          "epoch": 1,
+          "envelopes": [
+            {
+              "device_id": "99999999-9999-4999-8999-999999999992",
+              "ciphertext_b64": "eyJ2IjozLCJlcGgiOiJzVlZjV2JYVll5Rmk2M2I1N04wQXBkcTV3T1oxb2xnMWJ6emcrRElNeG5RPSIsInJlY2lwaWVudHMiOnsiOTk5OTk5OTktOTk5OS00OTk5LTg5OTktOTk5OTk5OTk5OTkyIjp7IndyYXAiOiJJenNiQWFGV3VWZ1dERHN4Z1JQRWlCT0RIbGtWM2MyOGZrM3hzd01sUzRMYTZkVithSlh0bGxKckdtdlZvMjljMDJJQ3NQV05qMVJvMUxreCIsIm90cF9pZCI6MX0sIjk5OTk5OTk5LTk5OTktNDk5OS04OTk5LTk5OTk5OTk5OTk5MyI6eyJ3cmFwIjoieTZyekh0UmVaZ3pjYVhmeVJCZHUzUzJQVElxT0NST3BoMEpCRWZic1dtZ2UwUHF4VjBWNDZaZTA4eUFwbnJWbGlWUmxBWmZBWkxMeWx2QkUiLCJvdHBfaWQiOjJ9fSwiaXYiOiIyMFNqbU5xYk5VMGVGMDViIiwiY3QiOiJ1OFQ1TEdkOU9lTko4NHM4NmkxWitSQlRpUHQ2ZUw1SHl4U3FaQ1FYR1JGaEtMajZWTmJiajJlK0FsaUszd0J5RDJUVEM3SVk3ZTg5K3pCRlNFb0JBckdsZVFzb3FzNy85RTRpbk54aWcrbklLWXNtM3ZRdHhDY2d5MW1sK1k1em9aSWJaY0R3cEszdFk0MUQvQUh3OEdGYjhEb0kwdVcvZmhOR05GM1hjWUtXNVlLalk5YjdDTnVsMk1DOTMralFPUU9BVGV4bE5Lc1RNMlgvVXVTV1llMzFRbWVpQWttY3BOQWdPa25wUFpYZHQ5YVNoWmVUcW4vOVN1aU1Vdjc2ekE3dXZSL1pTUW0waDhnbnZxZFB2MnFTazJJWVBlUUZMUHhoaTd1VjhOTzJ0cUcydlZlWTVhd29KY2NPTjBEa2RSQW1kMUU3Z2hWOEJ5NFR1ZXlEOEV1RXd6Y2pKak1lY052dE5xOUVDVlhEczJxZG1XQWV5dW1JcldxczZFRjIrOUlpWTNuSTBTbExtUkowRmhiY1R3Y3B2OWxMN3hDOUwwSzU5TEMzMk1zbUZ4MkxqQWFKYk9oU2JHSDVGQnJjMXhjWm4rYTQ0aFdUcUVKRHdPaHJOeFc2U1BQRzR3Ry9iUUp3OXdXVUoyVUh0QT09Iiwic2lnIjoiOWY5SzZqaVFWT2xjaWFqN08wRUhVTUZOazlYTUh0bjlPaU5jMnhRL1NlbDBoYjhZbE1uVWdLRDNwWVBHSkk3SFJTVzYzODhUY3V4YjVXL3JGUTErQkE9PSJ9"
+            },
+            {
+              "device_id": "99999999-9999-4999-8999-999999999993",
+              "ciphertext_b64": "eyJ2IjozLCJlcGgiOiJzVlZjV2JYVll5Rmk2M2I1N04wQXBkcTV3T1oxb2xnMWJ6emcrRElNeG5RPSIsInJlY2lwaWVudHMiOnsiOTk5OTk5OTktOTk5OS00OTk5LTg5OTktOTk5OTk5OTk5OTkyIjp7IndyYXAiOiJJenNiQWFGV3VWZ1dERHN4Z1JQRWlCT0RIbGtWM2MyOGZrM3hzd01sUzRMYTZkVithSlh0bGxKckdtdlZvMjljMDJJQ3NQV05qMVJvMUxreCIsIm90cF9pZCI6MX0sIjk5OTk5OTk5LTk5OTktNDk5OS04OTk5LTk5OTk5OTk5OTk5MyI6eyJ3cmFwIjoieTZyekh0UmVaZ3pjYVhmeVJCZHUzUzJQVElxT0NST3BoMEpCRWZic1dtZ2UwUHF4VjBWNDZaZTA4eUFwbnJWbGlWUmxBWmZBWkxMeWx2QkUiLCJvdHBfaWQiOjJ9fSwiaXYiOiIyMFNqbU5xYk5VMGVGMDViIiwiY3QiOiJ1OFQ1TEdkOU9lTko4NHM4NmkxWitSQlRpUHQ2ZUw1SHl4U3FaQ1FYR1JGaEtMajZWTmJiajJlK0FsaUszd0J5RDJUVEM3SVk3ZTg5K3pCRlNFb0JBckdsZVFzb3FzNy85RTRpbk54aWcrbklLWXNtM3ZRdHhDY2d5MW1sK1k1em9aSWJaY0R3cEszdFk0MUQvQUh3OEdGYjhEb0kwdVcvZmhOR05GM1hjWUtXNVlLalk5YjdDTnVsMk1DOTMralFPUU9BVGV4bE5Lc1RNMlgvVXVTV1llMzFRbWVpQWttY3BOQWdPa25wUFpYZHQ5YVNoWmVUcW4vOVN1aU1Vdjc2ekE3dXZSL1pTUW0waDhnbnZxZFB2MnFTazJJWVBlUUZMUHhoaTd1VjhOTzJ0cUcydlZlWTVhd29KY2NPTjBEa2RSQW1kMUU3Z2hWOEJ5NFR1ZXlEOEV1RXd6Y2pKak1lY052dE5xOUVDVlhEczJxZG1XQWV5dW1JcldxczZFRjIrOUlpWTNuSTBTbExtUkowRmhiY1R3Y3B2OWxMN3hDOUwwSzU5TEMzMk1zbUZ4MkxqQWFKYk9oU2JHSDVGQnJjMXhjWm4rYTQ0aFdUcUVKRHdPaHJOeFc2U1BQRzR3Ry9iUUp3OXdXVUoyVUh0QT09Iiwic2lnIjoiOWY5SzZqaVFWT2xjaWFqN08wRUhVTUZOazlYTUh0bjlPaU5jMnhRL1NlbDBoYjhZbE1uVWdLRDNwWVBHSkk3SFJTVzYzODhUY3V4YjVXL3JGUTErQkE9PSJ9"
+            }
+          ]
+        },
+        "installs": [
+          {
+            "label": "member_a",
+            "device_id": "99999999-9999-4999-8999-999999999992",
+            "decrypted_content": {
+              "type": "channel_key",
+              "channel_id": "55555555-5555-4555-8555-555555555555",
+              "epoch": 1,
+              "key_b64": "KjydH/peI7bOUsSxGJG45tT+2KjlDmWkTsFkUO9y0zI=",
+              "rotates_at": "2026-09-14T16:39:58.692Z",
+              "rotation_reason": "create"
+            },
+            "install_result": "stored"
+          },
+          {
+            "label": "member_b",
+            "device_id": "99999999-9999-4999-8999-999999999993",
+            "decrypted_content": {
+              "type": "channel_key",
+              "channel_id": "55555555-5555-4555-8555-555555555555",
+              "epoch": 1,
+              "key_b64": "KjydH/peI7bOUsSxGJG45tT+2KjlDmWkTsFkUO9y0zI=",
+              "rotates_at": "2026-09-14T16:39:58.692Z",
+              "rotation_reason": "create"
+            },
+            "install_result": "stored"
+          }
+        ]
+      },
+      "channel_message": {
+        "wire": {
+          "epoch": 1,
+          "nonce_b64": "0ddkMfARp2pS8G/9",
+          "ciphertext_b64": "Zus9Ino4fx863Q+51PQ6ZSId/DClAir1O1nHXySFJxH0mUTUa81UVOBp5rG3GAdgAnDJWsKxLu7wb7k4Vvbgr8pCm2SgVMFZXreOc1e7X82DQ2Fjf7CS",
+          "signature_b64": "m8Ja4I9TBUJCUPr8adE0Vh4TtmDn044qFdxKFD8UA6Q4mj9NIa4OLBa0M/Z0qcDFwWBfN9BpZpaZTH1APhbmCQ=="
+        },
+        "post_channel_message_dto": {
+          "sender_device_id": "99999999-9999-4999-8999-999999999991",
+          "epoch": 1,
+          "nonce_b64": "0ddkMfARp2pS8G/9",
+          "ciphertext_b64": "Zus9Ino4fx863Q+51PQ6ZSId/DClAir1O1nHXySFJxH0mUTUa81UVOBp5rG3GAdgAnDJWsKxLu7wb7k4Vvbgr8pCm2SgVMFZXreOc1e7X82DQ2Fjf7CS",
+          "signature_b64": "m8Ja4I9TBUJCUPr8adE0Vh4TtmDn044qFdxKFD8UA6Q4mj9NIa4OLBa0M/Z0qcDFwWBfN9BpZpaZTH1APhbmCQ=="
+        },
+        "plaintext_content": {
+          "type": "text",
+          "text": "Hello channel!",
+          "client_msg_id": "chan-msg-0001"
+        }
+      },
+      "decrypts": [
+        {
+          "decrypting_device": "member_a",
+          "plaintext": "{\"type\":\"text\",\"text\":\"Hello channel!\",\"client_msg_id\":\"chan-msg-0001\"}",
+          "matches": true
+        },
+        {
+          "decrypting_device": "member_b",
+          "plaintext": "{\"type\":\"text\",\"text\":\"Hello channel!\",\"client_msg_id\":\"chan-msg-0001\"}",
+          "matches": true
+        }
+      ],
+      "all_decrypts_match": true
+    },
+    {
+      "name": "epoch-2-rotation",
+      "description": "Key rotation: rotateChannelKey() called again mints epoch 2 (currentEpoch+1). A NEW message uses the new key; the OLD epoch-1 message from the previous case is STILL decryptable by both members (old keys retained, not discarded on rotation).",
+      "key_generation": {
+        "epoch": 2,
+        "key_b64": "KW66aMzVr8/59Ux9WV1Wfe7q+F/1FuzFgbaUjs1xtwI=",
+        "rotates_at": "2026-09-14T16:39:58.925Z",
+        "is_increment_of_previous": true
+      },
+      "key_handshake": {
+        "channelKeyContent": {
+          "type": "channel_key",
+          "channel_id": "55555555-5555-4555-8555-555555555555",
+          "epoch": 2,
+          "key_b64": "KW66aMzVr8/59Ux9WV1Wfe7q+F/1FuzFgbaUjs1xtwI=",
+          "rotates_at": "2026-09-14T16:39:58.925Z",
+          "rotation_reason": "periodic"
+        },
+        "wrapResult": {
+          "envelope_b64": "eyJ2IjozLCJlcGgiOiJLaUVSOEpML3Q2NHpmVk5MRFF5MTcwZi9xMFJ4NHE1bVIxTElBZnNicUJJPSIsInJlY2lwaWVudHMiOnsiOTk5OTk5OTktOTk5OS00OTk5LTg5OTktOTk5OTk5OTk5OTkyIjp7IndyYXAiOiJXVUE1ZVR0dHJjYnBFNHFNclNrT21ydExndlJ2MXlIRENnd1o2R1RyUnBvc04vM0ZtZ3JpaWhPbXZZYnBwM2JsbW9rWWNUZTlvckpKMTJ4TiIsIm90cF9pZCI6M30sIjk5OTk5OTk5LTk5OTktNDk5OS04OTk5LTk5OTk5OTk5OTk5MyI6eyJ3cmFwIjoiNmFLVWJESmRzM2Nqdjk1NllhejJ0NnB1UE5iNzdVNThBSmsrVjV6dmZoczlOMWI4Wk1SK1kvYlZad2tseWZDN0NhWElvVW1GYkVaVDJrRG0iLCJvdHBfaWQiOjR9fSwiaXYiOiJUbnJIbWM3bmhJR3F2MG81IiwiY3QiOiI0anRCTE5iUlJwTFBMSmhnWkxNYkRwTTlNNDErcDlCbFdqK2NCcjF1NHpZbkhCMnd1bFR4elluYk5YUWRsME9wWHNJYmcxT1cwenFFM0hPVDZJV1krVUxHUWJzRXBFSlVJMXNLckZXWjFIRXVreUF0RThQb2hHN05QdFJkOWQzYmU3R1BkVVRCRjE0RUFQTVVpWnBuTnI5cUFTbUhHVmVRQXpWVlNXYm9LU00zMGJpaTRzMlptOFluQ29weGVmK29uNVFUeTU3eGszVGd5N294M3lncktyd09PRXB4ZjlSOFpjWkxiVFEvaFd0eUtSTkp0TFgxbDIvK2o1Wi90VHNQdnRnTng0NHAzT2hoSk9KTi8zSzBjaGMrNkN4bGhwQzg4Z1ZQYW1wT1ZndVVETVRMN08zTFF4dmJLa3JLK1lJdDVxTGl1VVhzRk5WZmxjOUpRY0wvMW9kNUhxdlRjTWcwejZmTS8ydW9ENnNuQUZDbFdDaHpvWFpOVVZpV21qUEl3UEkvSWU4NUo4dmtKek9EbE9QcFpSNWUrcmVjN3ViUVZSZmE3ck9xVFpsK29haFFaM29nSTlleHozaGZBYVBOYVNDby9va0FUclZ0SlhsY2tVand5K3BtL01MaTR5cjRnbGhVUDBBcHBZUkZUVE9CIiwic2lnIjoia3h5enEzNmpQY2RNUGphSTVjZTBhbVRDWnpwNnQ5VEgzUDFUQWRSSUxSSWtWa3FaQ1VnRktxWUhVU0lBN0d5STVLeEpUK2I4MGhjRCt0eUQvWXphQWc9PSJ9",
+          "wrapped_device_ids": [
+            "99999999-9999-4999-8999-999999999992",
+            "99999999-9999-4999-8999-999999999993"
+          ]
+        },
+        "submitKeyHandshakeDto": {
+          "recipient_user_id": "22222222-2222-4222-8222-222222222221",
+          "channel_id": "55555555-5555-4555-8555-555555555555",
+          "epoch": 2,
+          "envelopes": [
+            {
+              "device_id": "99999999-9999-4999-8999-999999999992",
+              "ciphertext_b64": "eyJ2IjozLCJlcGgiOiJLaUVSOEpML3Q2NHpmVk5MRFF5MTcwZi9xMFJ4NHE1bVIxTElBZnNicUJJPSIsInJlY2lwaWVudHMiOnsiOTk5OTk5OTktOTk5OS00OTk5LTg5OTktOTk5OTk5OTk5OTkyIjp7IndyYXAiOiJXVUE1ZVR0dHJjYnBFNHFNclNrT21ydExndlJ2MXlIRENnd1o2R1RyUnBvc04vM0ZtZ3JpaWhPbXZZYnBwM2JsbW9rWWNUZTlvckpKMTJ4TiIsIm90cF9pZCI6M30sIjk5OTk5OTk5LTk5OTktNDk5OS04OTk5LTk5OTk5OTk5OTk5MyI6eyJ3cmFwIjoiNmFLVWJESmRzM2Nqdjk1NllhejJ0NnB1UE5iNzdVNThBSmsrVjV6dmZoczlOMWI4Wk1SK1kvYlZad2tseWZDN0NhWElvVW1GYkVaVDJrRG0iLCJvdHBfaWQiOjR9fSwiaXYiOiJUbnJIbWM3bmhJR3F2MG81IiwiY3QiOiI0anRCTE5iUlJwTFBMSmhnWkxNYkRwTTlNNDErcDlCbFdqK2NCcjF1NHpZbkhCMnd1bFR4elluYk5YUWRsME9wWHNJYmcxT1cwenFFM0hPVDZJV1krVUxHUWJzRXBFSlVJMXNLckZXWjFIRXVreUF0RThQb2hHN05QdFJkOWQzYmU3R1BkVVRCRjE0RUFQTVVpWnBuTnI5cUFTbUhHVmVRQXpWVlNXYm9LU00zMGJpaTRzMlptOFluQ29weGVmK29uNVFUeTU3eGszVGd5N294M3lncktyd09PRXB4ZjlSOFpjWkxiVFEvaFd0eUtSTkp0TFgxbDIvK2o1Wi90VHNQdnRnTng0NHAzT2hoSk9KTi8zSzBjaGMrNkN4bGhwQzg4Z1ZQYW1wT1ZndVVETVRMN08zTFF4dmJLa3JLK1lJdDVxTGl1VVhzRk5WZmxjOUpRY0wvMW9kNUhxdlRjTWcwejZmTS8ydW9ENnNuQUZDbFdDaHpvWFpOVVZpV21qUEl3UEkvSWU4NUo4dmtKek9EbE9QcFpSNWUrcmVjN3ViUVZSZmE3ck9xVFpsK29haFFaM29nSTlleHozaGZBYVBOYVNDby9va0FUclZ0SlhsY2tVand5K3BtL01MaTR5cjRnbGhVUDBBcHBZUkZUVE9CIiwic2lnIjoia3h5enEzNmpQY2RNUGphSTVjZTBhbVRDWnpwNnQ5VEgzUDFUQWRSSUxSSWtWa3FaQ1VnRktxWUhVU0lBN0d5STVLeEpUK2I4MGhjRCt0eUQvWXphQWc9PSJ9"
+            },
+            {
+              "device_id": "99999999-9999-4999-8999-999999999993",
+              "ciphertext_b64": "eyJ2IjozLCJlcGgiOiJLaUVSOEpML3Q2NHpmVk5MRFF5MTcwZi9xMFJ4NHE1bVIxTElBZnNicUJJPSIsInJlY2lwaWVudHMiOnsiOTk5OTk5OTktOTk5OS00OTk5LTg5OTktOTk5OTk5OTk5OTkyIjp7IndyYXAiOiJXVUE1ZVR0dHJjYnBFNHFNclNrT21ydExndlJ2MXlIRENnd1o2R1RyUnBvc04vM0ZtZ3JpaWhPbXZZYnBwM2JsbW9rWWNUZTlvckpKMTJ4TiIsIm90cF9pZCI6M30sIjk5OTk5OTk5LTk5OTktNDk5OS04OTk5LTk5OTk5OTk5OTk5MyI6eyJ3cmFwIjoiNmFLVWJESmRzM2Nqdjk1NllhejJ0NnB1UE5iNzdVNThBSmsrVjV6dmZoczlOMWI4Wk1SK1kvYlZad2tseWZDN0NhWElvVW1GYkVaVDJrRG0iLCJvdHBfaWQiOjR9fSwiaXYiOiJUbnJIbWM3bmhJR3F2MG81IiwiY3QiOiI0anRCTE5iUlJwTFBMSmhnWkxNYkRwTTlNNDErcDlCbFdqK2NCcjF1NHpZbkhCMnd1bFR4elluYk5YUWRsME9wWHNJYmcxT1cwenFFM0hPVDZJV1krVUxHUWJzRXBFSlVJMXNLckZXWjFIRXVreUF0RThQb2hHN05QdFJkOWQzYmU3R1BkVVRCRjE0RUFQTVVpWnBuTnI5cUFTbUhHVmVRQXpWVlNXYm9LU00zMGJpaTRzMlptOFluQ29weGVmK29uNVFUeTU3eGszVGd5N294M3lncktyd09PRXB4ZjlSOFpjWkxiVFEvaFd0eUtSTkp0TFgxbDIvK2o1Wi90VHNQdnRnTng0NHAzT2hoSk9KTi8zSzBjaGMrNkN4bGhwQzg4Z1ZQYW1wT1ZndVVETVRMN08zTFF4dmJLa3JLK1lJdDVxTGl1VVhzRk5WZmxjOUpRY0wvMW9kNUhxdlRjTWcwejZmTS8ydW9ENnNuQUZDbFdDaHpvWFpOVVZpV21qUEl3UEkvSWU4NUo4dmtKek9EbE9QcFpSNWUrcmVjN3ViUVZSZmE3ck9xVFpsK29haFFaM29nSTlleHozaGZBYVBOYVNDby9va0FUclZ0SlhsY2tVand5K3BtL01MaTR5cjRnbGhVUDBBcHBZUkZUVE9CIiwic2lnIjoia3h5enEzNmpQY2RNUGphSTVjZTBhbVRDWnpwNnQ5VEgzUDFUQWRSSUxSSWtWa3FaQ1VnRktxWUhVU0lBN0d5STVLeEpUK2I4MGhjRCt0eUQvWXphQWc9PSJ9"
+            }
+          ]
+        },
+        "installs": [
+          {
+            "label": "member_a",
+            "device_id": "99999999-9999-4999-8999-999999999992",
+            "decrypted_content": {
+              "type": "channel_key",
+              "channel_id": "55555555-5555-4555-8555-555555555555",
+              "epoch": 2,
+              "key_b64": "KW66aMzVr8/59Ux9WV1Wfe7q+F/1FuzFgbaUjs1xtwI=",
+              "rotates_at": "2026-09-14T16:39:58.925Z",
+              "rotation_reason": "periodic"
+            },
+            "install_result": "stored"
+          },
+          {
+            "label": "member_b",
+            "device_id": "99999999-9999-4999-8999-999999999993",
+            "decrypted_content": {
+              "type": "channel_key",
+              "channel_id": "55555555-5555-4555-8555-555555555555",
+              "epoch": 2,
+              "key_b64": "KW66aMzVr8/59Ux9WV1Wfe7q+F/1FuzFgbaUjs1xtwI=",
+              "rotates_at": "2026-09-14T16:39:58.925Z",
+              "rotation_reason": "periodic"
+            },
+            "install_result": "stored"
+          }
+        ]
+      },
+      "channel_message": {
+        "wire": {
+          "epoch": 2,
+          "nonce_b64": "K/gM46tQozJcQOeI",
+          "ciphertext_b64": "UU8KeebqmYbln2V91wJ8JUfw59MCDwyZ+746Gx5uoM+3b4GqHUwK6l3kPd+kVl2SnSO90clF7QL7BZrhGHSNYX9r9GbERfiFtbeoBJg/fuTt6Oa3EEo8Z5GCDOpTeQ==",
+          "signature_b64": "vMy6eFiT3a/DyjD+LBMOSe4z35UHF2Po68I4EYUtU/fsli2Uwcb+oT2U9CihDp28R5vkN0dSj5650fB3Czt1AA=="
+        },
+        "plaintext_content": {
+          "type": "text",
+          "text": "Post-rotation message",
+          "client_msg_id": "chan-msg-0002"
+        }
+      },
+      "decrypts_new_epoch": [
+        {
+          "decrypting_device": "member_a",
+          "plaintext": "{\"type\":\"text\",\"text\":\"Post-rotation message\",\"client_msg_id\":\"chan-msg-0002\"}",
+          "matches": true
+        },
+        {
+          "decrypting_device": "member_b",
+          "plaintext": "{\"type\":\"text\",\"text\":\"Post-rotation message\",\"client_msg_id\":\"chan-msg-0002\"}",
+          "matches": true
+        }
+      ],
+      "decrypts_old_epoch_still_works": [
+        {
+          "decrypting_device": "member_a",
+          "plaintext": "{\"type\":\"text\",\"text\":\"Hello channel!\",\"client_msg_id\":\"chan-msg-0001\"}",
+          "matches": true
+        },
+        {
+          "decrypting_device": "member_b",
+          "plaintext": "{\"type\":\"text\",\"text\":\"Hello channel!\",\"client_msg_id\":\"chan-msg-0001\"}",
+          "matches": true
+        }
+      ],
+      "all_match": true
+    },
+    {
+      "name": "wrong-sender-identity-MUST-FAIL",
+      "description": "decryptChannelMessage() verifies the Ed25519 signature BEFORE decrypting (opposite order from DM envelopes — no sealed-sender step here). Supplying the wrong sender_identity_pub_b64 must fail signature verification.",
+      "inputs": {
+        "epoch": 1,
+        "nonce_b64": "0ddkMfARp2pS8G/9",
+        "ciphertext_b64": "Zus9Ino4fx863Q+51PQ6ZSId/DClAir1O1nHXySFJxH0mUTUa81UVOBp5rG3GAdgAnDJWsKxLu7wb7k4Vvbgr8pCm2SgVMFZXreOc1e7X82DQ2Fjf7CS",
+        "signature_b64": "m8Ja4I9TBUJCUPr8adE0Vh4TtmDn044qFdxKFD8UA6Q4mj9NIa4OLBa0M/Z0qcDFwWBfN9BpZpaZTH1APhbmCQ==",
+        "sender_identity_pub_b64_used": "MxuX4nbnUxFge7YlNFLf2avyM4PQXX0thMGmYr8C2Uc=",
+        "correct_sender_identity_pub_b64": "FWB1frOHNmExvLeZK5pEIbTYOLF43zkMZN+koX0GJ1k="
+      },
+      "expected_to_throw": true,
+      "actual_error": "[E2EE] Channel message signature verification failed (channel=55555555-5555-4555-8555-555555555555 epoch=1)"
+    },
+    {
+      "name": "tampered-channel-ciphertext-MUST-FAIL",
+      "description": "One byte flipped in ciphertext_b64. Since the signature covers the RAW ciphertext bytes directly (no transcript hash), this is caught by signature verification, not AES-GCM auth.",
+      "original_ciphertext_b64": "Zus9Ino4fx863Q+51PQ6ZSId/DClAir1O1nHXySFJxH0mUTUa81UVOBp5rG3GAdgAnDJWsKxLu7wb7k4Vvbgr8pCm2SgVMFZXreOc1e7X82DQ2Fjf7CS",
+      "tampered_ciphertext_b64": "mes9Ino4fx863Q+51PQ6ZSId/DClAir1O1nHXySFJxH0mUTUa81UVOBp5rG3GAdgAnDJWsKxLu7wb7k4Vvbgr8pCm2SgVMFZXreOc1e7X82DQ2Fjf7CS",
+      "expected_to_throw": true,
+      "actual_error": "[E2EE] Channel message signature verification failed (channel=55555555-5555-4555-8555-555555555555 epoch=1)"
+    }
+  ]
+}

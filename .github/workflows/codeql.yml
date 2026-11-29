@@ -1,10 +1,8 @@
 name: CodeQL
 
-# Static analysis (SAST) with GitHub CodeQL. Today this repo holds no app source, so the only thing to analyse is the
-# workflow files themselves (script injection, unsafe triggers, over-broad permissions). When the mobile source is
-# published, add `javascript-typescript` (TypeScript / React Native) to the matrix below, with `build-mode: none`.
-# Android (java-kotlin) and iOS (swift) native code would need a full platform build on the runner and is not worth it
-# for an Expo app whose native projects are generated.
+# Static analysis (SAST) with GitHub CodeQL: the workflow files (actions), the Rust core (rust), the Android app (java-kotlin)
+# and the iOS app (swift). All use `build-mode: none` (no compile on the runner, so no signing, no Firebase file needed).
+# Note: swift with build-mode none is analysed on a macOS runner; see the `runs-on` expression below.
 #
 # Triggers: every push to main, every pull request into main (so "Analyze (actions)" can be a required status check in
 # the "Protect main" ruleset: do not add path filters here, or a PR that skips the workflow could never merge), and a
@@ -26,7 +24,7 @@ permissions:
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
-    runs-on: ubuntu-24.04
+    runs-on: ${{ matrix.language == 'swift' && 'macos-15' || 'ubuntu-24.04' }}
     timeout-minutes: 30
     permissions:
       contents: read
@@ -34,7 +32,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        language: [actions]
+        language: [actions, rust, java-kotlin, swift]
     steps:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

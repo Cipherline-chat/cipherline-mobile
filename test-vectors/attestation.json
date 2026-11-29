@@ -1,0 +1,136 @@
+{
+  "schema": "cipherline.oracle.attestation.v1",
+  "source": [
+    "apps/api/src/common/attestation.util.ts (verifyAttestation, parseAttestSecrets, ATTEST_WINDOW_S=300)",
+    "apps/desktop/electron/main.ts:1468-1489 (client-side signer, inlined in the attest:sign IPC handler — NOT exported as a standalone function; see the code comment above for exactly what was executed)"
+  ],
+  "token_format": "base64( \"<unixSeconds>:<hex HMAC-SHA256(secret, unixSecondsAsDecimalString)>\" )",
+  "header_name": "X-Cipherline-Attest (HTTP header) / attest= (WS query param)",
+  "parse_attest_secrets_examples": [
+    {
+      "raw": "a,b,c",
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "actual": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "raw": " a , b ,, c ",
+      "expected": [
+        "a",
+        "b",
+        "c"
+      ],
+      "actual": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "raw": null,
+      "expected": [],
+      "actual": []
+    }
+  ],
+  "cases": [
+    {
+      "name": "pair-1",
+      "inputs": {
+        "secret": "attest-secret-rotation-slot-1",
+        "unixSecs": 1780000000
+      },
+      "token_b64": "MTc4MDAwMDAwMDpjZDNiMTQ2MjFhZGQxNTU2MDU5ZjZiZDM4NmNiNmVmZDc5ZjI2NzkzZDkyMDIzNmZmNzE3M2MwZDVmY2QwZGM5",
+      "token_decoded_utf8": "1780000000:cd3b14621add1556059f6bd386cb6efd79f26793d920236ff7173c0d5fcd0dc9",
+      "verify": {
+        "function": "verifyAttestation (apps/api/src/common/attestation.util.ts:28-55)",
+        "secrets_list": [
+          "attest-secret-rotation-slot-1",
+          "an-unrelated-secret-also-accepted"
+        ],
+        "nowMs": 1780000000000,
+        "expected_valid": true,
+        "actual_valid": true
+      }
+    },
+    {
+      "name": "pair-2",
+      "inputs": {
+        "secret": "attest-secret-rotation-slot-2-different",
+        "unixSecs": 1780050000
+      },
+      "token_b64": "MTc4MDA1MDAwMDpkZGZiYTAyMTM3YjM1NTdmYWUyZDE3MmNkMjZhNjAyODBlNjJjZjNlMTNjMWU4YjBlMzQ5MzZhNzdlZjkzNTg5",
+      "token_decoded_utf8": "1780050000:ddfba02137b3557fae2d172cd26a60280e62cf3e13c1e8b0e34936a77ef93589",
+      "verify": {
+        "function": "verifyAttestation (apps/api/src/common/attestation.util.ts:28-55)",
+        "secrets_list": [
+          "attest-secret-rotation-slot-2-different",
+          "an-unrelated-secret-also-accepted"
+        ],
+        "nowMs": 1780050000000,
+        "expected_valid": true,
+        "actual_valid": true
+      }
+    },
+    {
+      "name": "pair-3",
+      "inputs": {
+        "secret": "a-third-secret-with-unicode-🔑",
+        "unixSecs": 1780100000
+      },
+      "token_b64": "MTc4MDEwMDAwMDo0YjBjNDdlMDU3OGE3N2IzNTczMmI4YmUxYThhY2NhNjVhODZjNGQ3ZTMwZTUwZTM4NDYyOGJiZDcyNjE2YTNm",
+      "token_decoded_utf8": "1780100000:4b0c47e0578a77b35732b8be1a8acca65a86c4d7e30e50e384628bbd72616a3f",
+      "verify": {
+        "function": "verifyAttestation (apps/api/src/common/attestation.util.ts:28-55)",
+        "secrets_list": [
+          "a-third-secret-with-unicode-🔑",
+          "an-unrelated-secret-also-accepted"
+        ],
+        "nowMs": 1780100000000,
+        "expected_valid": true,
+        "actual_valid": true
+      }
+    }
+  ],
+  "failure_cases": [
+    {
+      "name": "expired-past-window",
+      "description": "Verifying 301s after issuance (window is 300s) must fail.",
+      "token_b64": "MTc4MDAwMDAwMDpjZDNiMTQ2MjFhZGQxNTU2MDU5ZjZiZDM4NmNiNmVmZDc5ZjI2NzkzZDkyMDIzNmZmNzE3M2MwZDVmY2QwZGM5",
+      "nowMs": 1780000301000,
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "name": "wrong-secret",
+      "token_b64": "MTc4MDAwMDAwMDpjZDNiMTQ2MjFhZGQxNTU2MDU5ZjZiZDM4NmNiNmVmZDc5ZjI2NzkzZDkyMDIzNmZmNzE3M2MwZDVmY2QwZGM5",
+      "nowMs": 1780000000000,
+      "secrets_tried": [
+        "a-completely-different-secret"
+      ],
+      "expected_valid": false,
+      "actual_valid": false
+    },
+    {
+      "name": "empty-secrets-list-means-attestation-disabled",
+      "description": "verifyAttestation() returns true when the secrets list is empty — this is the DEV DEFAULT (CLIENT_ATTEST_SECRETS unset), not a bypass bug.",
+      "token_b64": "anything-or-even-garbage",
+      "secrets_tried": [],
+      "expected_valid": true,
+      "actual_valid": true
+    },
+    {
+      "name": "malformed-token-not-base64-colon-format",
+      "token_b64": "not-a-valid-token-at-all!!!",
+      "expected_valid": false,
+      "actual_valid": false
+    }
+  ],
+  "all_failure_cases_match_expectation": true
+}

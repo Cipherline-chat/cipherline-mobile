@@ -1,0 +1,19 @@
+[package]
+name = "cl-audio-ffi"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+publish.workspace = true
+description = "Plain C ABI (+ Android JNI shims) around cl-audio for the real-time capture hook; never goes through UniFFI"
+
+[lib]
+# rlib only: cl-ffi (the one cdylib/staticlib the apps link) depends on this and re-exports the symbols,
+# so there is a single Rust runtime per app binary.
+crate-type = ["rlib"]
+name = "cl_audio_ffi"
+
+[dependencies]
+cl-audio = { path = "../cl-audio" }
+rubato = "0.14" # MIT; the same resampler cl-audio uses (hooks that run at 16 / 32 kHz)
+
+[dev-dependencies]

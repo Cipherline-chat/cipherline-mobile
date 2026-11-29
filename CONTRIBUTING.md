@@ -1,8 +1,7 @@
 # Contributing to Cipherline Mobile
 
-Thanks for your interest. The mobile app is in **closed beta on Android and iPhone**, and its source
-isn't published in this repo yet (see the [README](README.md)). So for now there's no code
-here to change, but you can still help.
+Thanks for your interest. This repository holds the source of the native iPhone and Android apps and
+their shared Rust core (see the [README](README.md)).
 
 ## Security issues: not here
 
@@ -10,19 +9,15 @@ If you've found a vulnerability in the app or the Cipherline service, **don't op
 issue.** Report it privately to [security@cipherline.chat](mailto:security@cipherline.chat).
 See [SECURITY.md](SECURITY.md).
 
-## What you can do today
+## Bugs and features
 
-- **Beta testers:** report bugs with the bug report template. Include the app version, your
-  phone model and Android or iOS version, and the steps that cause it. Please don't include message
-  content, keys, tokens or other people's usernames.
-- **Everyone:** suggest features with the feature request template.
-- **Want to read the crypto?** The desktop client, which uses the same cryptography, is
-  published at [cipherline-desktop](https://github.com/Cipherline-chat/cipherline-desktop).
-  Its [CONTRIBUTING.md](https://github.com/Cipherline-chat/cipherline-desktop/blob/main/CONTRIBUTING.md)
-  explains how code contributions work there.
-
-When the mobile source lands here, this file will gain build instructions and how pull
-requests are handled.
+- **Bugs:** use the bug report template. Include the app version, your phone model and Android or iOS
+  version, and the steps that cause it. Please don't include message content, keys, tokens or other
+  people's usernames.
+- **Features:** use the feature request template.
+- **Code:** open an issue first for anything non-trivial. Build instructions are in the README. Run
+  `cargo test --workspace --locked` for core changes. Keep cryptographic changes byte-compatible with the
+  vectors in `test-vectors/`; never hand-edit those files.
 
 ## License of contributions
 

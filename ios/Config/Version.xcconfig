@@ -1,0 +1,9 @@
+// App version for ALL targets (app, share, broadcast). Override without touching the repo:
+//   * one build:   xcodebuild ... MARKETING_VERSION=0.1.0 CURRENT_PROJECT_VERSION=42
+//   * your machine: create ios/Config/Version.local.xcconfig (git-ignored) with the same two lines.
+// TestFlight (bundle chat.cipherline.app): highest uploaded so far = 0.2.0 (2610080345). Build numbers are YYMMDDHHMM timestamps; run scripts/ios-set-build.sh before archiving.
+MARKETING_VERSION = 0.2.0
+CURRENT_PROJECT_VERSION = 2611160000
+// Fallback commit stamp; scripts/ios-set-build.sh overrides it in Version.local.xcconfig.
+CL_GIT_SHA = dev
+#include? "Version.local.xcconfig"

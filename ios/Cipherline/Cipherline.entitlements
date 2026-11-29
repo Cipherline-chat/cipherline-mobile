@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- APNs. Xcode/TestFlight signing rewrites this to "production" for distribution builds. -->
+	<key>aps-environment</key>
+	<string>development</string>
+	<!-- Communication notifications: the sender's picture leads the banner (iOS 15+). -->
+	<key>com.apple.developer.usernotifications.communication</key>
+	<true/>
+	<!-- Universal links: https://cipherline.chat/invite/* and /ref/* open the app. Needs the
+	     Associated Domains capability on the App ID and the website's apple-app-site-association
+	     (docs/handoff/onboarding-website-app-links.patch) — until both exist the links open Safari. -->
+	<key>com.apple.developer.associated-domains</key>
+	<array>
+		<string>applinks:cipherline.chat</string>
+		<!-- Passkeys (proximity sign-in, flow G/H): lets the app use the relying party cipherline.chat. Inert until the website's AASA lists this app under webcredentials. -->
+		<string>webcredentials:cipherline.chat</string>
+	</array>
+	<!-- Share extension hand-over inbox. -->
+	<key>com.apple.security.application-groups</key>
+	<array>
+		<string>group.chat.cipherline.app</string>
+	</array>
+</dict>
+</plist>

@@ -1,0 +1,7 @@
+repo:   Cipherline monorepo (private), path crates/cl-audio
+commit: c07ad123937211dce07ff8d2ea81e9abaa30339a
+branch: audio-fastenhancer
+synced: 2026-11-23T06:52:00Z
+edits:  Cargo.toml only - the optional `dfn` feature + DeepFilterNet/ndarray git deps removed (see tools/sync-audio.sh).
+Do not edit here: change the monorepo crate and re-run tools/sync-audio.sh.
+patch:  src/chain.rs + src/engine.rs + tests/engine.rs carry the monorepo commit 11edf4cc5 (micvol-agc: mic volume = pre-leveller gain while auto gain is on) applied by hand on top of c07ad1239, because the monorepo crate has moved on (external Strong, new lift) and a full sync would change phone loudness. A later tools/sync-audio.sh from a monorepo ref that includes 11edf4cc5 replaces this with the identical change.
