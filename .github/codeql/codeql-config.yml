@@ -1,0 +1,10 @@
+name: cipherline-codeql
+# Skip only files that are compiled solely for `cargo test` (or are dev tools that never ship in the apps).
+# Production crypto lives in core/cl-crypto/src, core/cl-near/src and core/cl-sync/src and stays scanned.
+paths-ignore:
+  - core/cl-crypto/tests/**       # integration tests
+  - core/cl-crypto/examples/**    # benchmark example, not shipped
+  - core/cl-near/src/vectors.rs   # #[cfg(test)] known-answer vector generator
+  - core/cl-sync/src/**/tests.rs  # #[cfg(test)] mod tests;
+  - core/cl-sync/src/*_tests.rs   # #[cfg(test)] #[path = "..._tests.rs"] mod ...;
+  - tools/cl-cli/**               # dev-only command-line driver, not linked into the apps
