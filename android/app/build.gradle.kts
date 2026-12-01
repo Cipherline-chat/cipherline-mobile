@@ -179,7 +179,7 @@ dependencies {
     // security-3: Guava arrives through androidx.media3 at 33.3.1-android, which GHSA-xxph-c9ww-hj94 (uncontrolled allocation while Java-deserialising
     // CompactHashMap / CompactHashSet) names. The app never deserialises Java objects from the network, so this is not exploitable here; the
     // constraint keeps the dependency tree clean for scanners and store review. Raises the version only; adds no dependency.
-    constraints { implementation("com.google.guava:guava:33.7.2-android") { because("GHSA-xxph-c9ww-hj94") } }
+    constraints { implementation("com.google.guava:guava:33.8.0-android") { because("GHSA-xxph-c9ww-hj94") } }
     // QR sign-in: CameraX preview + analysis (Apache-2.0) and ZXing core for decode/encode (Apache-2.0).
     implementation("androidx.camera:camera-camera2:1.6.0")
     implementation("androidx.camera:camera-lifecycle:1.6.0")
