@@ -158,7 +158,7 @@ android {
 }
 
 dependencies {
-    val bom = platform("androidx.compose:compose-bom:2025.06.00")
+    val bom = platform("androidx.compose:compose-bom:2026.11.01")
     implementation(bom)
     implementation("androidx.activity:activity-compose:1.11.0")
     implementation("androidx.compose.ui:ui")
@@ -169,27 +169,27 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.8.0")
     implementation("androidx.media3:media3-ui:1.8.0")
     // Backdrop blur for the nav pill's glass (Compose has no backdrop-filter). Apache-2.0.
-    implementation("dev.chrisbanes.haze:haze:1.6.0")
+    implementation("dev.chrisbanes.haze:haze:2.1.0")
     // UniFFI's Kotlin bindings call the Rust library through JNA.
     // 5.17.0+: its libjnidispatch.so is 16 KB page aligned (Google Play requirement since 2025-11-01); 5.14.0 is 4 KB aligned.
-    implementation("net.java.dev.jna:jna:5.17.0@aar")
+    implementation("net.java.dev.jna:jna:5.19.1@aar")
     // Calls: LiveKit native SDK (Apache-2.0). E2EE frame keys use HKDF like desktop — see calls/CallRoom.kt.
-    implementation("io.livekit:livekit-android:2.29.2")
+    implementation("io.livekit:livekit-android:2.31.0")
     testImplementation(kotlin("test"))
     // security-3: Guava arrives through androidx.media3 at 33.3.1-android, which GHSA-xxph-c9ww-hj94 (uncontrolled allocation while Java-deserialising
     // CompactHashMap / CompactHashSet) names. The app never deserialises Java objects from the network, so this is not exploitable here; the
     // constraint keeps the dependency tree clean for scanners and store review. Raises the version only; adds no dependency.
-    constraints { implementation("com.google.guava:guava:33.7.2-android") { because("GHSA-xxph-c9ww-hj94") } }
+    constraints { implementation("com.google.guava:guava:33.8.0-android") { because("GHSA-xxph-c9ww-hj94") } }
     // QR sign-in: CameraX preview + analysis (Apache-2.0) and ZXing core for decode/encode (Apache-2.0).
-    implementation("androidx.camera:camera-camera2:1.6.0")
-    implementation("androidx.camera:camera-lifecycle:1.6.0")
-    implementation("androidx.camera:camera-view:1.6.0")
-    implementation("com.google.zxing:core:3.5.3")
+    implementation("androidx.camera:camera-camera2:1.7.0")
+    implementation("androidx.camera:camera-lifecycle:1.7.0")
+    implementation("androidx.camera:camera-view:1.7.0")
+    implementation("com.google.zxing:core:3.5.4")
     // Push wake-ups (FCM). Apache-2.0.
-    implementation(platform("com.google.firebase:firebase-bom:34.4.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
     implementation("com.google.firebase:firebase-messaging")
     // Scheduled encrypted backups (core/BackupWorker.kt).
-    implementation("androidx.work:work-runtime-ktx:2.9.1")
+    implementation("androidx.work:work-runtime-ktx:2.12.0")
     // Page snapshots (docs/handoff/embeds-send.md): the isolated profile, the proxy override and the document-start script that make the hidden WebView safe.
     implementation("androidx.webkit:webkit:1.12.1")
     // Passkeys (proximity sign-in G / H): AndroidX Credential Manager, Apache-2.0. The play-services-auth bridge (Apache-2.0 itself; it pulls the
