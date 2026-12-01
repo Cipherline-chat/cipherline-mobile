@@ -1,0 +1,27 @@
+# Known advisories that do not affect the shipped app, each with the reason and a date to look again.
+# Read by OpenSSF Scorecard's Vulnerabilities check and by osv-scanner. Everything not listed here is meant to be fixed.
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0620"
+ignoreUntil = 2027-03-01
+reason = "curve25519-dalek 4.1.x: only the AVX-512 backend miscomputes, and on 4.1.x it is selected only when built with NIGHTLY Rust. All builds use stable Rust. The fix is the 5.x major line (with the ed25519/x25519 crates); tracked."
+
+[[IgnoredVulns]]
+id = "GHSA-r937-wjx7-w2jp"
+ignoreUntil = 2027-03-01
+reason = "Kotlin Gradle plugin < 2.4.20: code execution needs write access to the Gradle build cache. Builds use only a local, per-machine cache (no shared remote cache). Build-time only, never in the app. Fixed by the next Kotlin upgrade."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0374"
+ignoreUntil = 2027-03-01
+reason = "basic-toml is unmaintained (informational, no vulnerability); pulled in by uniffi's build-time code generation."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0543"
+ignoreUntil = 2027-03-01
+reason = "chrono reported unmaintained (informational, no vulnerability, no fixed version)."
+
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0192"
+ignoreUntil = 2027-03-01
+reason = "ttf-parser is unmaintained (informational, no vulnerability, no fixed version)."

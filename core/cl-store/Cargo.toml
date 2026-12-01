@@ -7,7 +7,7 @@ publish.workspace = true
 description = "The on-device SQLCipher database: schema, migrations, repositories"
 
 [dependencies]
-rusqlite = { version = "0.41", features = ["bundled-sqlcipher-vendored-openssl"] }
+rusqlite = { version = "0.43", features = ["bundled-sqlcipher-vendored-openssl"] }
 thiserror = "2"
 zeroize = "1"
 
