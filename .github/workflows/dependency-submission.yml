@@ -1,0 +1,40 @@
+# Android dependencies for GitHub's dependency graph -> Dependabot alerts.
+#
+# GitHub cannot read Gradle's Kotlin build files on its own, so without this the Android app's libraries (and the
+# build plugins' transitive tooling) were invisible to Dependabot. This resolves the real dependency tree with Gradle
+# (dependency verification still enforced by android/gradle/verification-metadata.xml) and submits it.
+# It also validates gradle/wrapper/gradle-wrapper.jar against Gradle's published checksums: the one binary in the repo.
+name: Dependency submission
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  gradle:
+    name: Submit Android dependencies
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: write   # the dependency submission API
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Java 17
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Submit the Gradle dependency graph (wrapper validated first)
+        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          build-root-directory: android
+          validate-wrappers: true

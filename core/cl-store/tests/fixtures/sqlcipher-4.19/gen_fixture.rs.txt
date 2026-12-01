@@ -1,0 +1,54 @@
+//! One-off: write SQLCipher fixtures with THIS build (rusqlite 0.41.1 / SQLCipher 4.19.0).
+use cl_store::repo::{self, Message};
+use cl_store::Store;
+
+const KEY: [u8; 32] = *b"cl-fixture-key-sqlcipher-4.19.0!";
+
+fn msg(id: &str, order: &str, text: &str) -> Message {
+    Message {
+        id: id.into(), conversation_id: "c1".into(), author_user_id: Some("u1".into()), author_device_id: Some("d1".into()),
+        kind: "text".into(), content_json: format!(r#"{{"type":"text","text":"{text}"}}"#), body_text: Some(text.into()),
+        sent_at: order.into(), order_at: order.into(), status: "received".into(), edited_at: None, deleted: false,
+        placeholder: false, saved: false, reply_to_id: None,
+    }
+}
+
+fn main() {
+    let out = std::path::PathBuf::from(std::env::args().nth(1).expect("out dir"));
+    std::fs::create_dir_all(&out).unwrap();
+    let ver: String = Store::open_in_memory(&KEY).unwrap().conn().query_row("PRAGMA cipher_version", [], |r| r.get(0)).unwrap();
+    println!("cipher_version {ver} schema {}", cl_store::migrations::SCHEMA_VERSION);
+
+    // 1. A cleanly closed store (everything checkpointed into the main file).
+    let p = out.join("store_v419.db");
+    {
+        let s = Store::open(&p, &KEY).unwrap();
+        repo::meta_set(s.conn(), "user_id", "fixture-user").unwrap();
+        repo::meta_set(s.conn(), "fixture_cipher_version", &ver).unwrap();
+        repo::upsert_user(s.conn(), "u1", Some("alice"), Some("Alice A.")).unwrap();
+        for i in 0..50 {
+            repo::insert_message(s.conn(), &msg(&format!("m{i:02}"), &format!("2026-11-01T00:00:{i:02}.000Z"), &format!("hello {i} ünï€ode"))).unwrap();
+        }
+        s.checkpoint_truncate().unwrap();
+    }
+
+    // 2. A crash snapshot: the last write lives ONLY in the -wal (copied while the connection is open).
+    let live = out.join("live.db");
+    {
+        let s = Store::open(&live, &KEY).unwrap();
+        repo::meta_set(s.conn(), "user_id", "fixture-user").unwrap();
+        repo::insert_message(s.conn(), &msg("main0", "2026-11-01T00:00:00.000Z", "in main file")).unwrap();
+        s.checkpoint_truncate().unwrap();
+        repo::insert_message(s.conn(), &msg("wal1", "2026-11-01T00:00:01.000Z", "only in wal")).unwrap();
+        std::fs::copy(&live, out.join("store_v419_crash.db")).unwrap();
+        std::fs::copy(live.with_extension("db-wal"), out.join("store_v419_crash.db-wal")).unwrap();
+    }
+    for ext in ["db", "db-wal", "db-shm"] { let _ = std::fs::remove_file(live.with_extension(ext)); }
+
+    // 3. A SQLCipher 4 default (PBKDF2 passphrase) database like the React Native app's, for open_foreign_readonly.
+    let rn = out.join("rn_compat4.db");
+    let c = cl_store::rusqlite::Connection::open(&rn).unwrap();
+    c.execute_batch("PRAGMA key = 'rn-fixture-passphrase'; CREATE TABLE kv (k TEXT PRIMARY KEY, v TEXT); INSERT INTO kv VALUES ('identity', 'rn-identity-marker');").unwrap();
+    drop(c);
+    println!("ok");
+}
