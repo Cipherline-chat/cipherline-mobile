@@ -1,0 +1,65 @@
+# Advisories in BUILD-TOOL libraries listed in verification-metadata.xml that do not reach the app.
+# Everything the build resolves through a normal configuration is pinned past its advisories in ../build.gradle.kts.
+# These remaining copies are resolved by the Android Gradle Plugin into DETACHED tool classpaths (lint / AAPT / R8
+# helpers, created at task time, which no resolutionStrategy hook reaches). They run on the build machine only; the
+# app's releaseRuntimeClasspath contains none of them. The fix is the next Android Gradle Plugin upgrade: re-check then.
+
+[[IgnoredVulns]]
+id = "GHSA-574f-3g2m-x479"
+ignoreUntil = 2027-03-01
+reason = "bcprov-jdk18on 1.79: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-9pwp-9qqc-pr26"
+ignoreUntil = 2027-03-01
+reason = "bcprov-jdk18on 1.79: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-c3fc-8qff-9hwx"
+ignoreUntil = 2027-03-01
+reason = "bcprov-jdk18on 1.79: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-p93r-85wp-75v3"
+ignoreUntil = 2027-03-01
+reason = "bcprov-jdk18on 1.79: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-qp49-qgx5-5m26"
+ignoreUntil = 2027-03-01
+reason = "bcprov-jdk18on 1.79: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-wg6q-6289-32hp"
+ignoreUntil = 2027-03-01
+reason = "bcpkix-jdk18on 1.79: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-4265-ccf5-phj5"
+ignoreUntil = 2027-03-01
+reason = "commons-compress 1.21: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-4g9r-vxhx-9pgx"
+ignoreUntil = 2027-03-01
+reason = "commons-compress 1.21: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-xxph-c9ww-hj94"
+ignoreUntil = 2027-03-01
+reason = "guava 33.3.1-jre: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-7r82-7xv7-xcpj"
+ignoreUntil = 2027-03-01
+reason = "httpclient 4.5.6: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-cm6r-892j-jv2g"
+ignoreUntil = 2027-03-01
+reason = "play-services-basement 17.0.0: Android Gradle Plugin 8.12 tool classpath (detached), build machine only, not in the app. Fixed by the next AGP upgrade."
+
+[[IgnoredVulns]]
+id = "GHSA-r937-wjx7-w2jp"
+ignoreUntil = 2027-03-01
+reason = "kotlin-gradle-plugin 2.1.20 (build tool, not in the app): the only fixed release is a 2.4 beta. Upgrade with the next stable Kotlin."
