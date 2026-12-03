@@ -18,7 +18,7 @@ path = "src/bin/uniffi-bindgen.rs"
 cl-crypto = { path = "../cl-crypto" }
 # Real-time audio hot path: plain C ABI + Android JNI shims, linked into this one library (see audio_link.rs).
 cl-audio-ffi = { path = "../cl-audio-ffi" }
-uniffi = { version = "0.29", features = ["cli", "tokio"] }
+uniffi = { version = "0.33", features = ["cli", "tokio"] }
 cl-sync = { path = "../cl-sync" }
 cl-store = { path = "../cl-store" }
 cl-net = { path = "../cl-net" }
@@ -26,7 +26,7 @@ cl-unfurl = { path = "../cl-unfurl" }
 tokio = { version = "1", features = ["rt-multi-thread", "sync", "time"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 hex = "0.4"
-sha2 = "0.10"
+sha2 = "0.11"
 zeroize = "1"
 thiserror = "2"
 
