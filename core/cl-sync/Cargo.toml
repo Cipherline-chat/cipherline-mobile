@@ -18,12 +18,12 @@ tokio = { version = "1", features = ["rt", "sync", "time", "macros"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 thiserror = "2"
 zeroize = "1"
-ed25519-dalek = "2"
-aes = "0.8"
-x25519-dalek = "2"
-hkdf = "0.12"
+ed25519-dalek = "3"
+aes = "0.9"
+x25519-dalek = "3"
+hkdf = "0.13"
 crc32fast = "1"
-sha2 = "0.10"
+sha2 = "0.11"
 zip = { version = "9", default-features = false, features = ["deflate-flate2"] }
 flate2 = { version = "1", default-features = false, features = ["rust_backend"] }
 quick-xml = "0.42"
@@ -38,7 +38,7 @@ url = "2"
 psl = "2"
 idna = "1"
 # App themes: forgiving base64url like the browser's atob (share codes).
-base64 = "0.22"
+base64 = "0.23"
 # Desktop foldForMatch = NFD + strip combining marks.
 unicode-normalization = { version = "0.1", default-features = false, features = ["std"] }
 # Registration + reset password-strength gate (server uses zxcvbn score >= 3).
@@ -52,7 +52,7 @@ webp-animation = { version = "0.10", features = ["static"] }
 png = { version = "0.18", default-features = false }
 # Photo send prep (photo_prep.rs): baked EXIF rotation + metadata strip. zune-jpeg decodes (the decoder `image` uses), jpeg-encoder writes 4:2:0 (MIT / Apache-2.0).
 zune-jpeg = { version = "0.5", default-features = false, features = ["std"] }
-jpeg-encoder = { version = "0.6", default-features = false, features = ["std"] }
+jpeg-encoder = { version = "0.7", default-features = false, features = ["std"] }
 
 [features]
 default = []
