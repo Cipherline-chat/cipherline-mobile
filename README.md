@@ -25,12 +25,6 @@ The core owns everything that matters for privacy and correctness (cryptography,
 networking, sync, link previews, call audio processing); the two apps are thin, native user interfaces over it,
 connected through [UniFFI](https://mozilla.github.io/uniffi-rs/) bindings.
 
-The server is not in this repository. It is a relay for ciphertext and event routing.
-
-> **The previous contents of this repository** (a placeholder README, license and community files; no app source was
-> ever published here before) are preserved at the tag
-> [`pre-source-placeholder`](../../tree/pre-source-placeholder).
-
 ## Encryption in brief
 
 Message and file content is encrypted on your device before it is sent; the server relays ciphertext and cannot
