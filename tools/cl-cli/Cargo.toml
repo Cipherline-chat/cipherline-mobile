@@ -13,7 +13,7 @@ cl-net = { path = "../../core/cl-net" }
 cl-crypto = { path = "../../core/cl-crypto" }
 tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "io-std", "io-util"] }
 serde_json = { version = "1", features = ["preserve_order"] }
-rand = "0.9"
+rand = "0.10"
 cl-near = { path = "../../core/cl-near" }
 
 [features]
