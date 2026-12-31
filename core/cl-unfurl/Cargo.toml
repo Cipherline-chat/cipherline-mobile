@@ -13,7 +13,7 @@ rustls = { version = "0.23", default-features = false, features = ["ring", "std"
 serde_json = { version = "1", features = ["preserve_order"] }
 url = "2"
 regex = "1"
-base64 = "0.22"
+base64 = "0.23"
 image = { version = "0.25", default-features = false, features = ["jpeg", "png", "gif", "webp", "ico"] }
 webp-animation = { version = "0.10", features = ["static"] }
 ab_glyph = "0.2"
